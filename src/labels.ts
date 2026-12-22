@@ -64,9 +64,6 @@ export interface ZiyouLabels {
   showPassword: string;
   hidePassword: string;
   unlockButton: string;
-  licenseBefore: string;
-  licenseAfter: string;
-  collectionsHeading: string;
   poweredBy: string;
   runningTime: (days: number) => string;
   prevPage: string;
@@ -141,9 +138,6 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     showPassword: "显示密码",
     hidePassword: "隐藏密码",
     unlockButton: "解锁阅读",
-    licenseBefore: "本文采用 ",
-    licenseAfter: " 许可，转载请注明出处。",
-    collectionsHeading: "感谢收录",
     poweredBy: "由 Rin 构建",
     runningTime: (days) => `本站已安静运行 ${days} 天`,
     prevPage: "上一页",
@@ -216,9 +210,6 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     showPassword: "顯示密碼",
     hidePassword: "隱藏密碼",
     unlockButton: "解鎖閱讀",
-    licenseBefore: "本文採用 ",
-    licenseAfter: " 授權，轉載請註明出處。",
-    collectionsHeading: "感謝收錄",
     poweredBy: "由 Rin 構建",
     runningTime: (days) => `本站已安靜運行 ${days} 天`,
     prevPage: "上一頁",
@@ -291,9 +282,6 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     showPassword: "Show password",
     hidePassword: "Hide password",
     unlockButton: "Unlock",
-    licenseBefore: "Licensed under ",
-    licenseAfter: ". Please credit when sharing.",
-    collectionsHeading: "Listed on",
     poweredBy: "Built with Rin",
     runningTime: (days) => `Running quietly for ${days} days`,
     prevPage: "Previous",
@@ -366,9 +354,6 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     showPassword: "表示",
     hidePassword: "隠す",
     unlockButton: "ロック解除",
-    licenseBefore: "この記事は ",
-    licenseAfter: " ライセンスの下で公開されています。",
-    collectionsHeading: "掲載サイト",
     poweredBy: "Rin で構築",
     runningTime: (days) => `静かに運営して ${days} 日`,
     prevPage: "前へ",

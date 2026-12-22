@@ -106,7 +106,7 @@ export function BaseLayout({
           )}
         </main>
 
-        <ZiyouFooter site={site} labels={labels} rssHref={rssHref} footerExtra={render.footerExtra} />
+        <ZiyouFooter site={site} labels={labels} footerExtra={render.footerExtra} />
 
         <InlineScript code={BODY_ENHANCE_SCRIPT} />
         {render.bodyEndAssets}

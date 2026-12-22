@@ -8,11 +8,27 @@ export const themeZiyouSettingsSchema = [
     i18n: {
       "zh-CN": {
         label: "强调色",
-        description: "用于链接、当前导航项、打字机光标与页脚点缀的青绿色",
+        description:
+          "用于链接悬浮、当前导航项、标题前缀、打字机光标与页脚点缀；下方开启「恢复默认强调色」时忽略此项",
       },
     },
     type: "color",
     defaultValue: "#17685b",
+  },
+  {
+    key: "resetAccent",
+    label: "Restore Default Accent",
+    description:
+      "Enable and save to ignore the custom accent color above and restore the theme default teal (#17685b); disable to use the custom color again",
+    i18n: {
+      "zh-CN": {
+        label: "恢复默认强调色",
+        description:
+          "开启并保存后忽略上方自定义颜色，恢复主题默认的青绿色 #17685b；关闭后重新使用上方的自定义颜色",
+      },
+    },
+    type: "boolean",
+    defaultValue: false,
   },
   {
     key: "loadWebFonts",
@@ -162,46 +178,5 @@ export const themeZiyouSettingsSchema = [
     i18n: { "zh-CN": { label: "建站年份", description: "用于页脚运行天数与版权年份区间" } },
     type: "text",
     defaultValue: "2026",
-  },
-  {
-    key: "socialLinks",
-    label: "Social Links",
-    description: "One per line in Name|URL format, e.g. GitHub|https://github.com/yourname",
-    i18n: {
-      "zh-CN": {
-        label: "页脚社交链接",
-        description: "每行一条，格式为「名称|链接」，如 GitHub|https://github.com/yourname",
-      },
-    },
-    type: "textarea",
-    defaultValue: "",
-  },
-  {
-    key: "footerCollections",
-    label: "Blog Ring Collections",
-    description: "One per line in Name|URL format, shown under 感谢收录 in the footer",
-    i18n: {
-      "zh-CN": {
-        label: "收录导航",
-        description: "每行一条，格式为「名称|链接」，展示在页脚「感谢收录」区域",
-      },
-    },
-    type: "textarea",
-    defaultValue:
-      "十年之约|https://www.foreverblog.cn/go.html\n开往|https://www.travellings.cn/go.html\n博客中心|https://bokehub.com/\n博友圈|https://www.boyouquan.com/\nBlogFinder|https://bf.zzxworld.com/\n笔墨迹|https://blogscn.fun\nBlogsClub|https://www.blogsclub.org/\n个站商店|https://storeweb.cn/",
-  },
-  {
-    key: "articleLicense",
-    label: "Article License",
-    i18n: { "zh-CN": { label: "文章许可协议" } },
-    type: "text",
-    defaultValue: "CC BY-NC-SA 4.0",
-  },
-  {
-    key: "articleLicenseUrl",
-    label: "Article License URL",
-    i18n: { "zh-CN": { label: "文章许可协议链接" } },
-    type: "text",
-    defaultValue: "https://creativecommons.org/licenses/by-nc-sa/4.0/",
   },
 ] as const satisfies ThemeSettingsSchema;

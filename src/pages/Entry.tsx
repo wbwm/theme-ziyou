@@ -5,7 +5,7 @@ import { Folder, Lock } from "lucide";
 import { ZiyouEntryLockCard } from "../components/ZiyouEntryLockCard.tsx";
 import { getZiyouLabels } from "../labels.ts";
 import { formatDateInTz, resolveSiteTimeZone } from "../lib/format-time.ts";
-import { readSettingBool, readSettingString } from "../lib/settings.ts";
+import { readSettingBool } from "../lib/settings.ts";
 import { BaseLayout } from "../layouts/BaseLayout.tsx";
 import type { EntryPageSlots, EntryPageViewModel } from "../types.ts";
 
@@ -18,11 +18,6 @@ export function Entry({ model, slots, render }: ThemePageProps<EntryPageViewMode
   const tz = resolveSiteTimeZone(site);
   const publishedDate = formatDateInTz(entry.publishedAt ?? entry.updatedAt, tz);
   const updatedDate = formatDateInTz(entry.updatedAt, tz);
-  const licenseName = readSettingString(site, "articleLicense", "CC BY-NC-SA 4.0");
-  const licenseUrlRaw = readSettingString(site, "articleLicenseUrl", "https://creativecommons.org/licenses/by-nc-sa/4.0/");
-  const licenseUrl = /^https?:\/\//.test(licenseUrlRaw)
-    ? licenseUrlRaw
-    : "https://creativecommons.org/licenses/by-nc-sa/4.0/";
   const minTocDepth = entry.toc.reduce(
     (min, item) => Math.min(min, item.depth),
     Number.POSITIVE_INFINITY,
@@ -156,18 +151,6 @@ export function Entry({ model, slots, render }: ThemePageProps<EntryPageViewMode
             )}
 
             {hasAfterProse ? <div class="zy-after-prose">{slots.afterProse}</div> : null}
-
-            {entry.type === "post" && !hasAfterProse ? (
-              <footer class="zy-entry-footer">
-                <p>
-                  {labels.licenseBefore}
-                  <a href={licenseUrl} rel="license noopener noreferrer" target="_blank">
-                    {licenseName}
-                  </a>
-                  {labels.licenseAfter}
-                </p>
-              </footer>
-            ) : null}
           </article>
 
           {slots.afterContent ? <div class="zy-after-content">{slots.afterContent}</div> : null}

@@ -1,10 +1,5 @@
 import type { ThemeSiteViewModel } from "@openrin/theme-sdk";
 
-export interface LinkItem {
-  label: string;
-  href: string;
-}
-
 const DEFAULT_ACCENT = "#17685b";
 const SAFE_HEX = /^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 const SAFE_COLOR_FN = /^(?:rgb|hsl)a?\(\s*[0-9.%\s,/]+\)$/i;
@@ -27,33 +22,9 @@ export function readSettingNumber(site: ThemeSiteViewModel, key: string, fallbac
 }
 
 export function sanitizeAccentColor(site: ThemeSiteViewModel): string {
+  if (readSettingBool(site, "resetAccent", false)) return DEFAULT_ACCENT;
   const raw = readSettingString(site, "accentColor", DEFAULT_ACCENT);
   return SAFE_HEX.test(raw) || SAFE_COLOR_FN.test(raw) ? raw : DEFAULT_ACCENT;
-}
-
-/** Parse lines of `Name|https://example.com` with strict http(s) validation. */
-export function parseLinkLines(raw: string): LinkItem[] {
-  if (!raw.trim()) return [];
-  const items: LinkItem[] = [];
-  for (const line of raw.split(/\r?\n/)) {
-    const trimmed = line.trim();
-    if (!trimmed) continue;
-    const sep = trimmed.indexOf("|");
-    if (sep < 0) continue;
-    const label = trimmed.slice(0, sep).trim();
-    const href = trimmed.slice(sep + 1).trim();
-    if (!label || !/^https?:\/\/[^\s<>"']+$/i.test(href)) continue;
-    items.push({ label, href });
-  }
-  return items;
-}
-
-export function getSocialLinks(site: ThemeSiteViewModel): LinkItem[] {
-  return parseLinkLines(readSettingString(site, "socialLinks"));
-}
-
-export function getFooterCollections(site: ThemeSiteViewModel): LinkItem[] {
-  return parseLinkLines(readSettingString(site, "footerCollections"));
 }
 
 export function getFooterSince(site: ThemeSiteViewModel): string {

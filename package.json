@@ -1,0 +1,39 @@
+{
+  "name": "@jjww/theme-ziyou",
+  "version": "1.0.0",
+  "private": true,
+  "sideEffects": false,
+  "type": "module",
+  "description": "Ziyou theme for OpenRin, inspired by xiaoten.com",
+  "files": [
+    "rin.plugin.json",
+    "src",
+    "!src/**/__tests__",
+    "!src/**/*.test.*"
+  ],
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./meta": "./src/meta.ts",
+    "./styles/ziyou.less": "./src/styles/ziyou.less"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "styles": "lessc src/styles/ziyou.less dist/ziyou.css"
+  },
+  "peerDependencies": {
+    "@openrin/contracts": "^1.2.2",
+    "@openrin/i18n": "^1.2.2",
+    "@openrin/theme-sdk": "^1.2.2",
+    "lucide": "^1.0.0"
+  },
+  "devDependencies": {
+    "@openrin/contracts": "1.2.5",
+    "@openrin/i18n": "1.2.5",
+    "@openrin/theme-sdk": "1.2.5",
+    "less": "^4.2.2",
+    "lucide": "^1.0.0",
+    "typescript": "^5.8.3"
+  }
+}

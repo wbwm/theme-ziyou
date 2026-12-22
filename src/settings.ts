@@ -179,4 +179,17 @@ export const themeZiyouSettingsSchema = [
     type: "text",
     defaultValue: "2026",
   },
+  {
+    key: "socialLinks",
+    label: "Social Links",
+    description: "One per line in Name|URL format, e.g. GitHub|https://github.com/yourname",
+    i18n: {
+      "zh-CN": {
+        label: "页脚社交链接",
+        description: "每行一条，格式为「名称|链接」，如 GitHub|https://github.com/yourname",
+      },
+    },
+    type: "textarea",
+    defaultValue: "",
+  },
 ] as const satisfies ThemeSettingsSchema;

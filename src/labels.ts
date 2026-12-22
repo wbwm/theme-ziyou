@@ -56,6 +56,15 @@ export interface ZiyouLabels {
   awayHeading: string;
   tocLabel: string;
   tocShortLabel: string;
+  tocExpand: string;
+  tocCollapse: string;
+  tocClose: string;
+  friendsFeedTitle: string;
+  friendsFeedLoading: string;
+  friendsFeedError: string;
+  friendsFeedRetry: string;
+  friendsFeedLoadMore: string;
+  friendsFeedUpdated: (time: string) => string;
   protectedBadge: string;
   protectedTitle: string;
   protectedDesc: string;
@@ -130,6 +139,15 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     awayHeading: "暂时离开",
     tocLabel: "文章目录",
     tocShortLabel: "目录",
+    tocExpand: "[展开]",
+    tocCollapse: "[折叠]",
+    tocClose: "关闭目录",
+    friendsFeedTitle: "朋友动态",
+    friendsFeedLoading: "正在加载朋友动态...",
+    friendsFeedError: "加载朋友动态失败，请稍后重试",
+    friendsFeedRetry: "重新加载",
+    friendsFeedLoadMore: "加载更多",
+    friendsFeedUpdated: (time) => `最后更新: ${time}`,
     protectedBadge: "加密",
     protectedTitle: "此文章已加密",
     protectedDesc: "输入访问密码即可查看完整内容",
@@ -202,6 +220,15 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     awayHeading: "暫時離開",
     tocLabel: "文章目錄",
     tocShortLabel: "目錄",
+    tocExpand: "[展開]",
+    tocCollapse: "[摺疊]",
+    tocClose: "關閉目錄",
+    friendsFeedTitle: "朋友動態",
+    friendsFeedLoading: "正在載入朋友動態...",
+    friendsFeedError: "載入朋友動態失敗，請稍後重試",
+    friendsFeedRetry: "重新載入",
+    friendsFeedLoadMore: "載入更多",
+    friendsFeedUpdated: (time) => `最後更新: ${time}`,
     protectedBadge: "加密",
     protectedTitle: "此文章已加密",
     protectedDesc: "輸入存取密碼即可查看完整內容",
@@ -274,6 +301,15 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     awayHeading: "Temporarily away",
     tocLabel: "Table of contents",
     tocShortLabel: "Contents",
+    tocExpand: "[Show]",
+    tocCollapse: "[Hide]",
+    tocClose: "Close contents",
+    friendsFeedTitle: "Friend Feed",
+    friendsFeedLoading: "Loading friend feed...",
+    friendsFeedError: "Failed to load friend feed. Please try again later.",
+    friendsFeedRetry: "Retry",
+    friendsFeedLoadMore: "Load more",
+    friendsFeedUpdated: (time) => `Last updated: ${time}`,
     protectedBadge: "Protected",
     protectedTitle: "Password Protected",
     protectedDesc: "Enter the password to view the full post",
@@ -346,6 +382,15 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     awayHeading: "一時離脱中",
     tocLabel: "目次",
     tocShortLabel: "目次",
+    tocExpand: "[開く]",
+    tocCollapse: "[閉じる]",
+    tocClose: "目次を閉じる",
+    friendsFeedTitle: "フレンドフィード",
+    friendsFeedLoading: "フレンドフィードを読み込み中...",
+    friendsFeedError: "フレンドフィードの読み込みに失敗しました。後でもう一度お試しください。",
+    friendsFeedRetry: "再読み込み",
+    friendsFeedLoadMore: "もっと見る",
+    friendsFeedUpdated: (time) => `最終更新: ${time}`,
     protectedBadge: "保護済み",
     protectedTitle: "パスワード保護された記事",
     protectedDesc: "パスワードを入力して全文を表示",

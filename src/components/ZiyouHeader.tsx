@@ -120,7 +120,11 @@ const MOON_SVG = (
 );
 
 export function ZiyouHeader({ site, labels, homeHref, headerActions }: Props) {
-  const navItems: readonly ZiyouNavItem[] = site.navItems;
+  const navItems: readonly ZiyouNavItem[] = site.navItems.filter((item) => {
+    if (hasChildren(item)) return true;
+    const path = (item.href.split(/[?#]/)[0] ?? "").replace(/\/+$/, "");
+    return !/(^|\/)circle$/i.test(path);
+  });
   const pinnedItems = navItems.filter((item) => !item.folded);
   const foldedItems = navItems.filter((item) => Boolean(item.folded));
   const hasFolded = foldedItems.length > 0;

@@ -570,6 +570,221 @@ html.theme-ziyou[data-color-mode="dark"] .memos-content.rin-prose a {
   font-weight: 700;
 }
 
+/* Friend feed below 友圈 (xiaoten: friends-feed + article cards) */
+.zy-friends-feed {
+  margin-top: 2.2rem;
+}
+
+.zy-friends-feed .is-hidden {
+  display: none !important;
+}
+
+.zy-links-content .zy-friends-feed-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 1.2rem 0 0.65rem;
+  color: var(--zy-heading);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: 0.03rem;
+  line-height: 1.4;
+}
+
+.zy-friends-feed-title::before {
+  content: none !important;
+  margin: 0 !important;
+}
+
+.zy-friends-feed-title svg {
+  flex: none;
+}
+
+.zy-friends-feed-loading {
+  padding: 40px;
+  color: var(--zy-muted);
+  font-size: 1rem;
+  text-align: center;
+}
+
+.zy-friends-feed-error {
+  padding: 24px 0;
+  color: var(--zy-muted);
+  text-align: center;
+}
+
+.zy-friends-feed-error p {
+  margin: 0 0 0.6rem;
+}
+
+.zy-friends-feed-retry {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--zy-border);
+  border-radius: 0.33rem;
+  background: var(--zy-surface-muted);
+  color: var(--zy-text);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.zy-friends-feed-retry:hover {
+  background: var(--zy-surface-hover);
+}
+
+.zy-friends-feed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.zy-friend-article-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--zy-surface-muted);
+  transition: background-color 0.2s ease;
+}
+
+.zy-friend-article-card:hover {
+  background: var(--zy-surface-hover);
+}
+
+.zy-friend-article-content {
+  position: relative;
+  z-index: 1;
+  padding: 15px;
+}
+
+.zy-friend-article-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.zy-friends-feed .zy-friend-author-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  margin: 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.zy-friends-feed .zy-friend-author-avatar--fallback {
+  background: var(--zy-accent-soft);
+  color: var(--zy-link);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.zy-friend-author-info {
+  flex: 1;
+  min-width: 0;
+  color: var(--zy-text);
+}
+
+.zy-friend-author-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.zy-friends-feed .zy-friend-author-name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.zy-friends-feed .zy-friend-author-name a:hover,
+.zy-friends-feed .zy-friend-author-name a:focus-visible {
+  color: var(--zy-link);
+}
+
+.zy-friend-article-date {
+  color: var(--zy-muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.zy-friend-article-title {
+  margin-bottom: 8px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.zy-friends-feed .zy-friend-article-title a {
+  display: block;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  transition: color 0.2s ease;
+}
+
+.zy-friends-feed .zy-friend-article-title a:hover,
+.zy-friends-feed .zy-friend-article-title a:focus-visible {
+  color: var(--zy-link);
+}
+
+.zy-friend-article-watermark {
+  position: absolute;
+  top: 50%;
+  right: -30px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background-position: 50%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: 0.08;
+  filter: grayscale(50%);
+  pointer-events: none;
+  transform: translateY(-50%);
+  z-index: 0;
+}
+
+html.theme-ziyou.dark .zy-friend-article-watermark,
+html.theme-ziyou[data-color-mode="dark"] .zy-friend-article-watermark {
+  opacity: 0.1;
+  filter: grayscale(70%) brightness(1.5);
+}
+
+.zy-friends-feed-more-btn {
+  width: 100%;
+  margin: 1rem auto;
+  padding: 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.33rem;
+  background: var(--zy-surface-muted);
+  color: var(--zy-text);
+  font-size: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.zy-friends-feed-more-btn:hover {
+  background: var(--zy-surface-hover);
+}
+
+.zy-friends-feed-more-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.zy-friends-feed-updated {
+  margin-top: 20px;
+  color: var(--zy-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
 .zy-friend-notice {
   margin-top: 2.2rem;
   padding-top: 1.2rem;

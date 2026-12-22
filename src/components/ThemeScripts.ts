@@ -252,6 +252,30 @@ export const BODY_ENHANCE_SCRIPT = compactInlineJs(`(() => {
     if (texts[0]) tick();
   }
 
+  // Floating TOC drawer open/close (viewport below 1450px)
+  var tocAside = d.querySelector("[data-ziyou-toc-aside]"),
+    tocMask = d.querySelector("[data-ziyou-toc-mask]"),
+    tocOpenBtns = d.querySelectorAll("[data-ziyou-toc-open]"),
+    tocCloseBtn = d.querySelector("[data-ziyou-toc-close]"),
+    setTocOpen = (o) => {
+      if (!tocAside) return;
+      tocAside.classList.toggle("is-open", o);
+      if (tocMask) tocMask.classList.toggle("is-open", o);
+      r.classList.toggle("zy-toc-open", o);
+      tocOpenBtns.forEach((b) => b.setAttribute("aria-expanded", String(o)));
+    };
+  if (tocAside) {
+    tocOpenBtns.forEach((b) => on(b, "click", () => setTocOpen(true)));
+    if (tocCloseBtn) on(tocCloseBtn, "click", () => setTocOpen(false));
+    if (tocMask) on(tocMask, "click", () => setTocOpen(false));
+    tocAside.querySelectorAll("a[href^='#']").forEach((a) => on(a, "click", () => setTocOpen(false)));
+    on(d, "keydown", (e) => {
+      if (e.key === "Escape" && tocAside.classList.contains("is-open")) setTocOpen(false);
+    });
+    var wideMq = mq("(min-width: 1450px)");
+    on(wideMq, "change", () => { if (wideMq.matches) setTocOpen(false); });
+  }
+
   // TOC active item
   var tocLists = d.querySelectorAll("[data-ziyou-toc-list]");
   if (tocLists.length && "IntersectionObserver" in w) {
@@ -273,6 +297,144 @@ export const BODY_ENHANCE_SCRIPT = compactInlineJs(`(() => {
       });
     }, { rootMargin: "-80px 0px -70% 0px", threshold: 0 });
     headings.forEach((h) => io.observe(h));
+  }
+
+  // Friends feed (friend-circle plugin API) below 友圈
+  var fFeed = d.querySelector("[data-ziyou-friend-feed]");
+  if (fFeed) {
+    var fApi = fFeed.getAttribute("data-api") || "/api/v1/friend-circle/channels/circle/items",
+      fSize = parseInt(fFeed.getAttribute("data-page-size") || "10", 10) || 10,
+      fLoading = fFeed.querySelector("[data-ziyou-friends-feed-loading]"),
+      fError = fFeed.querySelector("[data-ziyou-friends-feed-error]"),
+      fGrid = fFeed.querySelector("[data-ziyou-friends-feed-grid]"),
+      fMore = fFeed.querySelector("[data-ziyou-friends-feed-more]"),
+      fMoreBtn = fFeed.querySelector("[data-ziyou-friends-feed-more-btn]"),
+      fUpdated = fFeed.querySelector("[data-ziyou-friends-feed-updated]"),
+      fRetry = fFeed.querySelector("[data-ziyou-friends-feed-retry]"),
+      fPage = 0, fBusy = false,
+      fPad = (n) => (n < 10 ? "0" + n : "" + n),
+      fTime = (v) => {
+        var t = new Date(v);
+        return isNaN(t.getTime()) ? "" : t.getFullYear() + "年" + fPad(t.getMonth() + 1) + "月" + fPad(t.getDate()) + "日 " + fPad(t.getHours()) + ":" + fPad(t.getMinutes());
+      },
+      fSafe = (u) => {
+        if (typeof u !== "string") return "";
+        var v = u.trim(), low = v.toLowerCase();
+        if (low.indexOf("http://") === 0 || low.indexOf("https://") === 0) return v;
+        return v.charAt(0) === "/" && v.charAt(1) !== "/" ? v : "";
+      },
+      fState = (st) => {
+        if (fLoading) fLoading.classList.toggle("is-hidden", st !== "loading");
+        if (fError) fError.classList.toggle("is-hidden", st !== "error");
+      },
+      fCard = (it) => {
+        var art = d.createElement("article"), content = d.createElement("div"),
+          head = d.createElement("div"), info = d.createElement("div"),
+          name = d.createElement("div"), nameLink = d.createElement("a"),
+          date = d.createElement("div"), title = d.createElement("div"),
+          titleLink = d.createElement("a"), nameText = String(it.sourceName || ""),
+          avatar = fSafe(it.sourceAvatarUrl),
+          initial = (nameText.trim().charAt(0) || "?").toUpperCase(),
+          makePh = () => {
+            var ph = d.createElement("span");
+            ph.className = "zy-friend-author-avatar zy-friend-author-avatar--fallback";
+            ph.setAttribute("aria-hidden", "true");
+            ph.textContent = initial;
+            return ph;
+          };
+        art.className = "zy-friend-article-card";
+        content.className = "zy-friend-article-content";
+        head.className = "zy-friend-article-header";
+        if (avatar) {
+          var img = d.createElement("img");
+          img.className = "zy-friend-author-avatar";
+          img.src = avatar;
+          img.alt = nameText;
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.referrerPolicy = "no-referrer";
+          on(img, "error", () => { img.replaceWith(makePh()); });
+          head.appendChild(img);
+        } else {
+          head.appendChild(makePh());
+        }
+        info.className = "zy-friend-author-info";
+        name.className = "zy-friend-author-name";
+        nameLink.href = fSafe(it.sourceSiteUrl) || fSafe(it.link) || "#";
+        nameLink.target = "_blank";
+        nameLink.rel = "noopener noreferrer";
+        nameLink.textContent = nameText;
+        name.appendChild(nameLink);
+        info.appendChild(name);
+        date.className = "zy-friend-article-date";
+        date.textContent = fTime(it.publishedAt || it.fetchedAt);
+        info.appendChild(date);
+        head.appendChild(info);
+        content.appendChild(head);
+        title.className = "zy-friend-article-title";
+        titleLink.href = fSafe(it.link) || "#";
+        titleLink.target = "_blank";
+        titleLink.rel = "noopener noreferrer";
+        var titleText = String(it.title || "");
+        if (titleText.length > 50) titleText = titleText.slice(0, 50) + "...";
+        titleLink.textContent = titleText;
+        title.appendChild(titleLink);
+        content.appendChild(title);
+        art.appendChild(content);
+        if (avatar) {
+          var wm = d.createElement("div");
+          wm.className = "zy-friend-article-watermark";
+          wm.style.backgroundImage = 'url("' + avatar.replace(/["\\\\]/g, "\\\\$&") + '")';
+          art.appendChild(wm);
+        }
+        return art;
+      },
+      fLoad = (page) => {
+        if (fBusy) return;
+        fBusy = true;
+        if (fMoreBtn) fMoreBtn.disabled = true;
+        fetch(fApi + "?page=" + page + "&pageSize=" + fSize, { headers: { Accept: "application/json" } })
+          .then((res) => {
+            if (res.status === 404 || res.status === 403) {
+              fFeed.hidden = true;
+              throw new Error("unavailable");
+            }
+            if (!res.ok) throw new Error("http " + res.status);
+            return res.json();
+          })
+          .then((data) => {
+            var items = Array.isArray(data && data.items) ? data.items : [],
+              total = data && typeof data.total === "number" ? data.total : items.length;
+            if (page === 1 && (!items.length || total === 0)) { fFeed.hidden = true; return; }
+            fPage = page;
+            fState("ready");
+            var frag = d.createDocumentFragment();
+            items.forEach((it) => frag.appendChild(fCard(it)));
+            if (fGrid) fGrid.appendChild(frag);
+            var loaded = fGrid ? fGrid.children.length : 0;
+            if (fMore) fMore.classList.toggle("is-hidden", loaded >= total);
+            if (fUpdated) {
+              var latest = "";
+              items.forEach((it) => { var ts = it.fetchedAt || it.publishedAt; if (ts && ts > latest) latest = ts; });
+              var tmpl = fFeed.getAttribute("data-updated-template") || "";
+              fUpdated.textContent = latest ? tmpl.replace("{time}", fTime(latest)) : "";
+            }
+          })
+          .catch((err) => {
+            if (String(err && err.message) === "unavailable") return;
+            fState("error");
+          })
+          .then(() => { fBusy = false; if (fMoreBtn) fMoreBtn.disabled = false; });
+      };
+    if (fRetry) on(fRetry, "click", () => {
+      if (!fGrid) return;
+      fGrid.textContent = "";
+      fPage = 0;
+      fState("loading");
+      fLoad(1);
+    });
+    if (fMoreBtn) on(fMoreBtn, "click", () => { if (fPage > 0) fLoad(fPage + 1); });
+    fLoad(1);
   }
 
   // Moments gallery filter (only posts with images)

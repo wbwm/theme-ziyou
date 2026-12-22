@@ -99,6 +99,48 @@ export function Friends({ model, slots, render }: ThemePageProps<FriendsPageView
             </>
           )}
 
+          <section
+            class="zy-friends-feed"
+            data-ziyou-friend-feed=""
+            data-api="/api/v1/friend-circle/channels/circle/items"
+            data-page-size="10"
+            data-updated-template={labels.friendsFeedUpdated("{time}")}
+            aria-label={labels.friendsFeedTitle}
+          >
+            <h2 class="zy-friends-feed-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 11a9 9 0 0 1 9 9" />
+                <path d="M4 4a16 16 0 0 1 16 16" />
+                <circle cx="5" cy="19" r="1" />
+              </svg>
+              <span>{labels.friendsFeedTitle}</span>
+            </h2>
+            <div class="zy-friends-feed-loading" data-ziyou-friends-feed-loading="">
+              {labels.friendsFeedLoading}
+            </div>
+            <div class="zy-friends-feed-error is-hidden" data-ziyou-friends-feed-error="">
+              <p>{labels.friendsFeedError}</p>
+              <button
+                type="button"
+                class="zy-friends-feed-retry"
+                data-ziyou-friends-feed-retry=""
+              >
+                {labels.friendsFeedRetry}
+              </button>
+            </div>
+            <div class="zy-friends-feed-grid" data-ziyou-friends-feed-grid="" />
+            <div class="zy-friends-feed-more is-hidden" data-ziyou-friends-feed-more="">
+              <button
+                type="button"
+                class="zy-friends-feed-more-btn"
+                data-ziyou-friends-feed-more-btn=""
+              >
+                {labels.friendsFeedLoadMore}
+              </button>
+            </div>
+            <div class="zy-friends-feed-updated" data-ziyou-friends-feed-updated="" />
+          </section>
+
           {hasNotice ? (
             <section class="zy-friend-notice" id="zy-friend-notice">
               <h2>{site.t("friends.applyTitle")}</h2>

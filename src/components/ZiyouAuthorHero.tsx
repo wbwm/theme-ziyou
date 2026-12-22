@@ -14,7 +14,7 @@ export function ZiyouAuthorHero({ site }: Props) {
   return (
     <section class="zy-author" aria-label={site.siteName}>
       {avatar ? (
-        <img class="zy-author-avatar" src={avatar} alt={site.siteName} width="96" height="96" />
+        <img class="zy-author-avatar" src={avatar} alt={site.siteName} width="70" height="70" />
       ) : (
         <div class="zy-author-avatar zy-author-avatar--fallback" aria-hidden="true">
           {site.siteName.slice(0, 1)}
@@ -29,7 +29,7 @@ export function ZiyouAuthorHero({ site }: Props) {
           data-text-en={bioEn}
         >
           <span class="zy-bio-text">{bioZh}</span>
-          <span class="zy-bio-cursor" aria-hidden="true" />
+          <span class="zy-bio-cursor" aria-hidden="true"> / </span>
         </p>
       ) : null}
     </section>

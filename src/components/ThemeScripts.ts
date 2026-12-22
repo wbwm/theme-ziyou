@@ -79,6 +79,14 @@ export const BODY_ENHANCE_SCRIPT = compactInlineJs(`(() => {
       d.querySelectorAll("[data-ziyou-mode-label]").forEach((el) => {
         el.textContent = v === D ? "深色" : v === L ? "浅色" : "自动";
       });
+      d.querySelectorAll("[data-ziyou-theme-toggle]").forEach((btn) => {
+        var cycleBtn = btn.getAttribute("data-ziyou-theme-toggle") === "cycle";
+        var label = cycleBtn
+          ? (v === D ? btn.dataset.labelDark || "深色模式" : v === L ? btn.dataset.labelLight || "浅色模式" : btn.dataset.labelAuto || "跟随系统")
+          : (dk ? btn.dataset.labelLight || "浅色模式" : btn.dataset.labelDark || "深色模式");
+        btn.setAttribute("aria-label", label);
+        btn.setAttribute("title", label);
+      });
     };
 
   apply(readPref());
@@ -91,9 +99,7 @@ export const BODY_ENHANCE_SCRIPT = compactInlineJs(`(() => {
     e.preventDefault();
     var cycle = btn.getAttribute("data-ziyou-theme-toggle") === "cycle";
     var cur = readPref();
-    if (cycle) apply(cur === L ? D : cur === D ? A : L);
-    else apply(r.dataset.colorMode === D ? L : D);
-    var next = readPref();
+    var next = cycle ? (cur === L ? D : cur === D ? A : L) : (r.dataset.colorMode === D ? L : D);
     savePref(next);
     apply(next);
   });
@@ -103,7 +109,7 @@ export const BODY_ENHANCE_SCRIPT = compactInlineJs(`(() => {
     btn = hdr && hdr.querySelector(".zy-nav-toggle"),
     nav = hdr && hdr.querySelector(".zy-nav");
   if (hdr && btn && nav) {
-    var mob = mq("(max-width: 720px)"), AE = "aria-expanded", MA = "is-menu-animated",
+    var mob = mq("(max-width: 768px)"), AE = "aria-expanded", MA = "is-menu-animated",
       cl = hdr.classList,
       drops = Array.from(nav.querySelectorAll(".zy-nav-dropdown")),
       closeDrops = (except) => {

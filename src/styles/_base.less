@@ -4,13 +4,17 @@
   box-sizing: border-box;
 }
 
+html.theme-ziyou {
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
   overflow-x: hidden;
   color: var(--zy-text);
   background-color: var(--zy-canvas);
-  font: 500 17px / 1.75 var(--zy-font-body);
+  font: 500 18px / 1.65 var(--zy-font-body);
   -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -24,6 +28,12 @@ html.notransition body {
 
 ::selection {
   background: var(--zy-selection);
+  color: var(--zy-heading);
+}
+
+mark {
+  background: var(--zy-selection);
+  color: var(--zy-heading);
 }
 
 h1,
@@ -32,19 +42,19 @@ h3,
 h4,
 h5,
 h6 {
-  color: var(--zy-text);
-  font-weight: 600;
+  color: var(--zy-heading);
+  font-weight: 700;
   line-height: 1.45;
 }
 
 p {
-  margin: 0 0 1em;
+  margin: 10px 0;
 }
 
 hr {
   border: 0;
   border-top: 1px solid var(--zy-border);
-  margin: 2.2em 0;
+  margin: 10px 0;
 }
 
 a {
@@ -69,6 +79,7 @@ summary:focus-visible {
 img {
   max-width: 100%;
   height: auto;
+  vertical-align: middle;
 }
 
 button,
@@ -81,15 +92,30 @@ button {
 }
 
 .zy-content-link {
-  color: var(--zy-link);
+  color: inherit;
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--zy-link) 42%, transparent);
-  text-underline-offset: 4px;
+  text-decoration-style: solid;
+  text-decoration-color: rgb(41 50 65 / 0.35);
   text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-skip-ink: auto;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
 .zy-content-link:hover,
 .zy-content-link:focus-visible {
+  color: inherit;
+  text-decoration-style: dashed;
+  text-decoration-color: var(--zy-link);
+}
+
+html.theme-ziyou.dark .zy-content-link,
+html.theme-ziyou[data-color-mode="dark"] .zy-content-link {
+  text-decoration-color: rgb(194 196 202 / 0.4);
+}
+
+html.theme-ziyou.dark .zy-content-link:hover,
+html.theme-ziyou[data-color-mode="dark"] .zy-content-link:focus-visible {
   text-decoration-color: var(--zy-link);
 }
 
@@ -101,8 +127,8 @@ button {
 }
 
 .zy-main {
-  min-height: calc(100vh - 220px);
-  padding: 0 0 3.5rem;
+  min-height: calc(100vh - 260px);
+  padding: 0 0 2.5rem;
 }
 
 .zy-skip-link {
@@ -112,14 +138,14 @@ button {
   z-index: 999;
   padding: 8px 14px;
   background: var(--zy-accent);
-  color: #fff;
+  color: var(--zy-on-accent);
   border-radius: var(--zy-radius-pill);
   font-size: 14px;
 }
 
 .zy-skip-link:focus {
   top: 12px;
-  color: #fff;
+  color: var(--zy-on-accent);
 }
 
 .zy-edge-scrim {
@@ -130,16 +156,7 @@ button {
   pointer-events: none;
   z-index: 50;
   opacity: 0.55;
-}
-
-.zy-edge-scrim--top {
-  top: 0;
-  background: linear-gradient(to bottom, var(--zy-canvas), transparent);
-}
-
-.zy-edge-scrim--bottom {
-  bottom: 0;
-  background: linear-gradient(to top, var(--zy-canvas), transparent);
+  display: none;
 }
 
 .zy-setup-banner {
@@ -153,14 +170,14 @@ button {
 .zy-pill-button {
   display: inline-block;
   padding: 7px 18px;
-  border-radius: var(--zy-radius-pill);
+  border-radius: var(--zy-radius);
   background: var(--zy-accent);
-  color: #fff;
+  color: var(--zy-on-accent);
   font-size: 14px;
 }
 
 .zy-pill-button:hover {
-  color: #fff;
+  color: var(--zy-on-accent);
   opacity: 0.9;
 }
 
@@ -199,11 +216,10 @@ button {
 
 .zy-tag-chip {
   display: inline-block;
-  font-family: var(--zy-font-mono);
-  font-size: 12px;
+  font-size: 0.8em;
   line-height: 1.5;
   color: var(--zy-muted);
-  margin-right: 10px;
+  margin-right: 0.5em;
 }
 
 .zy-tag-chip:hover {

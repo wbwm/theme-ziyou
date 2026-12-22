@@ -13,7 +13,45 @@ export function Friends({ model, slots, render }: ThemePageProps<FriendsPageView
   const available = friends.filter((f) => f.healthStatus !== "unreachable");
   const away = friends.filter((f) => f.healthStatus === "unreachable");
   const rssHref = buildLocalizedPath("/rss.xml", site.locale, site.defaultLocale);
-  const siteUrl = `${render.origin}${buildLocalizedPath("/", site.locale, site.defaultLocale)}`;
+  const homeHref = buildLocalizedPath("/", site.locale, site.defaultLocale);
+  const guestbookHref = buildLocalizedPath("/guestbook", site.locale, site.defaultLocale);
+  const siteUrl = `${render.origin}${homeHref}`;
+  const rssUrl = `${render.origin}${rssHref}`;
+  const avatarUrl = site.siteAvatar?.trim()
+    ? site.siteAvatar.startsWith("http")
+      ? site.siteAvatar
+      : `${render.origin}${site.siteAvatar.startsWith("/") ? "" : "/"}${site.siteAvatar}`
+    : "";
+  const applyNode = slots.friendApply ? (
+    slots.friendApply
+  ) : (
+    <a class="zy-content-link" href={guestbookHref}>{labels.guestbookTitle}</a>
+  );
+
+  const renderFriendList = (list: typeof friends, awayFlag = false) => (
+    <div class="zy-friends-container zy-links-section-list">
+      {list.map((friend) => (
+        <a
+          class={awayFlag ? "zy-links-item zy-friend-card--away" : "zy-links-item"}
+          href={friend.siteUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={friend.description || friend.name}
+        >
+          <img
+            src={friend.avatarUrl}
+            alt={friend.name}
+            width="32"
+            height="32"
+            loading="lazy"
+            decoding="async"
+            referrerpolicy="no-referrer"
+          />
+          <span class="zy-links-item-name">{friend.name}</span>
+        </a>
+      ))}
+    </div>
+  );
 
   return (
     <BaseLayout
@@ -24,120 +62,50 @@ export function Friends({ model, slots, render }: ThemePageProps<FriendsPageView
       description={labels.friendsSubtitle}
     >
       <div class="zy-wrapper">
-        <ZiyouPageHeading
-          title={labels.friendsTitle}
-          subtitle={labels.friendsSubtitle}
-          aside={labels.friendsCount(friends.length)}
-          action={!hasNotice ? slots.friendApply : undefined}
-        />
+        <ZiyouPageHeading title={labels.friendsTitle} subtitle={labels.friendsSubtitle} />
 
-        <section class="zy-site-info-card" aria-label={labels.siteInfo}>
+        <div class="rin-prose zy-prose zy-links-content">
           <h2>{labels.siteInfo}</h2>
-          <dl>
-            <div>
-              <dt>{labels.siteNameLabel}</dt>
-              <dd>{site.siteName}</dd>
-            </div>
-            <div>
-              <dt>{labels.siteDescLabel}</dt>
-              <dd>{site.siteDescription}</dd>
-            </div>
-            <div>
-              <dt>{labels.siteUrlLabel}</dt>
-              <dd><a class="zy-content-link" href={siteUrl}>{siteUrl}</a></dd>
-            </div>
-            <div>
-              <dt>{labels.siteRssLabel}</dt>
-              <dd><a class="zy-content-link" href={rssHref}>{`${render.origin}${rssHref}`}</a></dd>
-            </div>
-          </dl>
-          <p class="zy-site-info-note">
-            {labels.exchangeLinks}：
-            {hasNotice ? (
-              <a class="zy-content-link" href="#zy-friend-notice">查看说明 →</a>
-            ) : slots.friendApply ? (
-              slots.friendApply
-            ) : (
-              <a class="zy-content-link" href="/guestbook">留言告知 →</a>
-            )}
-          </p>
-        </section>
-
-        {friends.length === 0 ? (
-          <RinEmptyState title={site.t("friends.empty")} />
-        ) : (
-          <>
-            <div class="zy-friend-grid">
-              {available.map((friend) => (
-                <a
-                  class="zy-friend-card"
-                  href={friend.siteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <div class="zy-friend-head">
-                    <img
-                      src={friend.avatarUrl}
-                      alt={friend.name}
-                      width="44"
-                      height="44"
-                      loading="lazy"
-                      decoding="async"
-                      referrerpolicy="no-referrer"
-                    />
-                    <h2>{friend.name}</h2>
-                  </div>
-                  {friend.description ? <p class="zy-friend-desc">{friend.description}</p> : null}
-                </a>
-              ))}
-            </div>
-
-            {away.length > 0 ? (
-              <section aria-labelledby="zy-friends-away">
-                <h2 class="zy-friend-section-heading" id="zy-friends-away">
-                  {labels.awayHeading}
-                </h2>
-                <div class="zy-friend-grid">
-                  {away.map((friend) => (
-                    <a
-                      class="zy-friend-card zy-friend-card--away"
-                      href={friend.siteUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <div class="zy-friend-head">
-                        <img
-                          src={friend.avatarUrl}
-                          alt={friend.name}
-                          width="44"
-                          height="44"
-                          loading="lazy"
-                          decoding="async"
-                          referrerpolicy="no-referrer"
-                        />
-                        <h3>{friend.name}</h3>
-                      </div>
-                      {friend.description ? <p class="zy-friend-desc">{friend.description}</p> : null}
-                      <p class="zy-friend-status">{site.t("friends.unreachable")}</p>
-                    </a>
-                  ))}
-                </div>
-              </section>
+          <p class="zy-links-site-info">
+            {labels.siteNameLabel}：{site.siteName}
+            <br />
+            {labels.siteDescLabel}：{site.siteDescription}
+            <br />
+            {labels.siteUrlLabel}：<a class="zy-content-link" href={siteUrl}>{siteUrl}</a>
+            {avatarUrl ? (
+              <>
+                <br />
+                {labels.avatarLabel}：<a class="zy-content-link" href={avatarUrl}>{avatarUrl}</a>
+              </>
             ) : null}
-          </>
-        )}
+            <br />
+            {labels.siteRssLabel}：<a class="zy-content-link" href={rssHref}>{rssUrl}</a>
+            <br />
+            <b>{labels.exchangeLinks}</b>：{applyNode}
+          </p>
 
-        {hasNotice ? (
-          <section class="zy-friend-notice" id="zy-friend-notice">
-            <div class="zy-friend-notice-header">
+          {friends.length === 0 ? (
+            <RinEmptyState title={site.t("friends.empty")} />
+          ) : (
+            <>
+              <h2>{available.length > 0 ? labels.friendsSectionHeading : labels.awayHeading}</h2>
+              {available.length > 0 ? renderFriendList(available) : null}
+              {away.length > 0 ? (
+                <>
+                  {available.length > 0 ? <h2>{labels.awayHeading}</h2> : null}
+                  {renderFriendList(away, true)}
+                </>
+              ) : null}
+            </>
+          )}
+
+          {hasNotice ? (
+            <section class="zy-friend-notice" id="zy-friend-notice">
               <h2>{site.t("friends.applyTitle")}</h2>
-              {slots.friendApply}
-            </div>
-            <div class="rin-prose zy-prose zy-friend-notice-body">
               <RawHtml html={noticeHtml} />
-            </div>
-          </section>
-        ) : null}
+            </section>
+          ) : null}
+        </div>
       </div>
     </BaseLayout>
   );

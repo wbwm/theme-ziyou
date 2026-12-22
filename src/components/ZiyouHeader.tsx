@@ -187,6 +187,9 @@ export function ZiyouHeader({ site, labels, homeHref, headerActions }: Props) {
                 type="button"
                 class="zy-icon-btn zy-mode-btn"
                 data-ziyou-theme-toggle="cycle"
+                data-label-light={labels.themeLight}
+                data-label-dark={labels.themeDark}
+                data-label-auto={labels.themeAuto}
                 aria-label={labels.themeAuto}
                 title={labels.themeAuto}
               >

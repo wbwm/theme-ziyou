@@ -6,10 +6,10 @@ import { formatDateTimeInTz, resolveSiteTimeZone } from "../lib/format-time.ts";
 import { BaseLayout } from "../layouts/BaseLayout.tsx";
 import type { MomentsPageViewModel } from "../types.ts";
 
-function mediaGridLayout(count: number): "single" | "two" | "three" {
-  if (count <= 1) return "single";
-  if (count === 2 || count === 4) return "two";
-  return "three";
+function mediaLayoutClass(count: number): string {
+  if (count <= 0) return "1";
+  if (count > 4) return "many";
+  return String(count);
 }
 
 function authorInitial(name: string): string {
@@ -25,7 +25,6 @@ export function Moments({ model, slots, render }: ThemePageProps<MomentsPageView
   const page = Math.max(1, model.page ?? 1);
   const pageSize = Math.max(1, model.pageSize ?? 20);
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
-  const hasImages = moments.some((m) => m.media.length > 0);
 
   const hasCode = moments.some((m) => m.renderedHtml.includes("<pre"));
   const hasMath = moments.some(
@@ -43,67 +42,60 @@ export function Moments({ model, slots, render }: ThemePageProps<MomentsPageView
       title={labels.momentsTitle}
       description={labels.momentsSubtitle}
     >
-      <div class="zy-wrapper">
-        <ZiyouPageHeading
-          title={labels.momentsTitle}
-          subtitle={labels.momentsSubtitle}
-          aside={labels.momentCount(total)}
-          action={
-            hasImages ? (
-              <button
-                type="button"
-                class="zy-filter-btn"
-                data-ziyou-gallery-filter=""
-                aria-pressed="false"
-              >
-                {labels.galleryOnlyImages}
-              </button>
-            ) : undefined
-          }
-        />
+      <div class="zy-wrapper zy-memos-page">
+        <ZiyouPageHeading title={labels.momentsTitle} subtitle={labels.momentsSubtitle} />
 
         {moments.length === 0 ? (
           <RinEmptyState title={site.t("moments.empty")} />
         ) : (
-          <section class="zy-moments-feed" aria-label={labels.momentsTitle}>
+          <section class="zy-moments-feed memos-list" aria-label={labels.momentsTitle}>
             {moments.map((moment) => (
               <article
-                class="zy-moment-item"
+                class="memos-item"
                 data-rin-lightbox-group=""
                 data-has-media={moment.media.length > 0 ? "true" : undefined}
               >
-                <div class="zy-moment-avatar" aria-hidden="true">
-                  {moment.authorAvatar ? (
-                    <img src={moment.authorAvatar} alt={moment.authorName} loading="lazy" />
-                  ) : (
-                    <span>{authorInitial(moment.authorName)}</span>
-                  )}
-                </div>
-                <div class="zy-moment-body">
-                  <div class="zy-moment-author">{moment.authorName}</div>
+                <header class="memos-item-head">
+                  <div class="memos-avatar">
+                    {moment.authorAvatar ? (
+                      <img src={moment.authorAvatar} alt={moment.authorName} loading="lazy" />
+                    ) : (
+                      <span aria-hidden="true">{authorInitial(moment.authorName)}</span>
+                    )}
+                  </div>
+                  <div class="memos-meta">
+                    <div class="memos-author-row">
+                      <span class="memos-author">{moment.authorName}</span>
+                    </div>
+                    <div class="memos-time-row">
+                      <time datetime={moment.createdAt} class="memos-time">
+                        {formatDateTimeInTz(moment.createdAt, tz)}
+                      </time>
+                    </div>
+                  </div>
+                </header>
+
+                <div class="memos-body">
                   {moment.renderedHtml.trim() ? (
-                    <div class="rin-prose zy-prose zy-moment-prose">
+                    <div class="rin-prose memos-content">
                       <RawHtml html={moment.renderedHtml} />
                     </div>
                   ) : null}
                   {moment.media.length > 0 ? (
-                    <div class="zy-moment-media-grid" data-layout={mediaGridLayout(moment.media.length)}>
+                    <div class={`memos-images memos-images--${mediaLayoutClass(moment.media.length)}`}>
                       {moment.media.map((url) => (
-                        <img
-                          src={url}
-                          alt=""
-                          loading="lazy"
-                          class="zy-moment-media"
-                          data-rin-lightbox-target=""
-                        />
+                        <a class="memos-image" href={url} target="_blank" rel="noopener noreferrer">
+                          <img
+                            src={url}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            data-rin-lightbox-target=""
+                          />
+                        </a>
                       ))}
                     </div>
                   ) : null}
-                  <footer class="zy-moment-footer">
-                    <time datetime={moment.createdAt} class="zy-moment-time">
-                      {formatDateTimeInTz(moment.createdAt, tz)}
-                    </time>
-                  </footer>
                 </div>
               </article>
             ))}

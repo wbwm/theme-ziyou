@@ -20,6 +20,9 @@ export function ZiyouFloating({ labels, showFloating, showProgress }: Props) {
             type="button"
             class="zy-float-btn zy-float-theme"
             data-ziyou-theme-toggle=""
+            data-label-light={labels.themeLight}
+            data-label-dark={labels.themeDark}
+            data-label-auto={labels.themeAuto}
             aria-label={labels.themeDark}
             title={labels.themeDark}
           >

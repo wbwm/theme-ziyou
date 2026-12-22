@@ -10,7 +10,6 @@ export function Archive({ model, slots, render }: ThemePageProps<ArchivePageView
   const { site, groups } = model;
   const labels = getZiyouLabels(site.locale);
   const tz = resolveSiteTimeZone(site);
-  const total = groups.reduce((sum, group) => sum + group.entries.length, 0);
 
   return (
     <BaseLayout
@@ -19,13 +18,10 @@ export function Archive({ model, slots, render }: ThemePageProps<ArchivePageView
       headerActions={slots.headerActions}
       title={labels.archiveTitle}
       description={labels.archiveSubtitle}
+      isFeed={true}
     >
       <div class="zy-wrapper">
-        <ZiyouPageHeading
-          title={labels.archiveTitle}
-          subtitle={labels.archiveSubtitle}
-          aside={labels.postCount(total)}
-        />
+        <ZiyouPageHeading title={labels.archiveTitle} subtitle={labels.archiveSubtitle} />
 
         {groups.length === 0 ? (
           <RinEmptyState title={site.t("archive.empty")} />
@@ -33,27 +29,33 @@ export function Archive({ model, slots, render }: ThemePageProps<ArchivePageView
           <div class="zy-archive">
             {groups.map((group) => (
               <section class="zy-archive-year" id={`year-${group.year}`}>
-                <h2>
-                  <span class="zy-archive-year-num">{group.year}</span>
+                <h2 class="zy-archive-year-title">
+                  {group.year}年
                   <span class="zy-archive-year-count">{labels.postCount(group.entries.length)}</span>
                 </h2>
-                <ul>
+                <div class="zy-post-list">
                   {group.entries.map((entry) => {
                     const rawDate = entry.publishedAt ?? entry.updatedAt;
-                    const dateText = formatDateInTz(rawDate, tz).slice(5, 10).replace("-", "/");
+                    const dateText = formatDateInTz(rawDate, tz);
                     const href = buildLocalizedPath(
                       entry.path ?? `/post/${entry.slug}`,
                       site.locale,
                       site.defaultLocale,
                     );
                     return (
-                      <li>
-                        <time datetime={rawDate}>{dateText}</time>
-                        <a href={href}>{entry.title}</a>
-                      </li>
+                      <article class="zy-post-item" data-rin-entry-id={String(entry.id)}>
+                        <div class="zy-post-item-main">
+                          <h3 class="zy-post-item-title">
+                            <a href={href}>{entry.title}</a>
+                          </h3>
+                        </div>
+                        <time class="zy-post-item-meta" datetime={rawDate}>
+                          {dateText}
+                        </time>
+                      </article>
                     );
                   })}
-                </ul>
+                </div>
               </section>
             ))}
           </div>

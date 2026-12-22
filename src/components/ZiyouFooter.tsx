@@ -101,57 +101,57 @@ export function ZiyouFooter({ site, labels, rssHref, footerExtra }: Props) {
           </a>
         </div>
 
-        <div class="zy-footer-signature" aria-hidden="true">
-          <svg height="22" viewBox="0 0 180 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
-            <path d="M4 19c18-11 34-15 44-8 8 6-6 14-14 9-9-6 4-17 20-14 14 3 20 15 34 14 12-1 20-13 36-12 14 1 26 8 48 3" />
-          </svg>
-        </div>
-
-        {runningDays !== null ? (
-          <p class="zy-footer-runtime">{labels.runningTime(runningDays)}</p>
-        ) : null}
-
-        {site.footerHtml ? (
-          <div class="zy-footer-custom">
-            <RawHtml html={site.footerHtml} />
+        <div class="zy-footer-copyright">
+          <div class="zy-footer-signature" aria-hidden="true">
+            <svg height="22" viewBox="0 0 180 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <path d="M4 19c18-11 34-15 44-8 8 6-6 14-14 9-9-6 4-17 20-14 14 3 20 15 34 14 12-1 20-13 36-12 14 1 26 8 48 3" />
+            </svg>
           </div>
-        ) : null}
 
-        {footerExtra ? <div class="rin-slot-footer-extra">{footerExtra}</div> : null}
+          {runningDays !== null ? (
+            <span class="zy-footer-runtime">{labels.runningTime(runningDays)}</span>
+          ) : null}
 
-        {collections.length > 0 ? (
-          <ul class="zy-footer-collections" aria-label={labels.collectionsHeading}>
-            <li class="zy-footer-collections-title">{labels.collectionsHeading}：</li>
-            {collections.map((item) => (
-              <li>
-                <a href={item.href} target="_blank" rel="noopener noreferrer" class="zy-content-link">
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : null}
+          {site.footerHtml ? (
+            <div class="zy-footer-custom">
+              <RawHtml html={site.footerHtml} />
+            </div>
+          ) : null}
 
-        <p class="zy-footer-copyright">
-          <span>© {yearRange} {site.siteName}</span>
-          <span class="zy-footer-dot" aria-hidden="true">·</span>
-          <span>
+          {footerExtra ? <div class="rin-slot-footer-extra">{footerExtra}</div> : null}
+
+          {collections.length > 0 ? (
+            <ul class="zy-footer-collections" aria-label={labels.collectionsHeading}>
+              <li class="zy-footer-collections-title">{labels.collectionsHeading}：</li>
+              {collections.map((item) => (
+                <li>
+                  <a href={item.href} target="_blank" rel="noopener noreferrer" class="zy-content-link">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
+          <span class="zy-footer-built">
+            © {yearRange} {site.siteName}
+            <span class="zy-footer-dot" aria-hidden="true">·</span>
             {labels.poweredBy}
             {versionLabel ? ` ${versionLabel}` : ""}
+            <span class="zy-footer-dot" aria-hidden="true">·</span>
+            <a href="/rss.xml">RSS</a>
+            <span class="zy-footer-dot" aria-hidden="true">·</span>
+            <a href="/atom.xml">Atom</a>
+            <span class="zy-footer-dot" aria-hidden="true">·</span>
+            <a href="/feed.json">JSON</a>
+            {showAdminLink ? (
+              <>
+                <span class="zy-footer-dot" aria-hidden="true">·</span>
+                <a href="/admin/">{labels.adminDashboard}</a>
+              </>
+            ) : null}
           </span>
-          <span class="zy-footer-dot" aria-hidden="true">·</span>
-          <a href="/rss.xml">RSS</a>
-          <span class="zy-footer-dot" aria-hidden="true">·</span>
-          <a href="/atom.xml">Atom</a>
-          <span class="zy-footer-dot" aria-hidden="true">·</span>
-          <a href="/feed.json">JSON</a>
-          {showAdminLink ? (
-            <>
-              <span class="zy-footer-dot" aria-hidden="true">·</span>
-              <a href="/admin/">{labels.adminDashboard}</a>
-            </>
-          ) : null}
-        </p>
+        </div>
       </div>
     </footer>
   );

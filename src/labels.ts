@@ -28,6 +28,7 @@ export interface ZiyouLabels {
   categoriesSubtitle: string;
   friendsTitle: string;
   friendsSubtitle: string;
+  friendsSectionHeading: string;
   galleryTitle: string;
   gallerySubtitle: string;
   activityTitle: string;
@@ -44,6 +45,7 @@ export interface ZiyouLabels {
   siteDescLabel: string;
   siteUrlLabel: string;
   siteRssLabel: string;
+  avatarLabel: string;
   friendsCount: (count: number) => string;
   tagsCount: (count: number) => string;
   categoriesCount: (count: number) => string;
@@ -103,6 +105,7 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     categoriesSubtitle: "分门别类，各归其位。",
     friendsTitle: "友圈",
     friendsSubtitle: "浮世相逢，互照微光。",
+    friendsSectionHeading: "朋友们",
     galleryTitle: "画廊",
     gallerySubtitle: "光影入卷，须臾可藏。",
     activityTitle: "动态",
@@ -119,6 +122,7 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     siteDescLabel: "描述",
     siteUrlLabel: "URL",
     siteRssLabel: "RSS",
+    avatarLabel: "头像",
     friendsCount: (count) => `${count} 位朋友`,
     tagsCount: (count) => `共 ${count} 个标签`,
     categoriesCount: (count) => `共 ${count} 个分类`,
@@ -176,6 +180,7 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     categoriesSubtitle: "分門別類，各歸其位。",
     friendsTitle: "友圈",
     friendsSubtitle: "浮世相逢，互照微光。",
+    friendsSectionHeading: "朋友們",
     galleryTitle: "畫廊",
     gallerySubtitle: "光影入卷，須臾可藏。",
     activityTitle: "動態",
@@ -192,6 +197,7 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     siteDescLabel: "描述",
     siteUrlLabel: "URL",
     siteRssLabel: "RSS",
+    avatarLabel: "頭像",
     friendsCount: (count) => `${count} 位朋友`,
     tagsCount: (count) => `共 ${count} 個標籤`,
     categoriesCount: (count) => `共 ${count} 個分類`,
@@ -249,6 +255,7 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     categoriesSubtitle: "Everything in its own place.",
     friendsTitle: "Friends",
     friendsSubtitle: "Passing encounters, quiet mutual light.",
+    friendsSectionHeading: "Friends",
     galleryTitle: "Gallery",
     gallerySubtitle: "Moments caught in light and shadow.",
     activityTitle: "Activity",
@@ -265,6 +272,7 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     siteDescLabel: "Description",
     siteUrlLabel: "URL",
     siteRssLabel: "RSS",
+    avatarLabel: "Avatar",
     friendsCount: (count) => `${count} friends`,
     tagsCount: (count) => `${count} tags`,
     categoriesCount: (count) => `${count} categories`,
@@ -322,6 +330,7 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     categoriesSubtitle: "それぞれの棚に収める。",
     friendsTitle: "友達",
     friendsSubtitle: "巡り逢い、静かに照らし合う。",
+    friendsSectionHeading: "友達",
     galleryTitle: "ギャラリー",
     gallerySubtitle: "光と影の一瞬を残す。",
     activityTitle: "アクティビティ",
@@ -338,6 +347,7 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     siteDescLabel: "説明",
     siteUrlLabel: "URL",
     siteRssLabel: "RSS",
+    avatarLabel: "アバター",
     friendsCount: (count) => `${count} 人の友達`,
     tagsCount: (count) => `${count} 個のタグ`,
     categoriesCount: (count) => `${count} 個のカテゴリー`,

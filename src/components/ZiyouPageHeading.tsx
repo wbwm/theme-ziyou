@@ -10,12 +10,14 @@ interface Props {
 export function ZiyouPageHeading({ title, subtitle, aside, action }: Props) {
   return (
     <header class="zy-page-heading">
-      <div class="zy-page-heading-top">
-        <h1>{title}</h1>
-        {aside ? <span class="zy-page-heading-aside">{aside}</span> : null}
-      </div>
+      <h1 class="zy-page-title">{title}</h1>
       {subtitle ? <p class="zy-page-subtitle">{subtitle}</p> : null}
-      {action ? <div class="zy-page-heading-action">{action}</div> : null}
+      {aside || action ? (
+        <div class="zy-page-meta">
+          {aside ? <span class="zy-page-heading-aside">{aside}</span> : null}
+          {action ? <span class="zy-page-heading-action">{action}</span> : null}
+        </div>
+      ) : null}
     </header>
   );
 }

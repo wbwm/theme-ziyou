@@ -59,6 +59,8 @@ export function Entry({ model, slots, render }: ThemePageProps<EntryPageViewMode
             ) : null}
 
             <header class="zy-entry-heading">
+              <h1 class="zy-entry-title">{entry.title}</h1>
+
               <div class="zy-entry-meta">
                 <time datetime={publishedDate}>{publishedDate}</time>
                 {updatedDate !== publishedDate ? (
@@ -94,8 +96,6 @@ export function Entry({ model, slots, render }: ThemePageProps<EntryPageViewMode
                   data-entry-slug={entry.slug}
                 />
               </div>
-
-              <h1 class="zy-entry-title">{entry.title}</h1>
 
               {entry.tags.length > 0 ? (
                 <div class="zy-entry-tags">

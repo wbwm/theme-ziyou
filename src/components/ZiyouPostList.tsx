@@ -60,7 +60,7 @@ export function ZiyouPostList({ site, entries, emptyTitle, limit }: Props) {
                 <p class="zy-post-item-summary">{entry.summary}</p>
               ) : null}
             </div>
-            <time class="zy-post-item-date" datetime={rawDate}>
+            <time class="zy-post-item-meta" datetime={rawDate}>
               {dateText}
             </time>
           </article>

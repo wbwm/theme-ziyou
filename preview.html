@@ -1,7 +1,14 @@
-<!doctype html><html class="theme-ziyou light" data-color-mode="light" data-color-preference="auto"><head><meta charset="utf-8"><title>自留地主题 · 模块预览</title>
+<!doctype html>
+<html lang="zh-CN" class="theme-ziyou light" data-color-mode="light" data-color-preference="auto">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自留地主题 · 模块预览</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>html.theme-ziyou {
   color-scheme: light;
+  --zy-heading: #0a0d1f;
   --zy-accent: #17685b;
+  --zy-on-accent: #ffffff;
   --zy-accent-soft: #e8f3f0;
   --zy-link: #17685b;
   --zy-link-hover: #0f4f45;
@@ -9,17 +16,22 @@
   --zy-canvas: #ffffff;
   --zy-surface: #ffffff;
   --zy-surface-muted: #f8f9fa;
+  --zy-surface-hover: #f2f4f6;
   --zy-text: #293241;
   --zy-text-soft: #4b5563;
   --zy-muted: #737780;
   --zy-border: #e5e7eb;
   --zy-border-hover: #c2c4ca;
   --zy-control-border: #c2c4ca;
-  --zy-selection: #d9ece7;
+  --zy-selection: #fffba0;
+  --zy-code-bg: #f3f4f6;
+  --zy-code-inline-bg: #f8f9fa;
+  --zy-table-stripe: #e5e7eb;
+  --zy-table-odd: #ffffff;
   --zy-content-max: 805px;
   --zy-reading-max: 760px;
   --zy-gutter: 30px;
-  --zy-radius: 12px;
+  --zy-radius: 6px;
   --zy-radius-pill: 999px;
   --zy-shadow: 0 6px 28px rgba(41, 50, 65, 0.09);
   --zy-font-body: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
@@ -34,13 +46,13 @@
   --rin-text: var(--zy-text);
   --rin-text-muted: var(--zy-muted);
   --rin-accent: var(--zy-accent);
-  --rin-accent-foreground: #ffffff;
-  --rin-radius-sm: 8px;
-  --rin-radius-md: 12px;
-  --rin-radius-lg: 18px;
+  --rin-accent-foreground: var(--zy-on-accent);
+  --rin-radius-sm: 6px;
+  --rin-radius-md: 8px;
+  --rin-radius-lg: 12px;
   --rin-shadow-sm: 0 2px 10px rgba(41, 50, 65, 0.05);
   --rin-shadow-lg: var(--zy-shadow);
-  --rin-code-bg: #f6f8fa;
+  --rin-code-bg: #f3f4f6;
   --rin-code-fg: #24292e;
   --rin-comment-bg: var(--zy-surface);
   --rin-comment-border: var(--zy-border);
@@ -49,27 +61,35 @@
   --rin-comment-accent: var(--zy-accent);
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
-  scrollbar-gutter: stable;
 }
 html.theme-ziyou.dark,
 html.theme-ziyou[data-color-mode="dark"] {
   color-scheme: dark;
+  --zy-heading: #c2c4ca;
+  --zy-accent: #85cfb9;
+  --zy-on-accent: #1b2422;
   --zy-link: #85cfb9;
   --zy-link-hover: #a8e2d1;
   --zy-accent-soft: #273b37;
+  --zy-highlight: #85cfb9;
   --zy-canvas: #222327;
-  --zy-surface: #292a2f;
-  --zy-surface-muted: #2f3034;
+  --zy-surface: #28292d;
+  --zy-surface-muted: #2d2d2d;
+  --zy-surface-hover: #34353a;
   --zy-text: #c2c4ca;
   --zy-text-soft: #d2d4d9;
-  --zy-muted: #999ea2;
+  --zy-muted: #999999;
   --zy-border: #2f3034;
   --zy-border-hover: #54565c;
   --zy-control-border: #54565c;
-  --zy-selection: #354b46;
+  --zy-selection: #4a4d56;
+  --zy-code-bg: #2d2d2d;
+  --zy-code-inline-bg: #2d2d2d;
+  --zy-table-stripe: #2d2d2d;
+  --zy-table-odd: #222327;
   --zy-shadow: 0 6px 28px rgba(0, 0, 0, 0.28);
   --rin-accent-foreground: #1b2422;
-  --rin-code-bg: #2b2d33;
+  --rin-code-bg: #2d2d2d;
   --rin-code-fg: #e1e4e8;
 }
 *,
@@ -77,13 +97,16 @@ html.theme-ziyou[data-color-mode="dark"] {
 *::after {
   box-sizing: border-box;
 }
+html.theme-ziyou {
+  overflow-x: hidden;
+}
 body {
   margin: 0;
   min-height: 100vh;
   overflow-x: hidden;
   color: var(--zy-text);
   background-color: var(--zy-canvas);
-  font: 500 17px / 1.75 var(--zy-font-body);
+  font: 500 18px / 1.65 var(--zy-font-body);
   -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -95,6 +118,11 @@ html.notransition body {
 }
 ::selection {
   background: var(--zy-selection);
+  color: var(--zy-heading);
+}
+mark {
+  background: var(--zy-selection);
+  color: var(--zy-heading);
 }
 h1,
 h2,
@@ -102,17 +130,17 @@ h3,
 h4,
 h5,
 h6 {
-  color: var(--zy-text);
-  font-weight: 600;
+  color: var(--zy-heading);
+  font-weight: 700;
   line-height: 1.45;
 }
 p {
-  margin: 0 0 1em;
+  margin: 10px 0;
 }
 hr {
   border: 0;
   border-top: 1px solid var(--zy-border);
-  margin: 2.2em 0;
+  margin: 10px 0;
 }
 a {
   color: var(--zy-link);
@@ -133,6 +161,7 @@ summary:focus-visible {
 img {
   max-width: 100%;
   height: auto;
+  vertical-align: middle;
 }
 button,
 input {
@@ -142,14 +171,27 @@ button {
   cursor: pointer;
 }
 .zy-content-link {
-  color: var(--zy-link);
+  color: inherit;
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--zy-link) 42%, transparent);
-  text-underline-offset: 4px;
+  text-decoration-style: solid;
+  text-decoration-color: rgba(41, 50, 65, 0.35);
   text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-skip-ink: auto;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 .zy-content-link:hover,
 .zy-content-link:focus-visible {
+  color: inherit;
+  text-decoration-style: dashed;
+  text-decoration-color: var(--zy-link);
+}
+html.theme-ziyou.dark .zy-content-link,
+html.theme-ziyou[data-color-mode="dark"] .zy-content-link {
+  text-decoration-color: rgba(194, 196, 202, 0.4);
+}
+html.theme-ziyou.dark .zy-content-link:hover,
+html.theme-ziyou[data-color-mode="dark"] .zy-content-link:focus-visible {
   text-decoration-color: var(--zy-link);
 }
 .zy-wrapper {
@@ -159,8 +201,8 @@ button {
   position: relative;
 }
 .zy-main {
-  min-height: calc(100vh - 220px);
-  padding: 0 0 3.5rem;
+  min-height: calc(100vh - 260px);
+  padding: 0 0 2.5rem;
 }
 .zy-skip-link {
   position: fixed;
@@ -169,13 +211,13 @@ button {
   z-index: 999;
   padding: 8px 14px;
   background: var(--zy-accent);
-  color: #fff;
+  color: var(--zy-on-accent);
   border-radius: var(--zy-radius-pill);
   font-size: 14px;
 }
 .zy-skip-link:focus {
   top: 12px;
-  color: #fff;
+  color: var(--zy-on-accent);
 }
 .zy-edge-scrim {
   position: fixed;
@@ -185,14 +227,7 @@ button {
   pointer-events: none;
   z-index: 50;
   opacity: 0.55;
-}
-.zy-edge-scrim--top {
-  top: 0;
-  background: linear-gradient(to bottom, var(--zy-canvas), transparent);
-}
-.zy-edge-scrim--bottom {
-  bottom: 0;
-  background: linear-gradient(to top, var(--zy-canvas), transparent);
+  display: none;
 }
 .zy-setup-banner {
   margin: 3rem auto;
@@ -204,13 +239,13 @@ button {
 .zy-pill-button {
   display: inline-block;
   padding: 7px 18px;
-  border-radius: var(--zy-radius-pill);
+  border-radius: var(--zy-radius);
   background: var(--zy-accent);
-  color: #fff;
+  color: var(--zy-on-accent);
   font-size: 14px;
 }
 .zy-pill-button:hover {
-  color: #fff;
+  color: var(--zy-on-accent);
   opacity: 0.9;
 }
 .sr-only {
@@ -244,11 +279,10 @@ button {
 }
 .zy-tag-chip {
   display: inline-block;
-  font-family: var(--zy-font-mono);
-  font-size: 12px;
+  font-size: 0.8em;
   line-height: 1.5;
   color: var(--zy-muted);
-  margin-right: 10px;
+  margin-right: 0.5em;
 }
 .zy-tag-chip:hover {
   color: var(--zy-link);
@@ -258,9 +292,9 @@ button {
   z-index: 100;
 }
 .zy-navbar {
-  max-width: calc(var(--zy-content-max) + 85px);
+  max-width: 840px;
   margin: 0 auto;
-  padding: 0.55rem 30px;
+  padding: 0.5rem 0.3rem;
   border-bottom: 1px solid var(--zy-border);
 }
 .zy-menu {
@@ -268,33 +302,36 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 34px;
+  min-height: 40px;
 }
 .zy-logo {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  color: var(--zy-text);
-  border-radius: 8px;
+  width: 40px;
+  height: 40px;
+  color: var(--zy-heading);
+  border-radius: 6px;
   flex-shrink: 0;
+}
+.zy-logo svg {
+  width: 24px;
+  height: 24px;
 }
 .zy-logo:hover {
   color: var(--zy-link);
-  background: var(--zy-surface-muted);
 }
 .zy-trigger {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.6rem;
   flex: 1;
   justify-content: flex-end;
 }
 .zy-trigger-container {
   display: flex;
   align-items: center;
-  gap: 0.15rem;
+  gap: 0;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -303,69 +340,122 @@ button {
   display: inline-flex;
   align-items: center;
 }
-.zy-trigger-container a,
-.zy-trigger-container button {
+.zy-trigger-container > li > a,
+.zy-trigger-container > li > button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 9px;
+  padding: 0.3rem 0.5rem;
   border: 0;
   background: transparent;
-  color: var(--zy-text);
-  font-size: 14px;
+  color: var(--zy-heading);
+  font-family: inherit;
+  font-size: 18px;
   font-weight: 500;
-  line-height: 1.6;
+  line-height: 2.05;
+  letter-spacing: 0.015rem;
   white-space: nowrap;
-  border-radius: 6px;
+  opacity: 0.7;
+  transition: color 0.2s ease, opacity 0.2s ease;
 }
-.zy-trigger-container a:hover,
-.zy-trigger-container button:hover,
-.zy-trigger-container a[aria-current="page"],
-.zy-trigger-container .is-active > .zy-nav-trigger {
+.zy-trigger-container > li > a::after,
+.zy-trigger-container > li > button::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.15rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, currentColor, transparent);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+  pointer-events: none;
+}
+.zy-trigger-container > li > a:hover,
+.zy-trigger-container > li > a:focus-visible,
+.zy-trigger-container > li > button:hover,
+.zy-trigger-container > li > button:focus-visible {
+  opacity: 1;
   color: var(--zy-link);
 }
+.zy-trigger-container > li > a:hover::after,
+.zy-trigger-container > li > a:focus-visible::after,
+.zy-trigger-container > li > button:hover::after,
+.zy-trigger-container > li > button:focus-visible::after,
+.zy-trigger-container > li > a[aria-current="page"]::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+.zy-trigger-container > li > a[aria-current="page"] {
+  opacity: 1;
+  font-weight: 700;
+  color: var(--zy-heading);
+}
+.zy-trigger-container .is-active > .zy-nav-trigger,
+.zy-trigger-container .is-active > .zy-nav-trigger:hover {
+  opacity: 1;
+  font-weight: 700;
+  color: var(--zy-heading);
+}
+.zy-trigger-container .zy-nav-dropdown.is-active > .zy-nav-trigger::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
 .zy-menu-separator {
-  margin: 0 4px;
-  color: var(--zy-border-hover);
-  font-size: 13px;
+  margin: 0 0.7rem 0 0.3rem;
+  padding: 0.3rem 0;
+  color: var(--zy-heading);
+  font-size: 18px;
+  line-height: 2.05;
+  opacity: 0.7;
 }
 .zy-search-trigger {
   gap: 6px !important;
 }
 .zy-search-trigger-label {
-  font-size: 14px;
+  font-size: 18px;
+}
+.zy-search-trigger svg {
+  width: 18px;
+  height: 18px;
 }
 .zy-header-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 .zy-icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   padding: 0;
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--zy-text);
+  color: var(--zy-heading);
+  opacity: 0.8;
 }
 .zy-icon-btn:hover {
   color: var(--zy-link);
-  background: var(--zy-surface-muted);
+  opacity: 1;
+  background: transparent;
 }
 .zy-icon-sunny,
 .zy-icon-moon {
   display: none;
 }
-html.theme-ziyou[data-color-mode="light"] .zy-icon-sunny,
-html.theme-ziyou.light .zy-icon-sunny {
+html.theme-ziyou[data-color-mode="light"] .zy-icon-moon,
+html.theme-ziyou.light .zy-icon-moon {
   display: block;
 }
-html.theme-ziyou[data-color-mode="dark"] .zy-icon-moon,
-html.theme-ziyou.dark .zy-icon-moon {
+html.theme-ziyou[data-color-mode="dark"] .zy-icon-sunny,
+html.theme-ziyou.dark .zy-icon-sunny {
   display: block;
 }
 /* Host locale dropdown */
@@ -377,11 +467,12 @@ html.theme-ziyou.dark .zy-icon-moon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   cursor: pointer;
-  color: var(--zy-text);
+  color: var(--zy-heading);
+  opacity: 0.8;
 }
 .zy-header .rin-header-locale-menu > summary::-webkit-details-marker {
   display: none;
@@ -405,8 +496,8 @@ html.theme-ziyou.dark .zy-icon-moon {
   align-items: center;
   justify-content: space-between;
   padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 13px;
+  border-radius: 6px;
+  font-size: 15px;
   color: var(--zy-text);
 }
 .zy-header .rin-header-locale-link:hover {
@@ -419,21 +510,47 @@ html.theme-ziyou.dark .zy-icon-moon {
   display: inline-flex;
 }
 .zy-nav-trigger {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  padding: 4px 9px;
+  padding: 0.3rem 0.5rem;
   border: 0;
   background: transparent;
-  color: var(--zy-text);
-  font-size: 14px;
+  color: var(--zy-heading);
+  font-family: inherit;
+  font-size: 18px;
   font-weight: 500;
+  line-height: 2.05;
+  letter-spacing: 0.015rem;
   white-space: nowrap;
-  border-radius: 6px;
+  opacity: 0.7;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+.zy-nav-trigger::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.15rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, currentColor, transparent);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+  pointer-events: none;
 }
 .zy-nav-trigger:hover,
 .zy-nav-dropdown.is-open > .zy-nav-trigger {
   color: var(--zy-link);
+  opacity: 1;
+}
+.zy-nav-trigger:hover::after,
+.zy-nav-dropdown.is-open > .zy-nav-trigger::after {
+  opacity: 1;
+  transform: scaleX(1);
 }
 .zy-nav-chevron {
   display: inline-flex;
@@ -443,7 +560,7 @@ html.theme-ziyou.dark .zy-icon-moon {
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
-  min-width: 150px;
+  min-width: 160px;
   padding: 6px;
   background: var(--zy-surface);
   border: 1px solid var(--zy-border);
@@ -459,9 +576,9 @@ html.theme-ziyou.dark .zy-icon-moon {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 13px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 15px;
   color: var(--zy-text);
 }
 .zy-nav-menu-item:hover,
@@ -471,18 +588,18 @@ html.theme-ziyou.dark .zy-icon-moon {
 }
 .zy-nav-menu-heading {
   padding: 6px 10px 3px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--zy-muted);
 }
 /* Mobile nav drawer */
 .zy-nav-toggle {
   display: none;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--zy-text);
+  color: var(--zy-heading);
   align-items: center;
   justify-content: center;
 }
@@ -490,8 +607,8 @@ html.theme-ziyou.dark .zy-icon-moon {
 .zy-nav-icon::before,
 .zy-nav-icon::after {
   display: block;
-  width: 20px;
-  height: 1.6px;
+  width: 22px;
+  height: 1.8px;
   background: currentColor;
   border-radius: 2px;
   transition: transform 180ms var(--zy-ease), opacity 180ms ease;
@@ -506,19 +623,19 @@ html.theme-ziyou.dark .zy-icon-moon {
   left: 0;
 }
 .zy-nav-icon::before {
-  top: -6px;
+  top: -7px;
 }
 .zy-nav-icon::after {
-  top: 6px;
+  top: 7px;
 }
 .zy-nav-toggle[aria-expanded="true"] .zy-nav-icon {
   background: transparent;
 }
 .zy-nav-toggle[aria-expanded="true"] .zy-nav-icon::before {
-  transform: translateY(6px) rotate(45deg);
+  transform: translateY(7px) rotate(45deg);
 }
 .zy-nav-toggle[aria-expanded="true"] .zy-nav-icon::after {
-  transform: translateY(-6px) rotate(-45deg);
+  transform: translateY(-7px) rotate(-45deg);
 }
 .zy-nav {
   display: none;
@@ -578,7 +695,7 @@ html.theme-ziyou.dark .zy-icon-moon {
   background: transparent;
   color: var(--zy-text);
   font-family: var(--zy-font-body);
-  font-size: 16px;
+  font-size: 18px;
   outline: 0;
 }
 .zy-search-form input::placeholder {
@@ -587,18 +704,18 @@ html.theme-ziyou.dark .zy-icon-moon {
 .zy-search-submit {
   padding: 5px 14px;
   border: 0;
-  border-radius: var(--zy-radius-pill);
+  border-radius: var(--zy-radius);
   background: var(--zy-accent);
-  color: #fff;
-  font-size: 13px;
+  color: var(--zy-on-accent);
+  font-size: 15px;
 }
 .zy-search-close {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border: 0;
   background: transparent;
   color: var(--zy-muted);
-  font-size: 22px;
+  font-size: 24px;
   line-height: 1;
 }
 .zy-search-close:hover {
@@ -606,70 +723,76 @@ html.theme-ziyou.dark .zy-icon-moon {
 }
 .zy-search-hint {
   margin: 10px 0 0;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--zy-muted);
   font-family: var(--zy-font-mono);
 }
+/* Author hero (xiaoten: .author / .author-avatar / .author-name / .author-bio) */
 .zy-author {
-  margin: 3rem 0 2.6rem;
+  margin: 3rem 0;
   text-align: center;
 }
 .zy-author-avatar {
   display: block;
-  width: 96px;
-  height: 96px;
-  margin: 0 auto 0.85rem;
+  width: 70px;
+  height: 70px;
+  margin: 0 auto;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid var(--zy-border);
   background: var(--zy-surface-muted);
 }
 .zy-author-avatar--fallback {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--zy-accent);
-  font-size: 36px;
-  font-weight: 600;
+  color: var(--zy-link);
+  font-size: 28px;
+  font-weight: 700;
 }
 .zy-author-name {
-  margin: 0 0 4px;
-  font-size: 1.55rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  margin: 10px 0 2px;
+  font-size: 1.3em;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--zy-heading);
 }
 .zy-author-bio {
-  margin: 0;
-  min-height: 1.8em;
-  color: var(--zy-text-soft);
-  font-size: 15px;
-  font-weight: 400;
+  margin: 10px auto 0;
+  max-width: 393px;
+  min-height: 1.688em;
+  color: var(--zy-text);
+  font-size: 0.95em;
+  font-weight: 500;
+  line-height: 1.688;
+  opacity: 0.9;
 }
+.zy-bio-text {
+  white-space: pre-wrap;
+}
+/* Blinking " / " cursor like xiaoten .author-bio.with-cursor */
 .zy-bio-cursor {
-  display: inline-block;
-  width: 2px;
-  height: 1.05em;
+  display: inline;
   margin-left: 2px;
-  vertical-align: -0.16em;
-  background: var(--zy-accent);
-  animation: zy-cursor-blink 0.9s steps(1) infinite;
+  color: var(--zy-link);
+  font-weight: 700;
+  animation: zy-cursor-blink 1s infinite;
 }
 @keyframes zy-cursor-blink {
   0%,
-  50% {
+  100% {
     opacity: 1;
   }
-  51%,
-  100% {
+  50% {
     opacity: 0;
   }
 }
+/* Home feed */
 .zy-section-label {
-  margin: 0 0 0.6rem;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--zy-muted);
+  margin: 10px 0;
+  color: var(--zy-heading);
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 1.45;
 }
 .zy-post-list {
   display: flex;
@@ -677,14 +800,13 @@ html.theme-ziyou.dark .zy-icon-moon {
 }
 .zy-post-item {
   display: flex;
-  align-items: baseline;
+  flex-direction: row;
+  align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  padding: 13px 0 14px;
-  border-top: 1px solid var(--zy-border);
+  padding: 5px 0 6px;
 }
-.zy-post-item:last-child {
-  border-bottom: 1px solid var(--zy-border);
+.zy-post-item:not(:first-child) {
+  border-top: 1px solid var(--zy-border);
 }
 .zy-post-item-main {
   min-width: 0;
@@ -692,25 +814,30 @@ html.theme-ziyou.dark .zy-icon-moon {
 }
 .zy-post-item-title {
   margin: 0;
+  padding: 0 1rem 0 0;
+  border: 0;
+  color: var(--zy-heading);
   font-size: 18px;
   font-weight: 500;
-  line-height: 1.6;
+  line-height: 1.65;
+  letter-spacing: 0.1px;
 }
 .zy-post-item-title a {
-  color: var(--zy-text);
+  color: var(--zy-heading);
   text-decoration: none;
 }
-.zy-post-item-title a:hover {
+.zy-post-item-title a:hover,
+.zy-post-item-title a:focus-visible {
   color: var(--zy-link);
 }
 .zy-post-item-tags {
-  margin-top: 4px;
   display: flex;
   flex-wrap: wrap;
   gap: 0 10px;
+  margin-top: 2px;
 }
 .zy-post-item-summary {
-  margin: 6px 0 0;
+  margin: 4px 0 0;
   color: var(--zy-muted);
   font-size: 14px;
   font-weight: 400;
@@ -722,8 +849,8 @@ html.theme-ziyou.dark .zy-icon-moon {
 }
 .zy-post-item-cover {
   display: block;
-  margin-top: 10px;
-  border-radius: 8px;
+  margin-top: 8px;
+  border-radius: 6px;
   overflow: hidden;
   max-height: 220px;
 }
@@ -731,166 +858,148 @@ html.theme-ziyou.dark .zy-icon-moon {
   width: 100%;
   object-fit: cover;
 }
+.zy-post-item-meta,
 .zy-post-item-date {
   flex-shrink: 0;
-  white-space: nowrap;
-  font-family: var(--zy-font-mono);
-  font-size: 13px;
-  font-weight: 400;
+  min-width: 5.6em;
   color: var(--zy-muted);
-  letter-spacing: 0.01em;
+  font-family: var(--zy-font-mono);
+  font-size: 0.9em;
+  font-weight: 400;
+  line-height: 1.65;
+  white-space: nowrap;
+  text-align: right;
 }
 .zy-view-all {
-  margin: 1.4rem 0 0;
-  font-size: 15px;
+  margin: 10px 0;
+  font-size: 1em;
 }
-/* Pagination */
+/* Pagination (xiaoten: ul.pagination) */
 .zy-pagination {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 2.4rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--zy-border);
-  font-family: var(--zy-font-mono);
-  font-size: 13px;
+  gap: 0.2em 0.8em;
+  margin: 1em 0;
+  font-size: 1em;
 }
 .zy-pagination-step,
 .zy-page-number {
-  color: var(--zy-text);
+  color: var(--zy-muted);
+  font-weight: 400;
 }
 .zy-pagination-step:hover,
-.zy-page-number:hover {
+.zy-page-number:hover,
+.zy-pagination-step:focus-visible,
+.zy-page-number:focus-visible {
   color: var(--zy-link);
 }
 .zy-pagination-step[aria-disabled="true"] {
   color: var(--zy-muted);
-  opacity: 0.55;
-  cursor: default;
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 .zy-page-numbers {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 0;
   list-style: none;
   margin: 0;
   padding: 0;
+}
+.zy-page-numbers > li {
+  display: inline-block;
+  padding: 0 0.4em;
 }
 .zy-page-number,
 .zy-page-ellipsis {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 30px;
-  height: 30px;
-  padding: 0 6px;
-  border-radius: 6px;
-}
-.zy-page-number[aria-current="page"] {
-  background: var(--zy-accent-soft);
-  color: var(--zy-link);
-  font-weight: 600;
-}
-.zy-page-ellipsis {
+  display: inline-block;
   color: var(--zy-muted);
 }
+.zy-page-ellipsis {
+  cursor: default;
+}
+.zy-page-number[aria-current="page"] {
+  color: var(--zy-link);
+  font-weight: 700;
+}
+/* Page header (xiaoten: .header .header-title.center + .page-subtitle) */
 .zy-page-heading {
-  margin: 3rem 0 2rem;
-  padding-bottom: 1.1rem;
-  border-bottom: 1px solid var(--zy-border);
+  margin-top: 1.8em;
+  text-align: center;
 }
-.zy-page-heading-top {
+.zy-page-title {
+  margin: 1em 0;
+  color: var(--zy-heading);
+  font-size: 2em;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+.zy-page-subtitle {
+  max-width: 36rem;
+  margin: -0.6rem auto 0;
+  color: var(--zy-muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.8;
+  text-align: center;
+}
+.zy-page-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.zy-page-heading h1 {
-  margin: 0;
-  font-size: 1.75rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
+  justify-content: center;
+  gap: 0.4rem 1rem;
+  margin-top: 0.6rem;
+  color: var(--zy-muted);
+  font-size: 0.8em;
+  line-height: 1.6;
 }
 .zy-page-heading-aside {
   font-family: var(--zy-font-mono);
-  font-size: 12px;
+  font-size: 0.95em;
   color: var(--zy-muted);
-}
-.zy-page-subtitle {
-  margin: 0.4rem 0 0;
-  color: var(--zy-muted);
-  font-size: 14px;
-  font-weight: 400;
 }
 .zy-page-heading-action {
-  margin-top: 0.9rem;
-  font-size: 13px;
+  font-size: 1em;
 }
 .zy-filter-btn {
-  padding: 3px 12px;
-  border: 1px solid var(--zy-border);
-  border-radius: var(--zy-radius-pill);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
   background: transparent;
   color: var(--zy-muted);
-  font-size: 12px;
-  font-family: var(--zy-font-mono);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
 }
 .zy-filter-btn:hover,
 .zy-filter-btn[aria-pressed="true"] {
-  border-color: var(--zy-accent);
   color: var(--zy-link);
-  background: var(--zy-accent-soft);
+  background: transparent;
 }
 /* Archive */
 .zy-archive-year {
-  margin-bottom: 2.2rem;
+  margin-bottom: 1.6rem;
 }
-.zy-archive-year h2 {
-  display: flex;
-  align-items: baseline;
-  gap: 0.7rem;
-  margin: 0 0 0.5rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--zy-border);
-}
-.zy-archive-year-num {
-  font-family: var(--zy-font-mono);
-  font-size: 1.15rem;
-  font-weight: 500;
+.zy-archive-year-title {
+  margin: 10px 0;
+  padding-bottom: 0.5rem;
+  color: var(--zy-heading);
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 1.45;
 }
 .zy-archive-year-count {
-  font-family: var(--zy-font-mono);
-  font-size: 12px;
+  margin-left: 0.4em;
   color: var(--zy-muted);
+  font-family: var(--zy-font-mono);
+  font-size: 0.55em;
   font-weight: 400;
 }
-.zy-archive-year ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.zy-archive-year li {
-  display: flex;
-  align-items: baseline;
-  gap: 1.4rem;
-  padding: 6px 0;
-}
-.zy-archive-year time {
-  flex-shrink: 0;
-  width: 5.2em;
-  font-family: var(--zy-font-mono);
-  font-size: 13px;
-  color: var(--zy-muted);
-}
-.zy-archive-year li a {
-  color: var(--zy-text);
-}
-.zy-archive-year li a:hover {
-  color: var(--zy-link);
-}
-/* Tag cloud */
+/* Tags list (same row style as post list) */
 .zy-tag-cloud {
   display: flex;
   flex-wrap: wrap;
@@ -899,31 +1008,30 @@ html.theme-ziyou.dark .zy-icon-moon {
   padding: 0.4rem 0;
 }
 .zy-tag-cloud-item {
-  color: var(--zy-text);
+  color: var(--zy-heading);
   line-height: 1.6;
 }
 .zy-tag-cloud-hash {
   color: var(--zy-link);
-  font-family: var(--zy-font-mono);
 }
 .zy-tag-cloud-count {
   margin-left: 3px;
   font-family: var(--zy-font-mono);
-  font-size: 11px;
+  font-size: 0.72em;
   color: var(--zy-muted);
 }
 .zy-tag-cloud-item[data-weight="1"] {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--zy-muted);
 }
 .zy-tag-cloud-item[data-weight="2"] {
-  font-size: 14px;
-}
-.zy-tag-cloud-item[data-weight="3"] {
   font-size: 16px;
 }
-.zy-tag-cloud-item[data-weight="4"] {
+.zy-tag-cloud-item[data-weight="3"] {
   font-size: 18px;
+}
+.zy-tag-cloud-item[data-weight="4"] {
+  font-size: 21px;
   font-weight: 600;
 }
 .zy-tag-cloud-item:hover {
@@ -933,75 +1041,89 @@ html.theme-ziyou.dark .zy-icon-moon {
 .zy-term-list {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--zy-border);
 }
 .zy-term-list > a {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 10px 2px;
-  border-bottom: 1px solid var(--zy-border);
-  color: var(--zy-text);
-  font-size: 15px;
+  padding: 5px 0 6px;
+  color: var(--zy-heading);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.65;
+}
+.zy-term-list > a:not(:first-child) {
+  border-top: 1px solid var(--zy-border);
 }
 .zy-term-list > a:hover {
   color: var(--zy-link);
-  padding-left: 8px;
 }
 .zy-term-count {
-  font-family: var(--zy-font-mono);
-  font-size: 12px;
+  flex-shrink: 0;
   color: var(--zy-muted);
+  font-family: var(--zy-font-mono);
+  font-size: 0.85em;
   font-weight: 400;
+  white-space: nowrap;
 }
 .zy-category-list {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
 }
 .zy-category-card {
-  padding: 1rem 1.2rem;
-  border: 1px solid var(--zy-border);
-  border-radius: var(--zy-radius);
-  background: var(--zy-surface);
+  padding: 5px 0 6px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.zy-category-card:not(:first-child) {
+  border-top: 1px solid var(--zy-border);
 }
 .zy-category-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  color: var(--zy-heading);
+}
+.zy-category-head:hover {
+  color: var(--zy-link);
 }
 .zy-category-name {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--zy-text);
+  color: inherit;
 }
 .zy-category-name h2 {
   margin: 0;
-  font-size: 17px;
-  font-weight: 600;
+  color: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.65;
 }
 .zy-category-desc {
-  margin: 0.45rem 0 0;
+  margin: 2px 0 0;
   color: var(--zy-muted);
   font-size: 14px;
   font-weight: 400;
+  line-height: 1.7;
 }
 .zy-category-children {
-  margin-top: 0.6rem;
-  padding-top: 0.5rem;
-  border-top: 1px dashed var(--zy-border);
+  margin-top: 4px;
+  padding-top: 0;
+  border-top: 0;
 }
 .zy-category-subrow {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 5px 2px;
-  color: var(--zy-text);
-  font-size: 14px;
+  padding: 4px 2px;
+  color: var(--zy-muted);
+  font-size: 15px;
+  font-weight: 500;
 }
 .zy-category-subrow:hover {
   color: var(--zy-link);
@@ -1014,194 +1136,279 @@ html.theme-ziyou.dark .zy-icon-moon {
 .zy-breadcrumb {
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 2rem;
-  font-size: 13px;
+  margin-top: 1.6rem;
   color: var(--zy-muted);
+  font-size: 0.8em;
 }
 .zy-category-subpills {
-  margin-bottom: 1.6rem;
+  margin-bottom: 1.2rem;
 }
-/* Moments / 说说 / 画廊 */
-.zy-moments-feed {
+/* ============================================================
+   Moments / 说说 (xiaoten: memos-page / memos-item)
+   ============================================================ */
+.zy-memos-page {
+  max-width: 760px;
+  padding-bottom: 3rem;
+}
+.zy-memos-header {
+  margin-bottom: 1.5rem;
+}
+.zy-moments-feed,
+.memos-list {
   display: flex;
   flex-direction: column;
 }
-.zy-moment-item {
-  display: flex;
-  gap: 14px;
-  padding: 18px 0;
-  border-top: 1px solid var(--zy-border);
-}
-.zy-moment-item:last-child {
-  border-bottom: 1px solid var(--zy-border);
-}
-.zy-moments-feed.is-images-only .zy-moment-item:not([data-has-media="true"]) {
+.zy-moments-feed.is-images-only .memos-item:not([data-has-media="true"]) {
   display: none;
 }
-.zy-moment-avatar {
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  overflow: hidden;
-  background: var(--zy-surface-muted);
-  border: 1px solid var(--zy-border);
+.memos-item {
+  padding: 1.55rem 0 1.85rem;
+  border-bottom: 1px solid rgba(115, 119, 128, 0.14);
+}
+.memos-item:first-child {
+  padding-top: 0.4rem;
+}
+html.theme-ziyou.dark .memos-item,
+html.theme-ziyou[data-color-mode="dark"] .memos-item {
+  border-bottom-color: rgba(153, 153, 153, 0.16);
+}
+.memos-item-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+.memos-avatar {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--zy-accent);
-  font-size: 15px;
+  width: 2.15rem;
+  height: 2.15rem;
+  flex: 0 0 2.15rem;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--zy-surface-muted);
+  color: var(--zy-link);
+  font-size: 0.95rem;
+  font-weight: 700;
 }
-.zy-moment-avatar img {
+.memos-avatar img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.zy-moment-body {
+.memos-meta {
+  min-width: 0;
   flex: 1;
-  min-width: 0;
+  padding-top: 0.08rem;
 }
-.zy-moment-author {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--zy-text);
-}
-.zy-moment-prose {
-  margin-top: 4px;
-}
-.zy-moment-prose p:last-child {
-  margin-bottom: 0;
-}
-.zy-moment-media-grid {
-  display: grid;
-  gap: 6px;
-  margin-top: 10px;
-  border-radius: 8px;
-  overflow: hidden;
-}
-.zy-moment-media-grid[data-layout="single"] {
-  grid-template-columns: minmax(0, 420px);
-}
-.zy-moment-media-grid[data-layout="two"] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.zy-moment-media-grid[data-layout="three"] {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.zy-moment-media {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 6px;
-}
-.zy-moment-footer {
-  margin-top: 8px;
-}
-.zy-moment-time {
-  font-family: var(--zy-font-mono);
-  font-size: 12px;
-  color: var(--zy-muted);
-}
-/* Friends / 友圈 */
-.zy-site-info-card {
-  margin: 0 0 2rem;
-  padding: 1.2rem 1.4rem;
-  border: 1px solid var(--zy-border);
-  border-radius: var(--zy-radius);
-  background: var(--zy-surface-muted);
-  font-size: 14px;
-}
-.zy-site-info-card h2 {
-  margin: 0 0 0.75rem;
-  font-size: 15px;
-  font-weight: 600;
-}
-.zy-site-info-card dl {
-  margin: 0;
-  display: grid;
-  gap: 0.35rem;
-}
-.zy-site-info-card dl > div {
-  display: flex;
-  gap: 0.8rem;
-}
-.zy-site-info-card dt {
-  flex-shrink: 0;
-  width: 4.2em;
-  color: var(--zy-muted);
-  font-weight: 400;
-}
-.zy-site-info-card dd {
-  margin: 0;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.zy-site-info-note {
-  margin: 0.9rem 0 0;
-  padding-top: 0.7rem;
-  border-top: 1px solid var(--zy-border);
-  color: var(--zy-muted);
-  font-size: 13px;
-}
-.zy-friend-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 12px;
-}
-.zy-friend-card {
-  display: block;
-  padding: 14px;
-  border: 1px solid var(--zy-border);
-  border-radius: var(--zy-radius);
-  background: var(--zy-surface);
-  transition: border-color 160ms ease, transform 200ms var(--zy-ease);
-}
-.zy-friend-card:hover {
-  border-color: var(--zy-accent);
-  transform: translateY(-2px);
-}
-.zy-friend-head {
+.memos-author-row,
+.memos-time-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 0.35rem;
 }
-.zy-friend-head img {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid var(--zy-border);
-}
-.zy-friend-head h2,
-.zy-friend-head h3 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
+.memos-author {
   color: var(--zy-text);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
 }
-.zy-friend-desc {
-  margin: 8px 0 0;
+.memos-time {
   color: var(--zy-muted);
-  font-size: 13px;
-  font-weight: 400;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+.memos-body {
+  margin-left: 2.9rem;
+}
+.memos-content.rin-prose {
+  color: var(--zy-text);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.82;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  word-break: break-word;
+}
+.memos-content.rin-prose p {
+  margin: 0.52rem 0;
+  padding: 0;
+}
+.memos-content.rin-prose p:first-child {
+  margin-top: 0;
+}
+.memos-content.rin-prose p:last-child {
+  margin-bottom: 0;
+}
+.memos-content.rin-prose a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-decoration-color: rgba(41, 50, 65, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.memos-content.rin-prose a:hover,
+.memos-content.rin-prose a:focus-visible {
+  color: inherit;
+  text-decoration-style: dashed;
+  text-decoration-color: var(--zy-link);
+}
+html.theme-ziyou.dark .memos-content.rin-prose a,
+html.theme-ziyou[data-color-mode="dark"] .memos-content.rin-prose a {
+  text-decoration-color: rgba(194, 196, 202, 0.4);
+}
+.memos-content.rin-prose blockquote {
+  margin: 0.75rem 0;
+  padding-left: 0.85rem;
+  border-left: 1px solid rgba(115, 119, 128, 0.28);
+  color: var(--zy-muted);
+  font-size: 1em;
+  opacity: 1;
+}
+.memos-content.rin-prose pre {
+  margin: 0.75rem 0;
+  padding: 0.8rem 0.9rem;
+  overflow: auto;
+  border-radius: 6px;
+  background: var(--zy-code-bg);
+  font-size: 0.86rem;
   line-height: 1.6;
 }
-.zy-friend-card--away {
-  opacity: 0.72;
-}
-.zy-friend-status {
-  margin: 6px 0 0;
+.memos-content.rin-prose code {
   font-family: var(--zy-font-mono);
-  font-size: 11px;
-  color: var(--zy-muted);
+}
+.memos-content.rin-prose img {
+  border-radius: 6px;
+}
+.memos-images {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  width: 100%;
+  max-width: 33rem;
+  margin: 0.95rem 0 0;
+}
+.memos-images--1 {
+  grid-template-columns: minmax(0, 18rem);
+  width: fit-content;
+  max-width: 100%;
+}
+.memos-images--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.memos-images--4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 25rem;
+}
+.memos-images--many {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.memos-image {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: var(--zy-surface-muted);
+  text-decoration: none;
+}
+.memos-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.memos-images--1 .memos-image {
+  aspect-ratio: auto;
+}
+.memos-images--1 .memos-image img {
+  height: auto;
+  max-height: 24rem;
+  object-fit: contain;
+  background: var(--zy-surface-muted);
+}
+/* Legacy moment classes (kept for compatibility) */
+.zy-moment-item {
+  border-bottom: 1px solid rgba(115, 119, 128, 0.14);
+}
+/* ============================================================
+   Friends / 友圈 (xiaoten: header + page-content.links-content)
+   ============================================================ */
+.zy-links-content {
+  margin-top: 1rem;
+  text-align: left;
+}
+.zy-links-site-info {
+  margin: 10px 0;
+  color: var(--zy-text);
+  font-size: 1rem;
+  line-height: 1.75;
+  text-align: left;
+}
+.zy-links-site-info b {
+  font-weight: 700;
+}
+.zy-friends-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+}
+.zy-links-section-list {
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+.zy-links-item {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 10px 15px;
+  border-radius: 4px;
+  background: var(--zy-surface-muted);
+  color: var(--zy-heading);
+  font-size: 1rem;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.zy-links-item:hover,
+.zy-links-item:focus-visible {
+  background: var(--zy-surface-hover);
+  color: var(--zy-heading);
+}
+.zy-links-item img {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  background: #fff;
+  object-fit: cover;
+}
+.zy-links-item-name {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  margin-left: 6px;
+  padding: 0 6px;
+  overflow: hidden;
+  font-size: 1rem;
+  line-height: 32px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  word-break: keep-all;
 }
 .zy-friend-section-heading {
-  margin: 2rem 0 0.9rem;
-  font-size: 15px;
-  color: var(--zy-muted);
+  margin: 1.5em 0 0.4em;
+  color: var(--zy-heading);
+  font-size: 1.5em;
+  font-weight: 700;
 }
 .zy-friend-notice {
   margin-top: 2.2rem;
@@ -1217,11 +1424,10 @@ html.theme-ziyou.dark .zy-icon-moon {
 }
 .zy-friend-notice-header h2 {
   margin: 0;
-  font-size: 16px;
+  font-size: 1.3em;
 }
 .zy-friend-notice-body {
   margin-top: 0.6rem;
-  font-size: 14px;
 }
 /* Search island container */
 .zy-search-page {
@@ -1230,28 +1436,36 @@ html.theme-ziyou.dark .zy-icon-moon {
 .zy-search-page [data-rin-island="Search"] {
   color: var(--zy-text);
 }
-/* 404 */
+/* 404 (xiaoten: .main-404) */
 .zy-not-found {
-  padding: 5rem 0 6rem;
+  padding: 4rem 0 5rem;
   text-align: center;
 }
 .zy-error-code {
   margin: 0;
+  color: var(--zy-border-hover);
   font-family: var(--zy-font-mono);
   font-size: 4.5rem;
+  font-weight: 700;
   line-height: 1;
-  color: var(--zy-border-hover);
 }
 .zy-not-found h1 {
-  margin: 0.8rem 0 1.6rem;
-  font-size: 1.3rem;
-  font-weight: 500;
+  margin: 0.8rem 0 1rem;
+  color: var(--zy-heading);
+  font-size: 2em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.zy-not-found p {
+  color: var(--zy-muted);
+  font-size: 1em;
 }
 .zy-not-found-actions {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 1.4rem;
+  margin-top: 1.5rem;
 }
 /* Plugin pages & islands inside main */
 .zy-main [data-gb-root],
@@ -1279,75 +1493,120 @@ html.theme-ziyou.dark .zy-icon-moon {
   max-width: var(--zy-reading-max);
 }
 .zy-entry {
-  padding-top: 3rem;
+  margin-top: 1.8em;
+  padding-bottom: 2rem;
 }
+/* Article header (xiaoten: .header / .header-title) */
 .zy-entry-heading {
-  margin-bottom: 2rem;
+  margin-bottom: 0;
+}
+.zy-entry-title {
+  margin: 1em 0;
+  color: var(--zy-heading);
+  font-size: 2em;
+  font-weight: 700;
+  line-height: 1.2;
 }
 .zy-entry-meta {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 0.45rem 0.9rem;
-  font-family: var(--zy-font-mono);
-  font-size: 12px;
+  align-items: baseline;
+  gap: 0.4em 0.75em;
+  padding-top: 6px;
   color: var(--zy-muted);
+  font-size: 0.8em;
+  font-weight: 400;
+  line-height: 1.3;
 }
-.zy-entry-meta a {
-  color: var(--zy-muted);
+.zy-entry-meta time {
+  white-space: nowrap;
 }
-.zy-entry-meta a:hover {
-  color: var(--zy-link);
+.zy-entry-meta a,
+.zy-entry-tags a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-decoration-color: rgba(41, 50, 65, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.zy-entry-meta a:hover,
+.zy-entry-meta a:focus-visible,
+.zy-entry-tags a:hover,
+.zy-entry-tags a:focus-visible {
+  color: inherit;
+  text-decoration-style: dashed;
+  text-decoration-color: var(--zy-link);
+}
+html.theme-ziyou.dark .zy-entry-meta a,
+html.theme-ziyou[data-color-mode="dark"] .zy-entry-meta a,
+html.theme-ziyou.dark .zy-entry-tags a,
+html.theme-ziyou[data-color-mode="dark"] .zy-entry-tags a {
+  text-decoration-color: rgba(194, 196, 202, 0.4);
 }
 .zy-entry-badge {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 1px 8px;
-  border: 1px solid var(--zy-border);
-  border-radius: var(--zy-radius-pill);
-  font-size: 11px;
-}
-.zy-entry-title {
-  margin: 0.85rem 0 0.8rem;
-  font-size: 1.95rem;
-  font-weight: 600;
-  line-height: 1.45;
-  letter-spacing: 0.01em;
+  font-size: inherit;
+  line-height: 1.3;
+  color: inherit;
 }
 .zy-entry-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 4px;
+  align-items: baseline;
+  gap: 0.4em 0.75em;
+  margin-bottom: 20px;
+  padding-top: 6px;
+  color: var(--zy-muted);
+  font-size: 0.8em;
+  line-height: 1.3;
 }
+.zy-entry-tags .zy-tag-chip {
+  margin-right: 0;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+/* AI summary / callout (xiaoten .series style) */
 .zy-callout {
-  margin: 1.4rem 0;
-  padding: 1rem 1.2rem;
-  border-left: 3px solid var(--zy-accent);
+  margin: 1.1rem 0;
+  padding: 0.6em 0.8em;
+  border-left: 0;
+  border-radius: 0.3rem;
   background: var(--zy-surface-muted);
-  border-radius: 0 8px 8px 0;
-  font-size: 14px;
+  color: var(--zy-text);
+  font-size: 0.92em;
   font-weight: 400;
+  line-height: 1.8;
 }
-.zy-callout p:last-child {
-  margin-bottom: 0;
+.zy-callout p {
+  margin: 0;
 }
 .zy-callout-title {
   margin-bottom: 0.35rem;
-  font-size: 12px;
-  font-family: var(--zy-font-mono);
   color: var(--zy-link);
+  font-family: var(--zy-font-mono);
+  font-size: 0.78em;
 }
+.zy-before-content {
+  margin: 1rem 0;
+}
+/* TOC */
 .zy-mobile-toc {
-  margin: 1.4rem 0;
-  padding: 0.6rem 1rem;
-  border: 1px solid var(--zy-border);
-  border-radius: var(--zy-radius);
-  font-size: 14px;
+  margin: 1.1rem 0 1rem;
+  padding: 0.7rem;
+  border: 0;
+  border-radius: 0.3rem;
+  background: var(--zy-surface-muted);
+  font-size: 0.9em;
 }
 .zy-mobile-toc summary {
   cursor: pointer;
-  color: var(--zy-link);
+  color: var(--zy-text);
+  line-height: 1.4;
 }
 .zy-toc-list {
   list-style: none;
@@ -1356,10 +1615,11 @@ html.theme-ziyou.dark .zy-icon-moon {
 }
 .zy-toc-list a {
   display: block;
-  padding: 3px 0;
+  padding: 2px 0;
   color: var(--zy-muted);
-  font-size: 13px;
+  font-size: 0.85em;
   font-weight: 400;
+  line-height: 1.6;
 }
 .zy-toc-list a:hover,
 .zy-toc-list a[aria-current="location"] {
@@ -1370,115 +1630,260 @@ html.theme-ziyou.dark .zy-icon-moon {
   flex-shrink: 0;
   position: sticky;
   top: 4.5rem;
-  padding-top: 3.2rem;
+  padding-top: 3.8rem;
 }
 .zy-toc-panel {
-  border-left: 1px solid var(--zy-border);
-  padding-left: 1rem;
+  padding: 0.7rem;
+  border-left: 0;
+  border-radius: 0.3rem;
+  background: var(--zy-surface-muted);
+  font-size: 0.9em;
 }
 .zy-toc-panel > p {
-  margin: 0 0 0.6rem;
-  font-family: var(--zy-font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  margin: 0 0 0.5rem;
   color: var(--zy-muted);
+  font-size: 0.82em;
+  letter-spacing: 0.04em;
 }
+/* Prose (xiaoten: .page-content) */
 .zy-prose {
-  font-size: 17px;
-  line-height: 1.9;
   color: var(--zy-text);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.8;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  overflow-wrap: break-word;
+}
+.zy-prose > p {
+  margin: 0;
+  padding: 6px 0;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  overflow-wrap: break-word;
+}
+.zy-prose p {
+  margin: 10px 0;
 }
 .zy-prose h1,
 .zy-prose h2,
 .zy-prose h3,
-.zy-prose h4 {
-  margin-top: 2em;
-  margin-bottom: 0.7em;
+.zy-prose h4,
+.zy-prose h5,
+.zy-prose h6 {
+  margin-top: 10px;
+  margin-bottom: 0;
+  color: var(--zy-heading);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.03rem;
   scroll-margin-top: 80px;
 }
+.zy-prose h1 {
+  font-size: 27px;
+}
 .zy-prose h2 {
-  font-size: 1.4rem;
-  padding-bottom: 0.3em;
-  border-bottom: 1px solid var(--zy-border);
+  margin-top: 1.5em;
+  font-size: 24.75px;
 }
 .zy-prose h3 {
-  font-size: 1.18rem;
+  margin-top: 1em;
+  font-size: 22.5px;
+}
+.zy-prose h4 {
+  font-size: 19.8px;
+}
+.zy-prose h5 {
+  font-size: 18px;
+}
+.zy-prose h6 {
+  font-size: 15.75px;
+}
+.zy-prose h2::before {
+  content: "#";
+  margin-right: 0.4rem;
+  color: var(--zy-link);
+}
+.zy-prose h3::before {
+  content: "##";
+  margin-right: 0.4rem;
+  color: var(--zy-link);
+}
+.zy-prose h4::before {
+  content: "###";
+  margin-right: 0.4rem;
+  color: var(--zy-link);
 }
 .zy-prose a {
-  color: var(--zy-link);
+  color: inherit;
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--zy-link) 40%, transparent);
-  text-underline-offset: 4px;
+  text-decoration-style: solid;
+  text-decoration-color: rgba(41, 50, 65, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-skip-ink: auto;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
-.zy-prose a:hover {
+.zy-prose a:hover,
+.zy-prose a:focus-visible {
+  color: inherit;
+  text-decoration-style: dashed;
   text-decoration-color: var(--zy-link);
 }
+html.theme-ziyou.dark .zy-prose a,
+html.theme-ziyou[data-color-mode="dark"] .zy-prose a {
+  text-decoration-color: rgba(194, 196, 202, 0.4);
+}
 .zy-prose img {
-  display: block;
-  margin: 1.6em auto;
-  border-radius: 8px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+.zy-prose figure {
+  margin: 10px 0;
+  padding: 0.5em 0;
+}
+.zy-prose figure img {
+  border-radius: 6px;
+}
+.zy-prose figcaption {
+  margin-top: 5px;
+  font-size: 15.75px;
+  font-style: italic;
 }
 .zy-prose blockquote {
-  margin: 1.5em 0;
-  padding: 0.2em 1.2em;
-  border-left: 3px solid var(--zy-accent);
+  margin: 10px 0.3rem;
+  padding: 0 0 0 1rem;
+  border-left: 5px solid var(--zy-muted);
   color: var(--zy-muted);
-  background: var(--zy-surface-muted);
-  border-radius: 0 8px 8px 0;
-}
-.zy-prose blockquote p:last-child {
-  margin-bottom: 0;
-}
-.zy-prose code {
-  font-family: var(--zy-font-mono);
-  font-size: 0.86em;
-  padding: 0.15em 0.4em;
-  background: var(--zy-surface-muted);
-  border: 1px solid var(--zy-border);
-  border-radius: 5px;
-}
-.zy-prose pre {
-  margin: 1.5em 0;
-  padding: 1.1em 1.2em;
-  overflow-x: auto;
-  border: 1px solid var(--zy-border);
-  border-radius: var(--zy-radius);
-  background: var(--zy-surface-muted);
-  font-size: 14px;
-  line-height: 1.7;
-}
-.zy-prose pre code {
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-.zy-prose table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1.5em 0;
-  font-size: 15px;
-}
-.zy-prose th,
-.zy-prose td {
-  padding: 0.55em 0.8em;
-  border: 1px solid var(--zy-border);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.8;
+  opacity: 0.9;
   text-align: left;
 }
+.zy-prose blockquote > :last-child {
+  margin-bottom: 0;
+  margin-top: 0;
+}
+.zy-prose ul,
+.zy-prose ol {
+  margin-top: 0;
+  margin-bottom: 10px;
+  margin-left: 30px;
+  padding: 0;
+  text-align: left;
+}
+.zy-prose li {
+  padding: 1px 0;
+}
+.zy-prose li > ul,
+.zy-prose li > ol {
+  margin-top: 0;
+  margin-bottom: 2px;
+}
+.zy-prose code {
+  padding: 1px 3px;
+  border: 1px solid rgba(128, 128, 128, 0.1);
+  border-radius: 2px;
+  background: var(--zy-code-inline-bg);
+  color: var(--zy-text);
+  font-family: var(--zy-font-mono);
+  font-size: 0.9em;
+  white-space: pre-wrap;
+  word-break: break-word;
+  position: relative;
+  top: -1px;
+}
+.zy-prose pre {
+  display: block;
+  margin: 10px 0;
+  padding: 0.7rem 1rem;
+  overflow-x: auto;
+  border: 0;
+  border-radius: 0.3rem;
+  background: var(--zy-code-bg);
+  font-family: var(--zy-font-mono);
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: left;
+}
+.zy-prose pre code {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: inherit;
+  white-space: pre;
+  word-break: normal;
+  top: 0;
+}
+.zy-prose table {
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+  overflow-x: auto;
+  border: none;
+  border-collapse: collapse;
+  font-size: 15.75px;
+  line-height: 1.6;
+  text-align: left;
+}
+.zy-prose thead {
+  color: var(--zy-heading);
+  font-weight: 700;
+}
+.zy-prose th,
+.zy-prose td,
+.zy-prose tr {
+  padding: 2px 7px;
+  border: 0;
+}
+.zy-prose tr:nth-child(even) {
+  background-color: var(--zy-table-stripe);
+}
+.zy-prose tr:nth-child(odd) {
+  background-color: var(--zy-table-odd);
+}
 .zy-prose th {
-  background: var(--zy-surface-muted);
-  font-weight: 600;
+  background-color: var(--zy-table-stripe);
+  font-weight: 700;
+}
+.zy-prose tr:hover {
+  background-color: var(--zy-table-stripe);
+  transition: background-color 0.2s;
+}
+.zy-prose hr {
+  margin: 10px 0;
+  border: 0;
+  border-top: 1px solid var(--zy-border);
+}
+.zy-prose strong,
+.zy-prose b {
+  font-weight: 700;
 }
 .zy-entry-footer {
   margin-top: 2.5rem;
   padding-top: 1.2rem;
   border-top: 1px solid var(--zy-border);
-  font-size: 13px;
   color: var(--zy-muted);
+  font-size: 0.82em;
   font-weight: 400;
 }
 .zy-entry-footer p {
   margin: 0;
+}
+.zy-entry-footer a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(41, 50, 65, 0.35);
+  text-underline-offset: 0.18em;
+}
+.zy-entry-footer a:hover {
+  text-decoration-style: dashed;
+  text-decoration-color: var(--zy-link);
 }
 .zy-after-content {
   margin-top: 2.6rem;
@@ -1491,12 +1896,12 @@ html.theme-ziyou.dark .zy-icon-moon {
   padding: 2rem 1.6rem;
   text-align: center;
   border: 1px solid var(--zy-border);
-  border-radius: var(--zy-radius);
+  border-radius: 0.3rem;
   background: var(--zy-surface-muted);
 }
 .zy-entry-lock-icon {
   display: inline-flex;
-  color: var(--zy-accent);
+  color: var(--zy-link);
 }
 .zy-entry-lock-title {
   margin: 0.8rem 0 0.3rem;
@@ -1528,7 +1933,7 @@ html.theme-ziyou.dark .zy-icon-moon {
   width: 100%;
   padding: 9px 40px 9px 12px;
   border: 1px solid var(--zy-control-border);
-  border-radius: 8px;
+  border-radius: 6px;
   background: var(--zy-surface);
   color: var(--zy-text);
   font-size: 14px;
@@ -1557,14 +1962,14 @@ html.theme-ziyou.dark .zy-icon-moon {
 .zy-entry-lock-btn {
   padding: 9px 16px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 6px;
   background: var(--zy-accent);
-  color: #fff;
+  color: var(--zy-on-accent);
   font-size: 14px;
 }
 .zy-entry-lock-btn:hover {
   opacity: 0.9;
-  color: #fff;
+  color: var(--zy-on-accent);
 }
 .zy-entry-lock-error {
   margin: 10px 0 0;
@@ -1574,91 +1979,119 @@ html.theme-ziyou.dark .zy-icon-moon {
 .zy-footer {
   position: relative;
   z-index: 51;
-  margin: 1rem 0 0;
-  padding: 1.5rem 20px 2.2rem;
-  border-top: 1px solid var(--zy-border);
-  color: var(--zy-muted);
+  margin: 1em 0;
+  color: var(--zy-text);
   text-align: center;
-  font-size: 13px;
-  font-weight: 400;
 }
 .zy-footer-inner {
-  max-width: var(--zy-content-max);
   margin: 0 auto;
+  padding: 0 15px;
 }
 .zy-footer-socials {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  margin-bottom: 0.9rem;
+  flex-wrap: wrap;
+  color: var(--zy-muted);
+  line-height: 1;
 }
 .zy-footer-social-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
-  color: var(--zy-muted);
+  margin-right: 0.31rem;
+  color: inherit;
+  text-decoration: none;
 }
-.zy-footer-social-link:hover {
+.zy-footer-social-link:hover,
+.zy-footer-social-link:focus-visible {
   color: var(--zy-link);
 }
 .zy-footer-social-link svg {
-  width: 19px;
-  height: 19px;
+  width: 24px;
+  height: 24px;
+  color: inherit;
 }
-.zy-footer-signature {
-  margin: 0.2rem 0 0.7rem;
-  color: var(--zy-border-hover);
-  opacity: 0.75;
+.zy-footer-copyright {
+  display: block;
+  margin-top: 0.7rem;
+  padding: 0.3rem 0.95rem;
+  color: rgba(41, 50, 65, 0.7);
+  font-size: 14.75px;
+  font-weight: 400;
+  line-height: 2rem;
 }
-.zy-footer-runtime {
-  margin: 0 0 0.6rem;
-  font-family: var(--zy-font-mono);
-  font-size: 12px;
-}
-.zy-footer-custom {
-  margin: 0 0 0.6rem;
-  font-size: 12px;
-  line-height: 1.8;
-}
-.zy-footer-custom a {
+html.theme-ziyou.dark .zy-footer-copyright,
+html.theme-ziyou[data-color-mode="dark"] .zy-footer-copyright {
   color: var(--zy-muted);
 }
-.zy-footer-custom a:hover {
-  color: var(--zy-link);
-}
-.zy-footer-collections {
+.zy-footer-signature {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.2rem 0.75rem;
-  list-style: none;
-  margin: 0.8rem auto 0.9rem;
-  padding: 0.8rem 0 0;
-  border-top: 1px dashed var(--zy-border);
-  font-size: 12px;
+  margin: 0 0 0.2rem;
+  color: var(--zy-heading);
 }
-.zy-footer-collections-title {
-  color: var(--zy-muted);
+.zy-footer-signature svg {
+  max-width: 90px;
 }
-.zy-footer-copyright {
-  margin: 0;
-  font-family: var(--zy-font-mono);
-  font-size: 11px;
+.zy-footer-runtime {
+  display: block;
+}
+.zy-footer-custom {
+  display: block;
   line-height: 1.9;
 }
+.zy-footer-custom a,
 .zy-footer-copyright a {
-  color: var(--zy-muted);
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(41, 50, 65, 0.35);
+  text-underline-offset: 0.18em;
 }
+.zy-footer-custom a:hover,
 .zy-footer-copyright a:hover {
-  color: var(--zy-link);
+  text-decoration-style: dashed;
+  text-decoration-color: var(--zy-link);
+}
+html.theme-ziyou.dark .zy-footer-custom a,
+html.theme-ziyou[data-color-mode="dark"] .zy-footer-custom a,
+html.theme-ziyou.dark .zy-footer-copyright a,
+html.theme-ziyou[data-color-mode="dark"] .zy-footer-copyright a {
+  text-decoration-color: rgba(194, 196, 202, 0.4);
+}
+.zy-footer-collections {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 5px 0 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.2;
+}
+.zy-footer-collections li {
+  margin: 0;
+  padding: 0;
+  line-height: 1.2;
+}
+.zy-footer-collections .zy-content-link {
+  color: inherit;
+  text-decoration-color: rgba(41, 50, 65, 0.35);
+}
+.zy-footer-collections .zy-content-link:hover {
+  text-decoration-color: var(--zy-link);
+}
+html.theme-ziyou.dark .zy-footer-collections .zy-content-link,
+html.theme-ziyou[data-color-mode="dark"] .zy-footer-collections .zy-content-link {
+  text-decoration-color: rgba(194, 196, 202, 0.4);
+}
+.zy-footer-collections-title {
+  color: inherit;
 }
 .zy-footer-dot {
-  margin: 0 6px;
-  color: var(--zy-border-hover);
+  margin: 0 0.35em;
+  opacity: 0.7;
 }
 .zy-loading-progress {
   position: fixed;
@@ -1729,15 +2162,19 @@ html.theme-ziyou.dark .zy-icon-moon {
     max-width: calc(var(--zy-content-max) + var(--zy-gutter) * 2);
   }
 }
-@media (max-width: 720px) {
+@media (max-width: 768px) {
   html.theme-ziyou {
     --zy-gutter: 20px;
   }
-  html.theme-ziyou body {
-    font-size: 16px;
+  html.theme-ziyou .zy-wrapper {
+    max-width: calc(865px - 30px);
+    padding: 0 20px;
+  }
+  html.theme-ziyou .zy-reading-layout {
+    padding: 0 15px;
   }
   html.theme-ziyou .zy-navbar {
-    padding: 0.5rem 20px;
+    padding: 0.5rem 15px;
     border-bottom: 1px solid var(--zy-border);
   }
   html.theme-ziyou .zy-trigger {
@@ -1745,6 +2182,7 @@ html.theme-ziyou.dark .zy-icon-moon {
   }
   html.theme-ziyou .zy-nav-toggle {
     display: inline-flex;
+    margin-left: auto;
   }
   html.theme-ziyou .zy-nav-toggle[hidden] {
     display: none;
@@ -1752,44 +2190,49 @@ html.theme-ziyou.dark .zy-icon-moon {
   html.theme-ziyou .zy-nav {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: clamp(0.25rem, 4dvh, 1.5rem);
     position: fixed;
     top: 51px;
     left: 0;
     right: 0;
     max-height: calc(100vh - 51px);
     overflow-y: auto;
-    padding: 0.75rem 20px 1.25rem;
-    background: var(--zy-surface);
+    padding: 1.5rem 20px 2rem;
+    background: var(--zy-canvas);
     border-bottom: 1px solid var(--zy-border);
-    box-shadow: var(--zy-shadow);
+    text-align: center;
     opacity: 0;
     visibility: hidden;
     transform: translateY(-8px);
     transition: opacity 180ms ease, transform 180ms var(--zy-ease), visibility 180ms ease;
     z-index: 110;
   }
-  html.theme-ziyou .zy-header.is-menu-animated .zy-nav {
-    /* keep transitions */
-  }
   html.theme-ziyou .zy-nav:not([aria-hidden="true"]) {
     opacity: 1;
     visibility: visible;
     transform: none;
   }
-  html.theme-ziyou .zy-nav a,
+  html.theme-ziyou .zy-nav > a,
   html.theme-ziyou .zy-nav .zy-nav-trigger {
     width: 100%;
-    justify-content: space-between;
-    padding: 9px 4px;
+    justify-content: center;
+    padding: 0;
     border: 0;
     background: transparent;
-    color: var(--zy-text);
-    font-size: 15px;
-    text-align: left;
+    color: var(--zy-heading);
+    font-size: 1.3em;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+    opacity: 1;
   }
-  html.theme-ziyou .zy-nav a:hover,
-  html.theme-ziyou .zy-nav a[aria-current="page"] {
+  html.theme-ziyou .zy-nav > a::after,
+  html.theme-ziyou .zy-nav .zy-nav-trigger::after {
+    display: none;
+  }
+  html.theme-ziyou .zy-nav > a:hover,
+  html.theme-ziyou .zy-nav > a[aria-current="page"],
+  html.theme-ziyou .zy-nav .zy-nav-trigger:hover {
     color: var(--zy-link);
   }
   html.theme-ziyou .zy-nav .zy-nav-dropdown {
@@ -1801,46 +2244,66 @@ html.theme-ziyou.dark .zy-icon-moon {
     border: 0;
     box-shadow: none;
     background: transparent;
-    padding: 0 0 0 12px;
+    padding: 0.4rem 0 0;
+    text-align: center;
+  }
+  html.theme-ziyou .zy-nav .zy-nav-menu-item {
+    justify-content: center;
+    font-size: 1.05em;
+    color: var(--zy-muted);
   }
   html.theme-ziyou .zy-nav-footer-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    justify-content: center;
+    gap: 12px;
     margin-top: 0.6rem;
-    padding-top: 0.6rem;
+    padding-top: 0.8rem;
     border-top: 1px solid var(--zy-border);
   }
+  html.theme-ziyou .zy-nav-footer-actions .zy-nav-menu-item {
+    font-size: 0.95em;
+  }
   html.theme-ziyou .zy-author {
-    margin: 2.2rem 0 2rem;
-  }
-  html.theme-ziyou .zy-author-avatar {
-    width: 76px;
-    height: 76px;
-  }
-  html.theme-ziyou .zy-post-item {
-    gap: 0.8rem;
-  }
-  html.theme-ziyou .zy-post-item-title {
-    font-size: 16px;
-  }
-  html.theme-ziyou .zy-post-item-date {
-    font-size: 12px;
-  }
-  html.theme-ziyou .zy-entry-title {
-    font-size: 1.55rem;
+    margin: 2rem 0;
   }
   html.theme-ziyou .zy-page-heading {
-    margin: 2.2rem 0 1.5rem;
+    margin-top: 0;
   }
-  html.theme-ziyou .zy-page-heading h1 {
-    font-size: 1.45rem;
+  html.theme-ziyou .zy-page-title,
+  html.theme-ziyou .zy-entry-title {
+    font-size: 1.9em;
   }
-  html.theme-ziyou .zy-friend-grid {
+  html.theme-ziyou .zy-page-title {
+    margin: 0.67em 0;
+  }
+  html.theme-ziyou .zy-entry {
+    margin-top: 0;
+  }
+  html.theme-ziyou .zy-post-item-title {
+    padding-right: 1rem;
+  }
+  html.theme-ziyou .zy-friends-container {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+  /* memos mobile */
+  html.theme-ziyou .memos-body {
+    margin-left: 0;
+  }
+  html.theme-ziyou .memos-images {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 100%;
+  }
+  html.theme-ziyou .memos-images--1 {
     grid-template-columns: 1fr;
   }
-  html.theme-ziyou .zy-moment-media-grid[data-layout="three"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  html.theme-ziyou .memos-images--4 {
+    max-width: 100%;
+  }
+  html.theme-ziyou .zy-prose pre {
+    margin-left: 0;
+    margin-right: 0;
   }
   html.theme-ziyou .zy-float-btn {
     right: 14px;
@@ -1853,9 +2316,6 @@ html.theme-ziyou.dark .zy-icon-moon {
   html.theme-ziyou .zy-float-totop {
     bottom: 16px;
   }
-  html.theme-ziyou .zy-footer-collections {
-    gap: 0.2rem 0.6rem;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   html.theme-ziyou,
@@ -1867,30 +2327,44 @@ html.theme-ziyou.dark .zy-icon-moon {
 }
 </style>
 <style>
-.preview-bar{position:sticky;top:0;z-index:9999;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 16px;background:#1f2937;color:#fff;font:13px/1.4 system-ui,sans-serif}
-.preview-bar strong{margin-right:6px;font-weight:600}
-.preview-bar button{padding:4px 11px;border:1px solid #4b5563;border-radius:99px;background:transparent;color:#d1d5db;cursor:pointer;font-size:12px}
-.preview-bar button:hover{border-color:#85cfb9;color:#fff}
-.preview-bar button.active{background:#17685b;border-color:#17685b;color:#fff}
-.preview-panel[hidden]{display:none}
-.preview-panel .zy-loading-progress{display:none}
-</style></head><body>
-<div class="preview-bar"><strong>自留地主题 · 模块预览</strong><button type="button" data-p="Home" class="active">Home</button><button type="button" data-p="Moments" class="">Moments</button><button type="button" data-p="Friends" class="">Friends</button><button type="button" data-p="Archive" class="">Archive</button><button type="button" data-p="Tags" class="">Tags</button><button type="button" data-p="Entry" class="">Entry</button><button type="button" data-p="Search" class="">Search</button><button type="button" data-p="NotFound" class="">NotFound</button><button type="button" id="preview-dark">切换深浅</button></div>
-<div class="preview-panel" id="panel-Home" ><a class="zy-skip-link" href="#main">跳至正文</a><div id="ziyou-loading-progress" class="zy-loading-progress" aria-hidden="true"><div id="ziyou-loading-progress-bar" class="zy-loading-progress-bar"></div></div><button type="button" class="zy-float-btn zy-float-theme" data-ziyou-theme-toggle="" aria-label="深色模式" title="深色模式"><svg class="zy-icon-sunny" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="zy-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><button type="button" class="zy-float-btn zy-float-totop" data-ziyou-totop="" aria-label="回到顶部" title="回到顶部"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"></path></svg></button><div class="zy-edge-scrim zy-edge-scrim--top" aria-hidden="true"></div><div class="zy-edge-scrim zy-edge-scrim--bottom" aria-hidden="true"></div><header class="zy-header"><div class="zy-navbar"><nav class="zy-menu" aria-label="Main Navigation"><a href="/" class="zy-logo" aria-label="叽叽歪歪"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8.5"></path><path d="M2 12l10-9 10 9"></path><path d="M12 15v6"></path></svg></a><button class="zy-nav-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="zy-site-nav" data-open-label="打开导航菜单" data-close-label="关闭导航菜单" hidden><span class="zy-nav-icon" aria-hidden="true"></span></button><div class="zy-trigger"><ul class="zy-trigger-container"><li><a href="/" data-rin-nav-item="" aria-current="page">首页</a></li><li><a href="/moments" data-rin-nav-item="">动态</a></li><li><a href="/archive" data-rin-nav-item="">归档</a></li><li><a href="/tags" data-rin-nav-item="">标签</a></li><li><a href="/friends" data-rin-nav-item="">友链</a></li><li><a href="/guestbook" data-rin-nav-item="">留言板</a></li><li class="zy-menu-search"><button type="button" class="zy-search-trigger" data-ziyou-search-open="" aria-label="搜索站内文章" title="按 / 快速搜索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><span class="zy-search-trigger-label">搜索</span></button></li><li class="zy-menu-separator" aria-hidden="true"><span>|</span></li></ul><div class="zy-header-actions"><button type="button" class="zy-icon-btn zy-mode-btn" data-ziyou-theme-toggle="cycle" aria-label="跟随系统" title="跟随系统"><svg class="zy-icon-sunny" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="zy-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><a href="/admin/" class="zy-icon-btn zy-admin-entry" aria-label="管理后台" title="管理后台"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg></a></div></div></nav><nav id="zy-site-nav" class="zy-nav" aria-label="Site navigation" aria-hidden="true"><div class="zy-nav-auto-slot" data-rin-nav-auto-slot=""></div><a href="/" data-rin-nav-item="" aria-current="page">首页</a><a href="/moments" data-rin-nav-item="">动态</a><a href="/archive" data-rin-nav-item="">归档</a><a href="/tags" data-rin-nav-item="">标签</a><a href="/friends" data-rin-nav-item="">友链</a><a href="/guestbook" data-rin-nav-item="">留言板</a><div class="zy-nav-footer-actions"><a href="/" class="zy-nav-menu-item" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a><a href="/en/" class="zy-nav-menu-item" lang="en" hreflang="en">English</a></div></nav></div></header><section class="zy-search-overlay" data-ziyou-search-box="" aria-label="搜索" hidden><div class="zy-search-panel"><form class="zy-search-form" action="/search" method="get" role="search"><svg class="zy-search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><input id="zy-search-input" type="search" name="q" aria-label="搜索站内文章" placeholder="搜索站内文章" autocomplete="off" enterkeyhint="search"/><button type="submit" class="zy-search-submit">搜索</button><button type="button" class="zy-search-close" data-ziyou-search-close="" aria-label="关闭搜索" title="Esc">×</button></form><p class="zy-search-hint">输入关键词，回车检索</p></div></section><main id="main" class="zy-main zy-main--feed" tabindex="-1"><div class="zy-wrapper"><section class="zy-author" aria-label="叽叽歪歪"><div class="zy-author-avatar zy-author-avatar--fallback" aria-hidden="true">叽</div><h1 class="zy-author-name">叽叽歪歪</h1><p class="zy-author-bio" data-ziyou-typing="" data-text-zh="一个中年男人的自留地" data-text-en=""><span class="zy-bio-text">一个中年男人的自留地</span><span class="zy-bio-cursor" aria-hidden="true"></span></p></section><section class="zy-home-feed"><h2 class="zy-section-label" aria-label="Recent Posts">最新文章</h2><div class="zy-post-list"><article class="zy-post-item" data-rin-entry-id="1"><div class="zy-post-item-main"><h3 class="zy-post-item-title"><a href="/post/post-1">咖啡、晨光和半小时的空白</a></h3><div class="zy-post-item-tags"><a href="/tags/%E7%94%9F%E6%B4%BB" class="zy-tag-chip"># 生活</a><a href="/tags/%E6%97%A5%E5%B8%B8" class="zy-tag-chip"># 日常</a></div></div><time class="zy-post-item-date" datetime="2026-12-22T08:00:00Z">2026-12-22</time></article><article class="zy-post-item" data-rin-entry-id="2"><div class="zy-post-item-main"><h3 class="zy-post-item-title"><a href="/post/post-2">写在第二十三篇：关于继续写下去</a></h3><div class="zy-post-item-tags"><a href="/tags/%E5%86%99%E4%BD%9C" class="zy-tag-chip"># 写作</a><a href="/tags/%E9%9A%8F%E7%AC%94" class="zy-tag-chip"># 随笔</a></div></div><time class="zy-post-item-date" datetime="2026-12-22T08:00:00Z">2026-12-22</time></article><article class="zy-post-item" data-rin-entry-id="3"><div class="zy-post-item-main"><h3 class="zy-post-item-title"><a href="/post/post-3">桂花、风和下班的地铁</a></h3><div class="zy-post-item-tags"><a href="/tags/%E7%94%9F%E6%B4%BB" class="zy-tag-chip"># 生活</a><a href="/tags/%E5%9F%8E%E5%B8%82" class="zy-tag-chip"># 城市</a></div></div><time class="zy-post-item-date" datetime="2026-12-22T08:00:00Z">2026-12-22</time></article><article class="zy-post-item" data-rin-entry-id="4"><div class="zy-post-item-main"><h3 class="zy-post-item-title"><a href="/post/post-4">给文章加「公开展示」开关之后，我理解了权限边界</a></h3><div class="zy-post-item-tags"><a href="/tags/%E5%BB%BA%E7%AB%99" class="zy-tag-chip"># 建站</a><a href="/tags/%E4%BA%A7%E5%93%81" class="zy-tag-chip"># 产品</a></div></div><time class="zy-post-item-date" datetime="2026-12-22T08:00:00Z">2026-12-22</time></article><article class="zy-post-item" data-rin-entry-id="5"><div class="zy-post-item-main"><h3 class="zy-post-item-title"><a href="/post/post-5">一次失败的周末早起计划</a></h3><div class="zy-post-item-tags"><a href="/tags/%E7%94%9F%E6%B4%BB" class="zy-tag-chip"># 生活</a><a href="/tags/%E6%97%A5%E5%B8%B8" class="zy-tag-chip"># 日常</a></div></div><time class="zy-post-item-date" datetime="2026-12-22T08:00:00Z">2026-12-22</time></article></div><p class="zy-view-all"><a class="zy-content-link" href="/archive">查看所有文章</a></p></section></div></main><footer class="zy-footer"><div class="zy-footer-inner"><div class="zy-footer-socials"><a href="https://github.com/openRin/Rin" target="_blank" rel="noopener noreferrer me" title="GitHub" aria-label="GitHub" class="zy-footer-social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77 5.44 5.44 0 0 0 3.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a><a href="/rss.xml" target="_blank" rel="noopener noreferrer" title="RSS" aria-label="RSS" class="zy-footer-social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg></a></div><div class="zy-footer-signature" aria-hidden="true"><svg height="22" viewBox="0 0 180 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M4 19c18-11 34-15 44-8 8 6-6 14-14 9-9-6 4-17 20-14 14 3 20 15 34 14 12-1 20-13 36-12 14 1 26 8 48 3"></path></svg></div><p class="zy-footer-runtime">本站已安静运行 355 天</p><ul class="zy-footer-collections" aria-label="感谢收录"><li class="zy-footer-collections-title">感谢收录：</li><li><a href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener noreferrer" class="zy-content-link">十年之约</a></li><li><a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener noreferrer" class="zy-content-link">开往</a></li></ul><p class="zy-footer-copyright"><span>© 2026 叽叽歪歪</span><span class="zy-footer-dot" aria-hidden="true">·</span><span>由 Rin 构建 v1.2.3</span><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/rss.xml">RSS</a><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/atom.xml">Atom</a><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/feed.json">JSON</a><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/admin/">管理后台</a></p></div></footer></div><div class="preview-panel" id="panel-Moments" hidden><a class="zy-skip-link" href="#main">跳至正文</a><div id="ziyou-loading-progress" class="zy-loading-progress" aria-hidden="true"><div id="ziyou-loading-progress-bar" class="zy-loading-progress-bar"></div></div><button type="button" class="zy-float-btn zy-float-theme" data-ziyou-theme-toggle="" aria-label="深色模式" title="深色模式"><svg class="zy-icon-sunny" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="zy-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><button type="button" class="zy-float-btn zy-float-totop" data-ziyou-totop="" aria-label="回到顶部" title="回到顶部"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"></path></svg></button><div class="zy-edge-scrim zy-edge-scrim--top" aria-hidden="true"></div><div class="zy-edge-scrim zy-edge-scrim--bottom" aria-hidden="true"></div><header class="zy-header"><div class="zy-navbar"><nav class="zy-menu" aria-label="Main Navigation"><a href="/" class="zy-logo" aria-label="叽叽歪歪"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8.5"></path><path d="M2 12l10-9 10 9"></path><path d="M12 15v6"></path></svg></a><button class="zy-nav-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="zy-site-nav" data-open-label="打开导航菜单" data-close-label="关闭导航菜单" hidden><span class="zy-nav-icon" aria-hidden="true"></span></button><div class="zy-trigger"><ul class="zy-trigger-container"><li><a href="/" data-rin-nav-item="" aria-current="page">首页</a></li><li><a href="/moments" data-rin-nav-item="">动态</a></li><li><a href="/archive" data-rin-nav-item="">归档</a></li><li><a href="/tags" data-rin-nav-item="">标签</a></li><li><a href="/friends" data-rin-nav-item="">友链</a></li><li><a href="/guestbook" data-rin-nav-item="">留言板</a></li><li class="zy-menu-search"><button type="button" class="zy-search-trigger" data-ziyou-search-open="" aria-label="搜索站内文章" title="按 / 快速搜索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><span class="zy-search-trigger-label">搜索</span></button></li><li class="zy-menu-separator" aria-hidden="true"><span>|</span></li></ul><div class="zy-header-actions"><button type="button" class="zy-icon-btn zy-mode-btn" data-ziyou-theme-toggle="cycle" aria-label="跟随系统" title="跟随系统"><svg class="zy-icon-sunny" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="zy-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><a href="/admin/" class="zy-icon-btn zy-admin-entry" aria-label="管理后台" title="管理后台"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg></a></div></div></nav><nav id="zy-site-nav" class="zy-nav" aria-label="Site navigation" aria-hidden="true"><div class="zy-nav-auto-slot" data-rin-nav-auto-slot=""></div><a href="/" data-rin-nav-item="" aria-current="page">首页</a><a href="/moments" data-rin-nav-item="">动态</a><a href="/archive" data-rin-nav-item="">归档</a><a href="/tags" data-rin-nav-item="">标签</a><a href="/friends" data-rin-nav-item="">友链</a><a href="/guestbook" data-rin-nav-item="">留言板</a><div class="zy-nav-footer-actions"><a href="/" class="zy-nav-menu-item" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a><a href="/en/" class="zy-nav-menu-item" lang="en" hreflang="en">English</a></div></nav></div></header><section class="zy-search-overlay" data-ziyou-search-box="" aria-label="搜索" hidden><div class="zy-search-panel"><form class="zy-search-form" action="/search" method="get" role="search"><svg class="zy-search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><input id="zy-search-input" type="search" name="q" aria-label="搜索站内文章" placeholder="搜索站内文章" autocomplete="off" enterkeyhint="search"/><button type="submit" class="zy-search-submit">搜索</button><button type="button" class="zy-search-close" data-ziyou-search-close="" aria-label="关闭搜索" title="Esc">×</button></form><p class="zy-search-hint">输入关键词，回车检索</p></div></section><main id="main" class="zy-main" tabindex="-1"><div class="zy-wrapper"><header class="zy-page-heading"><div class="zy-page-heading-top"><h1>说说</h1><span class="zy-page-heading-aside">共 4 条</span></div><p class="zy-page-subtitle">片刻之念，依时而列。</p></header><section class="zy-moments-feed" aria-label="说说"><article class="zy-moment-item" data-rin-lightbox-group=""><div class="zy-moment-avatar" aria-hidden="true"><span>叽</span></div><div class="zy-moment-body"><div class="zy-moment-author">叽叽歪歪</div><div class="rin-prose zy-prose zy-moment-prose"><p>今天天气不错</p></div><footer class="zy-moment-footer"><time datetime="2026-12-22T08:00:00Z" class="zy-moment-time">2026-12-22 16:00</time></footer></div></article></section></div></main><footer class="zy-footer"><div class="zy-footer-inner"><div class="zy-footer-socials"><a href="https://github.com/openRin/Rin" target="_blank" rel="noopener noreferrer me" title="GitHub" aria-label="GitHub" class="zy-footer-social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77 5.44 5.44 0 0 0 3.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a><a href="/rss.xml" target="_blank" rel="noopener noreferrer" title="RSS" aria-label="RSS" class="zy-footer-social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg></a></div><div class="zy-footer-signature" aria-hidden="true"><svg height="22" viewBox="0 0 180 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M4 19c18-11 34-15 44-8 8 6-6 14-14 9-9-6 4-17 20-14 14 3 20 15 34 14 12-1 20-13 36-12 14 1 26 8 48 3"></path></svg></div><p class="zy-footer-runtime">本站已安静运行 355 天</p><ul class="zy-footer-collections" aria-label="感谢收录"><li class="zy-footer-collections-title">感谢收录：</li><li><a href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener noreferrer" class="zy-content-link">十年之约</a></li><li><a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener noreferrer" class="zy-content-link">开往</a></li></ul><p class="zy-footer-copyright"><span>© 2026 叽叽歪歪</span><span class="zy-footer-dot" aria-hidden="true">·</span><span>由 Rin 构建 v1.2.3</span><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/rss.xml">RSS</a><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/atom.xml">Atom</a><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/feed.json">JSON</a><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/admin/">管理后台</a></p></div></footer></div><div class="preview-panel" id="panel-Friends" hidden><a class="zy-skip-link" href="#main">跳至正文</a><div id="ziyou-loading-progress" class="zy-loading-progress" aria-hidden="true"><div id="ziyou-loading-progress-bar" class="zy-loading-progress-bar"></div></div><button type="button" class="zy-float-btn zy-float-theme" data-ziyou-theme-toggle="" aria-label="深色模式" title="深色模式"><svg class="zy-icon-sunny" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="zy-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><button type="button" class="zy-float-btn zy-float-totop" data-ziyou-totop="" aria-label="回到顶部" title="回到顶部"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"></path></svg></button><div class="zy-edge-scrim zy-edge-scrim--top" aria-hidden="true"></div><div class="zy-edge-scrim zy-edge-scrim--bottom" aria-hidden="true"></div><header class="zy-header"><div class="zy-navbar"><nav class="zy-menu" aria-label="Main Navigation"><a href="/" class="zy-logo" aria-label="叽叽歪歪"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8.5"></path><path d="M2 12l10-9 10 9"></path><path d="M12 15v6"></path></svg></a><button class="zy-nav-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="zy-site-nav" data-open-label="打开导航菜单" data-close-label="关闭导航菜单" hidden><span class="zy-nav-icon" aria-hidden="true"></span></button><div class="zy-trigger"><ul class="zy-trigger-container"><li><a href="/" data-rin-nav-item="" aria-current="page">首页</a></li><li><a href="/moments" data-rin-nav-item="">动态</a></li><li><a href="/archive" data-rin-nav-item="">归档</a></li><li><a href="/tags" data-rin-nav-item="">标签</a></li><li><a href="/friends" data-rin-nav-item="">友链</a></li><li><a href="/guestbook" data-rin-nav-item="">留言板</a></li><li class="zy-menu-search"><button type="button" class="zy-search-trigger" data-ziyou-search-open="" aria-label="搜索站内文章" title="按 / 快速搜索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><span class="zy-search-trigger-label">搜索</span></button></li><li class="zy-menu-separator" aria-hidden="true"><span>|</span></li></ul><div class="zy-header-actions"><button type="button" class="zy-icon-btn zy-mode-btn" data-ziyou-theme-toggle="cycle" aria-label="跟随系统" title="跟随系统"><svg class="zy-icon-sunny" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="zy-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><a href="/admin/" class="zy-icon-btn zy-admin-entry" aria-label="管理后台" title="管理后台"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg></a></div></div></nav><nav id="zy-site-nav" class="zy-nav" aria-label="Site navigation" aria-hidden="true"><div class="zy-nav-auto-slot" data-rin-nav-auto-slot=""></div><a href="/" data-rin-nav-item="" aria-current="page">首页</a><a href="/moments" data-rin-nav-item="">动态</a><a href="/archive" data-rin-nav-item="">归档</a><a href="/tags" data-rin-nav-item="">标签</a><a href="/friends" data-rin-nav-item="">友链</a><a href="/guestbook" data-rin-nav-item="">留言板</a><div class="zy-nav-footer-actions"><a href="/" class="zy-nav-menu-item" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a><a href="/en/" class="zy-nav-menu-item" lang="en" hreflang="en">English</a></div></nav></div></header><section class="zy-search-overlay" data-ziyou-search-box="" aria-label="搜索" hidden><div class="zy-search-panel"><form class="zy-search-form" action="/search" method="get" role="search"><svg class="zy-search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><input id="zy-search-input" type="search" name="q" aria-label="搜索站内文章" placeholder="搜索站内文章" autocomplete="off" enterkeyhint="search"/><button type="submit" class="zy-search-submit">搜索</button><button type="button" class="zy-search-close" data-ziyou-search-close="" aria-label="关闭搜索" title="Esc">×</button></form><p class="zy-search-hint">输入关键词，回车检索</p></div></section><main id="main" class="zy-main" tabindex="-1"><div class="zy-wrapper"><header class="zy-page-heading"><div class="zy-page-heading-top"><h1>友圈</h1><span class="zy-page-heading-aside">1 位朋友</span></div><p class="zy-page-subtitle">浮世相逢，互照微光。</p></header><section class="zy-site-info-card" aria-label="本站信息"><h2>本站信息</h2><dl><div><dt>名称</dt><dd>叽叽歪歪</dd></div><div><dt>描述</dt><dd>一个中年男人的自留地</dd></div><div><dt>URL</dt><dd><a class="zy-content-link" href="https://jjww.cc/">https://jjww.cc/</a></dd></div><div><dt>RSS</dt><dd><a class="zy-content-link" href="/rss.xml">https://jjww.cc/rss.xml</a></dd></div></dl><p class="zy-site-info-note">交换链接：<a class="zy-content-link" href="#zy-friend-notice">查看说明 →</a></p></section><div class="zy-friend-grid"><a class="zy-friend-card" href="https://www.xiaoten.com" target="_blank" rel="noopener noreferrer"><div class="zy-friend-head"><img src="" alt="小十" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"/><h2>小十</h2></div><p class="zy-friend-desc">调配电流、像素和代码的 ISFP 型导体。</p></a></div><section class="zy-friend-notice" id="zy-friend-notice"><div class="zy-friend-notice-header"><h2>交换链接</h2></div><div class="rin-prose zy-prose zy-friend-notice-body"><p>欢迎交换链接</p></div></section></div></main><footer class="zy-footer"><div class="zy-footer-inner"><div class="zy-footer-socials"><a href="https://github.com/openRin/Rin" target="_blank" rel="noopener noreferrer me" title="GitHub" aria-label="GitHub" class="zy-footer-social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77 5.44 5.44 0 0 0 3.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a><a href="/rss.xml" target="_blank" rel="noopener noreferrer" title="RSS" aria-label="RSS" class="zy-footer-social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg></a></div><div class="zy-footer-signature" aria-hidden="true"><svg height="22" viewBox="0 0 180 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M4 19c18-11 34-15 44-8 8 6-6 14-14 9-9-6 4-17 20-14 14 3 20 15 34 14 12-1 20-13 36-12 14 1 26 8 48 3"></path></svg></div><p class="zy-footer-runtime">本站已安静运行 355 天</p><ul class="zy-footer-collections" aria-label="感谢收录"><li class="zy-footer-collections-title">感谢收录：</li><li><a href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener noreferrer" class="zy-content-link">十年之约</a></li><li><a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener noreferrer" class="zy-content-link">开往</a></li></ul><p class="zy-footer-copyright"><span>© 2026 叽叽歪歪</span><span class="zy-footer-dot" aria-hidden="true">·</span><span>由 Rin 构建 v1.2.3</span><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/rss.xml">RSS</a><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/atom.xml">Atom</a><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/feed.json">JSON</a><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/admin/">管理后台</a></p></div></footer></div><div class="preview-panel" id="panel-Archive" hidden><a class="zy-skip-link" href="#main">跳至正文</a><div id="ziyou-loading-progress" class="zy-loading-progress" aria-hidden="true"><div id="ziyou-loading-progress-bar" class="zy-loading-progress-bar"></div></div><button type="button" class="zy-float-btn zy-float-theme" data-ziyou-theme-toggle="" aria-label="深色模式" title="深色模式"><svg class="zy-icon-sunny" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="zy-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><button type="button" class="zy-float-btn zy-float-totop" data-ziyou-totop="" aria-label="回到顶部" title="回到顶部"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"></path></svg></button><div class="zy-edge-scrim zy-edge-scrim--top" aria-hidden="true"></div><div class="zy-edge-scrim zy-edge-scrim--bottom" aria-hidden="true"></div><header class="zy-header"><div class="zy-navbar"><nav class="zy-menu" aria-label="Main Navigation"><a href="/" class="zy-logo" aria-label="叽叽歪歪"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8.5"></path><path d="M2 12l10-9 10 9"></path><path d="M12 15v6"></path></svg></a><button class="zy-nav-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="zy-site-nav" data-open-label="打开导航菜单" data-close-label="关闭导航菜单" hidden><span class="zy-nav-icon" aria-hidden="true"></span></button><div class="zy-trigger"><ul class="zy-trigger-container"><li><a href="/" data-rin-nav-item="" aria-current="page">首页</a></li><li><a href="/moments" data-rin-nav-item="">动态</a></li><li><a href="/archive" data-rin-nav-item="">归档</a></li><li><a href="/tags" data-rin-nav-item="">标签</a></li><li><a href="/friends" data-rin-nav-item="">友链</a></li><li><a href="/guestbook" data-rin-nav-item="">留言板</a></li><li class="zy-menu-search"><button type="button" class="zy-search-trigger" data-ziyou-search-open="" aria-label="搜索站内文章" title="按 / 快速搜索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><span class="zy-search-trigger-label">搜索</span></button></li><li class="zy-menu-separator" aria-hidden="true"><span>|</span></li></ul><div class="zy-header-actions"><button type="button" class="zy-icon-btn zy-mode-btn" data-ziyou-theme-toggle="cycle" aria-label="跟随系统" title="跟随系统"><svg class="zy-icon-sunny" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="zy-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><a href="/admin/" class="zy-icon-btn zy-admin-entry" aria-label="管理后台" title="管理后台"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg></a></div></div></nav><nav id="zy-site-nav" class="zy-nav" aria-label="Site navigation" aria-hidden="true"><div class="zy-nav-auto-slot" data-rin-nav-auto-slot=""></div><a href="/" data-rin-nav-item="" aria-current="page">首页</a><a href="/moments" data-rin-nav-item="">动态</a><a href="/archive" data-rin-nav-item="">归档</a><a href="/tags" data-rin-nav-item="">标签</a><a href="/friends" data-rin-nav-item="">友链</a><a href="/guestbook" data-rin-nav-item="">留言板</a><div class="zy-nav-footer-actions"><a href="/" class="zy-nav-menu-item" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a><a href="/en/" class="zy-nav-menu-item" lang="en" hreflang="en">English</a></div></nav></div></header><section class="zy-search-overlay" data-ziyou-search-box="" aria-label="搜索" hidden><div class="zy-search-panel"><form class="zy-search-form" action="/search" method="get" role="search"><svg class="zy-search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><input id="zy-search-input" type="search" name="q" aria-label="搜索站内文章" placeholder="搜索站内文章" autocomplete="off" enterkeyhint="search"/><button type="submit" class="zy-search-submit">搜索</button><button type="button" class="zy-search-close" data-ziyou-search-close="" aria-label="关闭搜索" title="Esc">×</button></form><p class="zy-search-hint">输入关键词，回车检索</p></div></section><main id="main" class="zy-main" tabindex="-1"><div class="zy-wrapper"><header class="zy-page-heading"><div class="zy-page-heading-top"><h1>归档</h1><span class="zy-page-heading-aside">5 篇</span></div><p class="zy-page-subtitle">岁序成卷，逐篇可寻。</p></header><div class="zy-archive"><section class="zy-archive-year" id="year-2026"><h2><span class="zy-archive-year-num">2026</span><span class="zy-archive-year-count">5 篇</span></h2><ul><li><time datetime="2026-12-22T08:00:00Z">12/22</time><a href="/post/post-1">咖啡、晨光和半小时的空白</a></li><li><time datetime="2026-12-22T08:00:00Z">12/22</time><a href="/post/post-2">写在第二十三篇：关于继续写下去</a></li><li><time datetime="2026-12-22T08:00:00Z">12/22</time><a href="/post/post-3">桂花、风和下班的地铁</a></li><li><time datetime="2026-12-22T08:00:00Z">12/22</time><a href="/post/post-4">给文章加「公开展示」开关之后，我理解了权限边界</a></li><li><time datetime="2026-12-22T08:00:00Z">12/22</time><a href="/post/post-5">一次失败的周末早起计划</a></li></ul></section></div></div></main><footer class="zy-footer"><div class="zy-footer-inner"><div class="zy-footer-socials"><a href="https://github.com/openRin/Rin" target="_blank" rel="noopener noreferrer me" title="GitHub" aria-label="GitHub" class="zy-footer-social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77 5.44 5.44 0 0 0 3.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a><a href="/rss.xml" target="_blank" rel="noopener noreferrer" title="RSS" aria-label="RSS" class="zy-footer-social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg></a></div><div class="zy-footer-signature" aria-hidden="true"><svg height="22" viewBox="0 0 180 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M4 19c18-11 34-15 44-8 8 6-6 14-14 9-9-6 4-17 20-14 14 3 20 15 34 14 12-1 20-13 36-12 14 1 26 8 48 3"></path></svg></div><p class="zy-footer-runtime">本站已安静运行 355 天</p><ul class="zy-footer-collections" aria-label="感谢收录"><li class="zy-footer-collections-title">感谢收录：</li><li><a href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener noreferrer" class="zy-content-link">十年之约</a></li><li><a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener noreferrer" class="zy-content-link">开往</a></li></ul><p class="zy-footer-copyright"><span>© 2026 叽叽歪歪</span><span class="zy-footer-dot" aria-hidden="true">·</span><span>由 Rin 构建 v1.2.3</span><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/rss.xml">RSS</a><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/atom.xml">Atom</a><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/feed.json">JSON</a><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/admin/">管理后台</a></p></div></footer></div><div class="preview-panel" id="panel-Tags" hidden><a class="zy-skip-link" href="#main">跳至正文</a><div id="ziyou-loading-progress" class="zy-loading-progress" aria-hidden="true"><div id="ziyou-loading-progress-bar" class="zy-loading-progress-bar"></div></div><button type="button" class="zy-float-btn zy-float-theme" data-ziyou-theme-toggle="" aria-label="深色模式" title="深色模式"><svg class="zy-icon-sunny" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="zy-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><button type="button" class="zy-float-btn zy-float-totop" data-ziyou-totop="" aria-label="回到顶部" title="回到顶部"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"></path></svg></button><div class="zy-edge-scrim zy-edge-scrim--top" aria-hidden="true"></div><div class="zy-edge-scrim zy-edge-scrim--bottom" aria-hidden="true"></div><header class="zy-header"><div class="zy-navbar"><nav class="zy-menu" aria-label="Main Navigation"><a href="/" class="zy-logo" aria-label="叽叽歪歪"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8.5"></path><path d="M2 12l10-9 10 9"></path><path d="M12 15v6"></path></svg></a><button class="zy-nav-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="zy-site-nav" data-open-label="打开导航菜单" data-close-label="关闭导航菜单" hidden><span class="zy-nav-icon" aria-hidden="true"></span></button><div class="zy-trigger"><ul class="zy-trigger-container"><li><a href="/" data-rin-nav-item="" aria-current="page">首页</a></li><li><a href="/moments" data-rin-nav-item="">动态</a></li><li><a href="/archive" data-rin-nav-item="">归档</a></li><li><a href="/tags" data-rin-nav-item="">标签</a></li><li><a href="/friends" data-rin-nav-item="">友链</a></li><li><a href="/guestbook" data-rin-nav-item="">留言板</a></li><li class="zy-menu-search"><button type="button" class="zy-search-trigger" data-ziyou-search-open="" aria-label="搜索站内文章" title="按 / 快速搜索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><span class="zy-search-trigger-label">搜索</span></button></li><li class="zy-menu-separator" aria-hidden="true"><span>|</span></li></ul><div class="zy-header-actions"><button type="button" class="zy-icon-btn zy-mode-btn" data-ziyou-theme-toggle="cycle" aria-label="跟随系统" title="跟随系统"><svg class="zy-icon-sunny" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="zy-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><a href="/admin/" class="zy-icon-btn zy-admin-entry" aria-label="管理后台" title="管理后台"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg></a></div></div></nav><nav id="zy-site-nav" class="zy-nav" aria-label="Site navigation" aria-hidden="true"><div class="zy-nav-auto-slot" data-rin-nav-auto-slot=""></div><a href="/" data-rin-nav-item="" aria-current="page">首页</a><a href="/moments" data-rin-nav-item="">动态</a><a href="/archive" data-rin-nav-item="">归档</a><a href="/tags" data-rin-nav-item="">标签</a><a href="/friends" data-rin-nav-item="">友链</a><a href="/guestbook" data-rin-nav-item="">留言板</a><div class="zy-nav-footer-actions"><a href="/" class="zy-nav-menu-item" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a><a href="/en/" class="zy-nav-menu-item" lang="en" hreflang="en">English</a></div></nav></div></header><section class="zy-search-overlay" data-ziyou-search-box="" aria-label="搜索" hidden><div class="zy-search-panel"><form class="zy-search-form" action="/search" method="get" role="search"><svg class="zy-search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><input id="zy-search-input" type="search" name="q" aria-label="搜索站内文章" placeholder="搜索站内文章" autocomplete="off" enterkeyhint="search"/><button type="submit" class="zy-search-submit">搜索</button><button type="button" class="zy-search-close" data-ziyou-search-close="" aria-label="关闭搜索" title="Esc">×</button></form><p class="zy-search-hint">输入关键词，回车检索</p></div></section><main id="main" class="zy-main" tabindex="-1"><div class="zy-wrapper"><header class="zy-page-heading"><div class="zy-page-heading-top"><h1>标签</h1><span class="zy-page-heading-aside">共 2 个标签</span></div><p class="zy-page-subtitle">以词为纬，串起碎片。</p><div class="zy-page-heading-action"><a class="zy-content-link" href="/archive">浏览归档 →</a></div></header><div class="zy-tag-cloud" aria-label="标签"><a href="/tags/生活" class="zy-tag-cloud-item" data-weight="4"><span class="zy-tag-cloud-hash">#</span> 生活<span class="zy-tag-cloud-count">(12)</span></a><a href="/tags/写作" class="zy-tag-cloud-item" data-weight="2"><span class="zy-tag-cloud-hash">#</span> 写作<span class="zy-tag-cloud-count">(5)</span></a></div></div></main><footer class="zy-footer"><div class="zy-footer-inner"><div class="zy-footer-socials"><a href="https://github.com/openRin/Rin" target="_blank" rel="noopener noreferrer me" title="GitHub" aria-label="GitHub" class="zy-footer-social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77 5.44 5.44 0 0 0 3.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a><a href="/rss.xml" target="_blank" rel="noopener noreferrer" title="RSS" aria-label="RSS" class="zy-footer-social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg></a></div><div class="zy-footer-signature" aria-hidden="true"><svg height="22" viewBox="0 0 180 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M4 19c18-11 34-15 44-8 8 6-6 14-14 9-9-6 4-17 20-14 14 3 20 15 34 14 12-1 20-13 36-12 14 1 26 8 48 3"></path></svg></div><p class="zy-footer-runtime">本站已安静运行 355 天</p><ul class="zy-footer-collections" aria-label="感谢收录"><li class="zy-footer-collections-title">感谢收录：</li><li><a href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener noreferrer" class="zy-content-link">十年之约</a></li><li><a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener noreferrer" class="zy-content-link">开往</a></li></ul><p class="zy-footer-copyright"><span>© 2026 叽叽歪歪</span><span class="zy-footer-dot" aria-hidden="true">·</span><span>由 Rin 构建 v1.2.3</span><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/rss.xml">RSS</a><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/atom.xml">Atom</a><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/feed.json">JSON</a><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/admin/">管理后台</a></p></div></footer></div><div class="preview-panel" id="panel-Entry" hidden><a class="zy-skip-link" href="#main">跳至正文</a><div id="ziyou-loading-progress" class="zy-loading-progress" aria-hidden="true"><div id="ziyou-loading-progress-bar" class="zy-loading-progress-bar"></div></div><button type="button" class="zy-float-btn zy-float-theme" data-ziyou-theme-toggle="" aria-label="深色模式" title="深色模式"><svg class="zy-icon-sunny" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="zy-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><button type="button" class="zy-float-btn zy-float-totop" data-ziyou-totop="" aria-label="回到顶部" title="回到顶部"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"></path></svg></button><div class="zy-edge-scrim zy-edge-scrim--top" aria-hidden="true"></div><div class="zy-edge-scrim zy-edge-scrim--bottom" aria-hidden="true"></div><header class="zy-header"><div class="zy-navbar"><nav class="zy-menu" aria-label="Main Navigation"><a href="/" class="zy-logo" aria-label="叽叽歪歪"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8.5"></path><path d="M2 12l10-9 10 9"></path><path d="M12 15v6"></path></svg></a><button class="zy-nav-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="zy-site-nav" data-open-label="打开导航菜单" data-close-label="关闭导航菜单" hidden><span class="zy-nav-icon" aria-hidden="true"></span></button><div class="zy-trigger"><ul class="zy-trigger-container"><li><a href="/" data-rin-nav-item="" aria-current="page">首页</a></li><li><a href="/moments" data-rin-nav-item="">动态</a></li><li><a href="/archive" data-rin-nav-item="">归档</a></li><li><a href="/tags" data-rin-nav-item="">标签</a></li><li><a href="/friends" data-rin-nav-item="">友链</a></li><li><a href="/guestbook" data-rin-nav-item="">留言板</a></li><li class="zy-menu-search"><button type="button" class="zy-search-trigger" data-ziyou-search-open="" aria-label="搜索站内文章" title="按 / 快速搜索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><span class="zy-search-trigger-label">搜索</span></button></li><li class="zy-menu-separator" aria-hidden="true"><span>|</span></li></ul><div class="zy-header-actions"><button type="button" class="zy-icon-btn zy-mode-btn" data-ziyou-theme-toggle="cycle" aria-label="跟随系统" title="跟随系统"><svg class="zy-icon-sunny" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="zy-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><a href="/admin/" class="zy-icon-btn zy-admin-entry" aria-label="管理后台" title="管理后台"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg></a></div></div></nav><nav id="zy-site-nav" class="zy-nav" aria-label="Site navigation" aria-hidden="true"><div class="zy-nav-auto-slot" data-rin-nav-auto-slot=""></div><a href="/" data-rin-nav-item="" aria-current="page">首页</a><a href="/moments" data-rin-nav-item="">动态</a><a href="/archive" data-rin-nav-item="">归档</a><a href="/tags" data-rin-nav-item="">标签</a><a href="/friends" data-rin-nav-item="">友链</a><a href="/guestbook" data-rin-nav-item="">留言板</a><div class="zy-nav-footer-actions"><a href="/" class="zy-nav-menu-item" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a><a href="/en/" class="zy-nav-menu-item" lang="en" hreflang="en">English</a></div></nav></div></header><section class="zy-search-overlay" data-ziyou-search-box="" aria-label="搜索" hidden><div class="zy-search-panel"><form class="zy-search-form" action="/search" method="get" role="search"><svg class="zy-search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><input id="zy-search-input" type="search" name="q" aria-label="搜索站内文章" placeholder="搜索站内文章" autocomplete="off" enterkeyhint="search"/><button type="submit" class="zy-search-submit">搜索</button><button type="button" class="zy-search-close" data-ziyou-search-close="" aria-label="关闭搜索" title="Esc">×</button></form><p class="zy-search-hint">输入关键词，回车检索</p></div></section><main id="main" class="zy-main" tabindex="-1"><div class="zy-wrapper zy-reading-layout"><div class="zy-reading-column"><article class="zy-entry"><header class="zy-entry-heading"><div class="zy-entry-meta"><time datetime="2026-12-22">2026-12-22</time><span>约 3 分钟</span><span class="zy-entry-admin-actions" data-rin-entry-admin-actions="" data-entry-id="1" data-entry-pinned="0" data-entry-slug="post-1"></span></div><h1 class="zy-entry-title">咖啡、晨光和半小时的空白</h1><div class="zy-entry-tags"><a href="/tags/%E7%94%9F%E6%B4%BB" class="zy-tag-chip"># 生活</a><a href="/tags/%E6%97%A5%E5%B8%B8" class="zy-tag-chip"># 日常</a></div></header><details class="zy-mobile-toc"><summary>文章目录</summary><nav aria-label="文章目录"><ul class="zy-toc-list" data-ziyou-toc-list=""><li style="padding-left: 0px"><a href="#a">小标题</a></li><li style="padding-left: 14px"><a href="#b">子标题</a></li></ul></nav></details><div class="rin-prose zy-prose"><h2 id="a">小标题</h2><p>正文内容</p></div><footer class="zy-entry-footer"><p>本文采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener noreferrer" target="_blank">CC BY-NC-SA 4.0</a> 许可，转载请注明出处。</p></footer></article></div><aside class="zy-desktop-toc" aria-label="文章目录"><div class="zy-toc-panel" data-rin-comments-toc-anchor=""><p>目录</p><nav aria-label="文章目录"><ul class="zy-toc-list" data-ziyou-toc-list=""><li style="padding-left: 0px"><a href="#a">小标题</a></li><li style="padding-left: 12px"><a href="#b">子标题</a></li></ul></nav></div></aside></div></main><footer class="zy-footer"><div class="zy-footer-inner"><div class="zy-footer-socials"><a href="https://github.com/openRin/Rin" target="_blank" rel="noopener noreferrer me" title="GitHub" aria-label="GitHub" class="zy-footer-social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77 5.44 5.44 0 0 0 3.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a><a href="/rss.xml" target="_blank" rel="noopener noreferrer" title="RSS" aria-label="RSS" class="zy-footer-social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg></a></div><div class="zy-footer-signature" aria-hidden="true"><svg height="22" viewBox="0 0 180 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M4 19c18-11 34-15 44-8 8 6-6 14-14 9-9-6 4-17 20-14 14 3 20 15 34 14 12-1 20-13 36-12 14 1 26 8 48 3"></path></svg></div><p class="zy-footer-runtime">本站已安静运行 355 天</p><ul class="zy-footer-collections" aria-label="感谢收录"><li class="zy-footer-collections-title">感谢收录：</li><li><a href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener noreferrer" class="zy-content-link">十年之约</a></li><li><a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener noreferrer" class="zy-content-link">开往</a></li></ul><p class="zy-footer-copyright"><span>© 2026 叽叽歪歪</span><span class="zy-footer-dot" aria-hidden="true">·</span><span>由 Rin 构建 v1.2.3</span><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/rss.xml">RSS</a><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/atom.xml">Atom</a><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/feed.json">JSON</a><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/admin/">管理后台</a></p></div></footer></div><div class="preview-panel" id="panel-Search" hidden><a class="zy-skip-link" href="#main">跳至正文</a><div id="ziyou-loading-progress" class="zy-loading-progress" aria-hidden="true"><div id="ziyou-loading-progress-bar" class="zy-loading-progress-bar"></div></div><button type="button" class="zy-float-btn zy-float-theme" data-ziyou-theme-toggle="" aria-label="深色模式" title="深色模式"><svg class="zy-icon-sunny" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="zy-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><button type="button" class="zy-float-btn zy-float-totop" data-ziyou-totop="" aria-label="回到顶部" title="回到顶部"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"></path></svg></button><div class="zy-edge-scrim zy-edge-scrim--top" aria-hidden="true"></div><div class="zy-edge-scrim zy-edge-scrim--bottom" aria-hidden="true"></div><header class="zy-header"><div class="zy-navbar"><nav class="zy-menu" aria-label="Main Navigation"><a href="/" class="zy-logo" aria-label="叽叽歪歪"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8.5"></path><path d="M2 12l10-9 10 9"></path><path d="M12 15v6"></path></svg></a><button class="zy-nav-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="zy-site-nav" data-open-label="打开导航菜单" data-close-label="关闭导航菜单" hidden><span class="zy-nav-icon" aria-hidden="true"></span></button><div class="zy-trigger"><ul class="zy-trigger-container"><li><a href="/" data-rin-nav-item="" aria-current="page">首页</a></li><li><a href="/moments" data-rin-nav-item="">动态</a></li><li><a href="/archive" data-rin-nav-item="">归档</a></li><li><a href="/tags" data-rin-nav-item="">标签</a></li><li><a href="/friends" data-rin-nav-item="">友链</a></li><li><a href="/guestbook" data-rin-nav-item="">留言板</a></li><li class="zy-menu-search"><button type="button" class="zy-search-trigger" data-ziyou-search-open="" aria-label="搜索站内文章" title="按 / 快速搜索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><span class="zy-search-trigger-label">搜索</span></button></li><li class="zy-menu-separator" aria-hidden="true"><span>|</span></li></ul><div class="zy-header-actions"><button type="button" class="zy-icon-btn zy-mode-btn" data-ziyou-theme-toggle="cycle" aria-label="跟随系统" title="跟随系统"><svg class="zy-icon-sunny" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="zy-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><a href="/admin/" class="zy-icon-btn zy-admin-entry" aria-label="管理后台" title="管理后台"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg></a></div></div></nav><nav id="zy-site-nav" class="zy-nav" aria-label="Site navigation" aria-hidden="true"><div class="zy-nav-auto-slot" data-rin-nav-auto-slot=""></div><a href="/" data-rin-nav-item="" aria-current="page">首页</a><a href="/moments" data-rin-nav-item="">动态</a><a href="/archive" data-rin-nav-item="">归档</a><a href="/tags" data-rin-nav-item="">标签</a><a href="/friends" data-rin-nav-item="">友链</a><a href="/guestbook" data-rin-nav-item="">留言板</a><div class="zy-nav-footer-actions"><a href="/" class="zy-nav-menu-item" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a><a href="/en/" class="zy-nav-menu-item" lang="en" hreflang="en">English</a></div></nav></div></header><section class="zy-search-overlay" data-ziyou-search-box="" aria-label="搜索" hidden><div class="zy-search-panel"><form class="zy-search-form" action="/search" method="get" role="search"><svg class="zy-search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><input id="zy-search-input" type="search" name="q" aria-label="搜索站内文章" placeholder="搜索站内文章" autocomplete="off" enterkeyhint="search"/><button type="submit" class="zy-search-submit">搜索</button><button type="button" class="zy-search-close" data-ziyou-search-close="" aria-label="关闭搜索" title="Esc">×</button></form><p class="zy-search-hint">输入关键词，回车检索</p></div></section><main id="main" class="zy-main zy-main--feed" tabindex="-1"><div class="zy-wrapper"><header class="zy-page-heading"><div class="zy-page-heading-top"><h1>搜索</h1></div><p class="zy-page-subtitle">寻一字一句，拾旧日片言。</p></header><div class="zy-search-page">&lt;div class=&#39;zy-callout&#39;&gt;搜索岛由 Rin 插件注入&lt;/div&gt;</div></div></main><footer class="zy-footer"><div class="zy-footer-inner"><div class="zy-footer-socials"><a href="https://github.com/openRin/Rin" target="_blank" rel="noopener noreferrer me" title="GitHub" aria-label="GitHub" class="zy-footer-social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77 5.44 5.44 0 0 0 3.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a><a href="/rss.xml" target="_blank" rel="noopener noreferrer" title="RSS" aria-label="RSS" class="zy-footer-social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg></a></div><div class="zy-footer-signature" aria-hidden="true"><svg height="22" viewBox="0 0 180 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M4 19c18-11 34-15 44-8 8 6-6 14-14 9-9-6 4-17 20-14 14 3 20 15 34 14 12-1 20-13 36-12 14 1 26 8 48 3"></path></svg></div><p class="zy-footer-runtime">本站已安静运行 355 天</p><ul class="zy-footer-collections" aria-label="感谢收录"><li class="zy-footer-collections-title">感谢收录：</li><li><a href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener noreferrer" class="zy-content-link">十年之约</a></li><li><a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener noreferrer" class="zy-content-link">开往</a></li></ul><p class="zy-footer-copyright"><span>© 2026 叽叽歪歪</span><span class="zy-footer-dot" aria-hidden="true">·</span><span>由 Rin 构建 v1.2.3</span><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/rss.xml">RSS</a><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/atom.xml">Atom</a><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/feed.json">JSON</a><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/admin/">管理后台</a></p></div></footer></div><div class="preview-panel" id="panel-NotFound" hidden><a class="zy-skip-link" href="#main">跳至正文</a><div id="ziyou-loading-progress" class="zy-loading-progress" aria-hidden="true"><div id="ziyou-loading-progress-bar" class="zy-loading-progress-bar"></div></div><button type="button" class="zy-float-btn zy-float-theme" data-ziyou-theme-toggle="" aria-label="深色模式" title="深色模式"><svg class="zy-icon-sunny" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="zy-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><button type="button" class="zy-float-btn zy-float-totop" data-ziyou-totop="" aria-label="回到顶部" title="回到顶部"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"></path></svg></button><div class="zy-edge-scrim zy-edge-scrim--top" aria-hidden="true"></div><div class="zy-edge-scrim zy-edge-scrim--bottom" aria-hidden="true"></div><header class="zy-header"><div class="zy-navbar"><nav class="zy-menu" aria-label="Main Navigation"><a href="/" class="zy-logo" aria-label="叽叽歪歪"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8.5"></path><path d="M2 12l10-9 10 9"></path><path d="M12 15v6"></path></svg></a><button class="zy-nav-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="zy-site-nav" data-open-label="打开导航菜单" data-close-label="关闭导航菜单" hidden><span class="zy-nav-icon" aria-hidden="true"></span></button><div class="zy-trigger"><ul class="zy-trigger-container"><li><a href="/" data-rin-nav-item="" aria-current="page">首页</a></li><li><a href="/moments" data-rin-nav-item="">动态</a></li><li><a href="/archive" data-rin-nav-item="">归档</a></li><li><a href="/tags" data-rin-nav-item="">标签</a></li><li><a href="/friends" data-rin-nav-item="">友链</a></li><li><a href="/guestbook" data-rin-nav-item="">留言板</a></li><li class="zy-menu-search"><button type="button" class="zy-search-trigger" data-ziyou-search-open="" aria-label="搜索站内文章" title="按 / 快速搜索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><span class="zy-search-trigger-label">搜索</span></button></li><li class="zy-menu-separator" aria-hidden="true"><span>|</span></li></ul><div class="zy-header-actions"><button type="button" class="zy-icon-btn zy-mode-btn" data-ziyou-theme-toggle="cycle" aria-label="跟随系统" title="跟随系统"><svg class="zy-icon-sunny" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="zy-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><a href="/admin/" class="zy-icon-btn zy-admin-entry" aria-label="管理后台" title="管理后台"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg></a></div></div></nav><nav id="zy-site-nav" class="zy-nav" aria-label="Site navigation" aria-hidden="true"><div class="zy-nav-auto-slot" data-rin-nav-auto-slot=""></div><a href="/" data-rin-nav-item="" aria-current="page">首页</a><a href="/moments" data-rin-nav-item="">动态</a><a href="/archive" data-rin-nav-item="">归档</a><a href="/tags" data-rin-nav-item="">标签</a><a href="/friends" data-rin-nav-item="">友链</a><a href="/guestbook" data-rin-nav-item="">留言板</a><div class="zy-nav-footer-actions"><a href="/" class="zy-nav-menu-item" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a><a href="/en/" class="zy-nav-menu-item" lang="en" hreflang="en">English</a></div></nav></div></header><section class="zy-search-overlay" data-ziyou-search-box="" aria-label="搜索" hidden><div class="zy-search-panel"><form class="zy-search-form" action="/search" method="get" role="search"><svg class="zy-search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><input id="zy-search-input" type="search" name="q" aria-label="搜索站内文章" placeholder="搜索站内文章" autocomplete="off" enterkeyhint="search"/><button type="submit" class="zy-search-submit">搜索</button><button type="button" class="zy-search-close" data-ziyou-search-close="" aria-label="关闭搜索" title="Esc">×</button></form><p class="zy-search-hint">输入关键词，回车检索</p></div></section><main id="main" class="zy-main" tabindex="-1"><div class="zy-wrapper zy-not-found"><p class="zy-error-code" aria-hidden="true">404</p><h1>这里什么也没有</h1><div class="zy-not-found-actions"><a class="zy-pill-button" href="/">回到首页</a><a class="zy-content-link" href="/search">搜索 →</a></div></div></main><footer class="zy-footer"><div class="zy-footer-inner"><div class="zy-footer-socials"><a href="https://github.com/openRin/Rin" target="_blank" rel="noopener noreferrer me" title="GitHub" aria-label="GitHub" class="zy-footer-social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77 5.44 5.44 0 0 0 3.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a><a href="/rss.xml" target="_blank" rel="noopener noreferrer" title="RSS" aria-label="RSS" class="zy-footer-social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg></a></div><div class="zy-footer-signature" aria-hidden="true"><svg height="22" viewBox="0 0 180 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M4 19c18-11 34-15 44-8 8 6-6 14-14 9-9-6 4-17 20-14 14 3 20 15 34 14 12-1 20-13 36-12 14 1 26 8 48 3"></path></svg></div><p class="zy-footer-runtime">本站已安静运行 355 天</p><ul class="zy-footer-collections" aria-label="感谢收录"><li class="zy-footer-collections-title">感谢收录：</li><li><a href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener noreferrer" class="zy-content-link">十年之约</a></li><li><a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener noreferrer" class="zy-content-link">开往</a></li></ul><p class="zy-footer-copyright"><span>© 2026 叽叽歪歪</span><span class="zy-footer-dot" aria-hidden="true">·</span><span>由 Rin 构建 v1.2.3</span><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/rss.xml">RSS</a><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/atom.xml">Atom</a><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/feed.json">JSON</a><span class="zy-footer-dot" aria-hidden="true">·</span><a href="/admin/">管理后台</a></p></div></footer></div>
+.pv-bar{position:sticky;top:0;z-index:400;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 16px;background:#14161a;color:#fff;font:600 14px/1.4 system-ui,sans-serif}
+.pv-bar button{padding:4px 12px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:transparent;color:#fff;font:inherit;cursor:pointer}
+.pv-bar button:hover{background:rgba(255,255,255,.14)}
+.pv-label{padding:6px 16px;background:#eef1f4;color:#555;font:600 12px/1.6 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.pv-panel{border-bottom:12px solid #e5e7eb}
+.pv-panel.is-hidden{display:none}
+</style>
+</head>
+<body>
+<div class="pv-bar"><strong>自留地主题 · 模块预览</strong><button type="button" data-filter="all">全部</button><button type="button" data-filter="Home">Home</button><button type="button" data-filter="Entry">Entry</button><button type="button" data-filter="Moments">Moments</button><button type="button" data-filter="Friends">Friends</button><button type="button" data-filter="Archive">Archive</button><button type="button" data-filter="Tags">Tags</button><button type="button" data-filter="Categories">Categories</button><button type="button" id="pv-dark">切换深浅</button><button type="button" id="pv-accent">切换强调色 #000</button></div>
+<section class="pv-panel" data-panel="Home"><div class="pv-label">Home</div><header class="zy-header"><div class="zy-navbar"><nav class="zy-menu" aria-label="Main Navigation"><a href="#" class="zy-logo" aria-label="叽叽歪歪"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8.5"></path><path d="M2 12l10-9 10 9"></path><path d="M12 15v6"></path></svg></a><div class="zy-trigger"><ul class="zy-trigger-container"><li><a href="#" aria-current="page">首页</a></li><li><a href="#">动态</a></li><li><a href="#">归档</a></li><li><a href="#">标签</a></li><li><a href="#">友圈</a></li><li><button type="button" class="zy-search-trigger"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><span class="zy-search-trigger-label">搜索</span></button></li><li class="zy-menu-separator" aria-hidden="true"><span>|</span></li></ul><div class="zy-header-actions"><button type="button" class="zy-icon-btn zy-mode-btn" aria-label="深色模式"><svg class="zy-icon-sunny" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="zy-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button></div></div></nav></div></header><main class="zy-main zy-main--feed"><div class="zy-wrapper"><section class="zy-author"><div class="zy-author-avatar zy-author-avatar--fallback" aria-hidden="true">叽</div><h1 class="zy-author-name">叽叽歪歪</h1><p class="zy-author-bio"><span class="zy-bio-text">一个中年男人的自留地</span><span class="zy-bio-cursor" aria-hidden="true"> / </span></p></section><section class="zy-home-feed"><h2 class="zy-section-label">最新文章</h2><div class="zy-post-list"><article class="zy-post-item"><div class="zy-post-item-main"><h3 class="zy-post-item-title"><a href="#">七年之后，告别 Chevereto</a></h3></div><time class="zy-post-item-meta">2026-12-16</time></article><article class="zy-post-item"><div class="zy-post-item-main"><h3 class="zy-post-item-title"><a href="#">整理书桌翻出一张几年前的车票</a></h3></div><time class="zy-post-item-meta">2026-11-14</time></article><article class="zy-post-item"><div class="zy-post-item-main"><h3 class="zy-post-item-title"><a href="#">二三十年后，AI 将如何改变工作的价值？</a></h3></div><time class="zy-post-item-meta">2026-10-18</time></article><article class="zy-post-item"><div class="zy-post-item-main"><h3 class="zy-post-item-title"><a href="#">国庆新郑、新密三日纪行</a></h3></div><time class="zy-post-item-meta">2026-10-08</time></article><article class="zy-post-item"><div class="zy-post-item-main"><h3 class="zy-post-item-title"><a href="#">近期网站更新和 AI 编程记录</a></h3></div><time class="zy-post-item-meta">2026-05-16</time></article></div><p class="zy-view-all"><a class="zy-content-link" href="#">查看所有文章</a></p></section></div></main><footer class="zy-footer"><div class="zy-footer-inner"><div class="zy-footer-socials"><a class="zy-footer-social-link" href="#" aria-label="Mastodon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.58 13.913c-.29 1.469-2.592 3.121-5.238 3.396-1.379.184-2.737.368-4.185.276-2.368-.092-4.237-.551-4.237-.551 0 .184.014.459.043.643.308 2.294 2.317 2.478 4.22 2.57 1.922 0 3.633-.46 3.633-.46l.079 1.653s-1.344.734-3.738.918c-1.32.091-2.96-.092-4.869-.551-4.14-1.102-4.853-5.507-4.961-10.005-.034-1.285-.013-2.57-.013-3.58 0-4.589 3-5.966 3-5.966 1.513-.734 4.11-1.01 6.808-1.01h.067c2.699 0 5.296.276 6.81 1.01 0 0 3 1.377 3 5.967 0 0 .037 3.304-.419 5.69"></path></svg></a><a class="zy-footer-social-link" href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77 5.44 5.44 0 0 0 3.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a></div><div class="zy-footer-copyright"><div class="zy-footer-signature"><svg height="22" viewBox="0 0 180 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M4 19c18-11 34-15 44-8 8 6-6 14-14 9-9-6 4-17 20-14 14 3 20 15 34 14 12-1 20-13 36-12 14 1 26 8 48 3"></path></svg></div><span class="zy-footer-runtime">本站已安静运行 10 天</span><ul class="zy-footer-collections"><li class="zy-footer-collections-title">感谢收录：</li><li><a class="zy-content-link" href="#">十年之约</a></li><li><a class="zy-content-link" href="#">开往</a></li></ul><span class="zy-footer-built">© 2026 叽叽歪歪<span class="zy-footer-dot">·</span>由 Rin 构建 v1.0.0<span class="zy-footer-dot">·</span><a href="#">RSS</a><span class="zy-footer-dot">·</span><a href="#">Atom</a></span></div></div></footer></section><section class="pv-panel" data-panel="Entry"><div class="pv-label">Entry</div><header class="zy-header"><div class="zy-navbar"><nav class="zy-menu" aria-label="Main Navigation"><a href="#" class="zy-logo" aria-label="叽叽歪歪"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8.5"></path><path d="M2 12l10-9 10 9"></path><path d="M12 15v6"></path></svg></a><div class="zy-trigger"><ul class="zy-trigger-container"><li><a href="#" aria-current="page">首页</a></li><li><a href="#">动态</a></li><li><a href="#">归档</a></li><li><a href="#">标签</a></li><li><a href="#">友圈</a></li><li><button type="button" class="zy-search-trigger"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><span class="zy-search-trigger-label">搜索</span></button></li><li class="zy-menu-separator" aria-hidden="true"><span>|</span></li></ul><div class="zy-header-actions"><button type="button" class="zy-icon-btn zy-mode-btn" aria-label="深色模式"><svg class="zy-icon-sunny" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="zy-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button></div></div></nav></div></header><main class="zy-main"><div class="zy-wrapper zy-reading-layout"><div class="zy-reading-column"><article class="zy-entry"><header class="zy-entry-heading"><h1 class="zy-entry-title">七年之后，告别 Chevereto</h1><div class="zy-entry-meta"><time>2026-12-16</time><span>阅读约 5 分钟</span><a href="#">大事记</a></div><div class="zy-entry-tags"><a href="#"># 网站</a><a href="#"># 生活</a></div></header><div class="rin-prose zy-prose"><p>翻了一下 Chevereto 的购买记录，2019 年 5 月 2 日购买了 V3 版本，2021 年 11 月 6 日又付费升级至 V4 Pro 版本，算下来也用了七年多了。</p><h2>从买断到订阅</h2><p>今天尝试将 Chevereto 升级至 V5，折腾了半天，发现原有的授权无法使用。查阅 <a href="#">官方公告</a> 才知道，早在 2024 年 2 月 1 日，就已经转为按年订阅制。</p><blockquote><p>单个软件的订阅费用可能并不高，但随着越来越多的软件采用订阅制，累积起来也是一笔不小的固定支出。</p></blockquote><h3>一些取舍</h3><ul><li>买断制：买了不用和不用不买完全是两回事</li><li>订阅制：每年仍然需要重新考虑是否值得付费</li></ul><pre><code>const plan = "lifetime";
+console.log(`Chevereto: ${plan}`);</code></pre><h4>对比表</h4><table><thead><tr><th>方案</th><th>价格</th><th>说明</th></tr></thead><tbody><tr><td>买断</td><td>一次性</td><td>长期归属</td></tr><tr><td>订阅</td><td>按年</td><td>持续付费</td></tr></tbody></table><p>行内代码 <code>npm run build</code> 与普通文字并存。</p></div><footer class="zy-entry-footer"><p>本文采用 <a href="#">CC BY-NC-SA 4.0</a> 许可，转载请注明出处。</p></footer></article></div></div></main><footer class="zy-footer"><div class="zy-footer-inner"><div class="zy-footer-socials"><a class="zy-footer-social-link" href="#" aria-label="Mastodon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.58 13.913c-.29 1.469-2.592 3.121-5.238 3.396-1.379.184-2.737.368-4.185.276-2.368-.092-4.237-.551-4.237-.551 0 .184.014.459.043.643.308 2.294 2.317 2.478 4.22 2.57 1.922 0 3.633-.46 3.633-.46l.079 1.653s-1.344.734-3.738.918c-1.32.091-2.96-.092-4.869-.551-4.14-1.102-4.853-5.507-4.961-10.005-.034-1.285-.013-2.57-.013-3.58 0-4.589 3-5.966 3-5.966 1.513-.734 4.11-1.01 6.808-1.01h.067c2.699 0 5.296.276 6.81 1.01 0 0 3 1.377 3 5.967 0 0 .037 3.304-.419 5.69"></path></svg></a><a class="zy-footer-social-link" href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77 5.44 5.44 0 0 0 3.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a></div><div class="zy-footer-copyright"><div class="zy-footer-signature"><svg height="22" viewBox="0 0 180 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M4 19c18-11 34-15 44-8 8 6-6 14-14 9-9-6 4-17 20-14 14 3 20 15 34 14 12-1 20-13 36-12 14 1 26 8 48 3"></path></svg></div><span class="zy-footer-runtime">本站已安静运行 10 天</span><ul class="zy-footer-collections"><li class="zy-footer-collections-title">感谢收录：</li><li><a class="zy-content-link" href="#">十年之约</a></li><li><a class="zy-content-link" href="#">开往</a></li></ul><span class="zy-footer-built">© 2026 叽叽歪歪<span class="zy-footer-dot">·</span>由 Rin 构建 v1.0.0<span class="zy-footer-dot">·</span><a href="#">RSS</a><span class="zy-footer-dot">·</span><a href="#">Atom</a></span></div></div></footer></section><section class="pv-panel" data-panel="Moments"><div class="pv-label">Moments</div><header class="zy-header"><div class="zy-navbar"><nav class="zy-menu" aria-label="Main Navigation"><a href="#" class="zy-logo" aria-label="叽叽歪歪"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8.5"></path><path d="M2 12l10-9 10 9"></path><path d="M12 15v6"></path></svg></a><div class="zy-trigger"><ul class="zy-trigger-container"><li><a href="#" aria-current="page">首页</a></li><li><a href="#">动态</a></li><li><a href="#">归档</a></li><li><a href="#">标签</a></li><li><a href="#">友圈</a></li><li><button type="button" class="zy-search-trigger"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><span class="zy-search-trigger-label">搜索</span></button></li><li class="zy-menu-separator" aria-hidden="true"><span>|</span></li></ul><div class="zy-header-actions"><button type="button" class="zy-icon-btn zy-mode-btn" aria-label="深色模式"><svg class="zy-icon-sunny" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="zy-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button></div></div></nav></div></header><main class="zy-main"><div class="zy-wrapper zy-memos-page"><header class="zy-page-heading"><h1 class="zy-page-title">说说</h1><p class="zy-page-subtitle">片刻之念，依时而列。</p></header><section class="memos-list"><article class="memos-item" data-has-media="true"><header class="memos-item-head"><div class="memos-avatar"><span>龙</span></div><div class="memos-meta"><div class="memos-author-row"><span class="memos-author">龙城男人</span></div><div class="memos-time-row"><time class="memos-time">2026-12-22 16:04</time></div></div></header><div class="memos-body"><div class="rin-prose memos-content"><p>今晚不写代码了，打算把囤了很久的那部剧看两集，早些睡。</p></div><div class="memos-images memos-images--2"><a class="memos-image" href="#"><img src="https://picsum.photos/seed/a1/600/600" alt=""></a><a class="memos-image" href="#"><img src="https://picsum.photos/seed/a2/600/600" alt=""></a></div></div></article><article class="memos-item"><header class="memos-item-head"><div class="memos-avatar"><span>龙</span></div><div class="memos-meta"><div class="memos-author-row"><span class="memos-author">龙城男人</span></div><div class="memos-time-row"><time class="memos-time">2026-12-22 15:58</time></div></div></header><div class="memos-body"><div class="rin-prose memos-content"><p>整理书桌翻出一张几年前的车票，边角都毛了，没舍得扔，夹回书里。</p><blockquote><p>有些东西不值钱，却舍不得丢。</p></blockquote><p>顺便记一下：<a href="#">项目地址</a>，<code>npm run dev</code> 跑起来。</p><pre><code>echo "hi"</code></pre></div><div class="memos-images memos-images--1"><a class="memos-image" href="#"><img src="https://picsum.photos/seed/a3/800/500" alt=""></a></div></div></article></section></div></main><footer class="zy-footer"><div class="zy-footer-inner"><div class="zy-footer-socials"><a class="zy-footer-social-link" href="#" aria-label="Mastodon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.58 13.913c-.29 1.469-2.592 3.121-5.238 3.396-1.379.184-2.737.368-4.185.276-2.368-.092-4.237-.551-4.237-.551 0 .184.014.459.043.643.308 2.294 2.317 2.478 4.22 2.57 1.922 0 3.633-.46 3.633-.46l.079 1.653s-1.344.734-3.738.918c-1.32.091-2.96-.092-4.869-.551-4.14-1.102-4.853-5.507-4.961-10.005-.034-1.285-.013-2.57-.013-3.58 0-4.589 3-5.966 3-5.966 1.513-.734 4.11-1.01 6.808-1.01h.067c2.699 0 5.296.276 6.81 1.01 0 0 3 1.377 3 5.967 0 0 .037 3.304-.419 5.69"></path></svg></a><a class="zy-footer-social-link" href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77 5.44 5.44 0 0 0 3.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a></div><div class="zy-footer-copyright"><div class="zy-footer-signature"><svg height="22" viewBox="0 0 180 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M4 19c18-11 34-15 44-8 8 6-6 14-14 9-9-6 4-17 20-14 14 3 20 15 34 14 12-1 20-13 36-12 14 1 26 8 48 3"></path></svg></div><span class="zy-footer-runtime">本站已安静运行 10 天</span><ul class="zy-footer-collections"><li class="zy-footer-collections-title">感谢收录：</li><li><a class="zy-content-link" href="#">十年之约</a></li><li><a class="zy-content-link" href="#">开往</a></li></ul><span class="zy-footer-built">© 2026 叽叽歪歪<span class="zy-footer-dot">·</span>由 Rin 构建 v1.0.0<span class="zy-footer-dot">·</span><a href="#">RSS</a><span class="zy-footer-dot">·</span><a href="#">Atom</a></span></div></div></footer></section><section class="pv-panel" data-panel="Friends"><div class="pv-label">Friends</div><header class="zy-header"><div class="zy-navbar"><nav class="zy-menu" aria-label="Main Navigation"><a href="#" class="zy-logo" aria-label="叽叽歪歪"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8.5"></path><path d="M2 12l10-9 10 9"></path><path d="M12 15v6"></path></svg></a><div class="zy-trigger"><ul class="zy-trigger-container"><li><a href="#" aria-current="page">首页</a></li><li><a href="#">动态</a></li><li><a href="#">归档</a></li><li><a href="#">标签</a></li><li><a href="#">友圈</a></li><li><button type="button" class="zy-search-trigger"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><span class="zy-search-trigger-label">搜索</span></button></li><li class="zy-menu-separator" aria-hidden="true"><span>|</span></li></ul><div class="zy-header-actions"><button type="button" class="zy-icon-btn zy-mode-btn" aria-label="深色模式"><svg class="zy-icon-sunny" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="zy-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button></div></div></nav></div></header><main class="zy-main"><div class="zy-wrapper"><header class="zy-page-heading"><h1 class="zy-page-title">友圈</h1><p class="zy-page-subtitle">浮世相逢，互照微光。</p></header><div class="rin-prose zy-prose zy-links-content"><h2>本站信息</h2><p class="zy-links-site-info">名称：叽叽歪歪<br>描述：一个中年男人的自留地<br>URL：<a class="zy-content-link" href="#">https://jjww.cc/</a><br>RSS：<a class="zy-content-link" href="#">https://jjww.cc/rss.xml</a><br><b>交换链接</b>：<a class="zy-content-link" href="#">留言</a></p><h2>朋友们</h2><div class="zy-friends-container zy-links-section-list"><a class="zy-links-item" href="#"><img src="https://picsum.photos/seed/f1/64/64" alt=""><span class="zy-links-item-name">小十的个人博客</span></a><a class="zy-links-item" href="#"><img src="https://picsum.photos/seed/f2/64/64" alt=""><span class="zy-links-item-name">某某的博客</span></a><a class="zy-links-item" href="#"><img src="https://picsum.photos/seed/f3/64/64" alt=""><span class="zy-links-item-name">一个名字很长的独立博客站点</span></a><a class="zy-links-item" href="#"><img src="https://picsum.photos/seed/f4/64/64" alt=""><span class="zy-links-item-name">浮生记</span></a><a class="zy-links-item" href="#"><img src="https://picsum.photos/seed/f5/64/64" alt=""><span class="zy-links-item-name">轻舟已过</span></a><a class="zy-links-item" href="#"><img src="https://picsum.photos/seed/f6/64/64" alt=""><span class="zy-links-item-name">山间来信</span></a></div></div></div></main><footer class="zy-footer"><div class="zy-footer-inner"><div class="zy-footer-socials"><a class="zy-footer-social-link" href="#" aria-label="Mastodon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.58 13.913c-.29 1.469-2.592 3.121-5.238 3.396-1.379.184-2.737.368-4.185.276-2.368-.092-4.237-.551-4.237-.551 0 .184.014.459.043.643.308 2.294 2.317 2.478 4.22 2.57 1.922 0 3.633-.46 3.633-.46l.079 1.653s-1.344.734-3.738.918c-1.32.091-2.96-.092-4.869-.551-4.14-1.102-4.853-5.507-4.961-10.005-.034-1.285-.013-2.57-.013-3.58 0-4.589 3-5.966 3-5.966 1.513-.734 4.11-1.01 6.808-1.01h.067c2.699 0 5.296.276 6.81 1.01 0 0 3 1.377 3 5.967 0 0 .037 3.304-.419 5.69"></path></svg></a><a class="zy-footer-social-link" href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77 5.44 5.44 0 0 0 3.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a></div><div class="zy-footer-copyright"><div class="zy-footer-signature"><svg height="22" viewBox="0 0 180 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M4 19c18-11 34-15 44-8 8 6-6 14-14 9-9-6 4-17 20-14 14 3 20 15 34 14 12-1 20-13 36-12 14 1 26 8 48 3"></path></svg></div><span class="zy-footer-runtime">本站已安静运行 10 天</span><ul class="zy-footer-collections"><li class="zy-footer-collections-title">感谢收录：</li><li><a class="zy-content-link" href="#">十年之约</a></li><li><a class="zy-content-link" href="#">开往</a></li></ul><span class="zy-footer-built">© 2026 叽叽歪歪<span class="zy-footer-dot">·</span>由 Rin 构建 v1.0.0<span class="zy-footer-dot">·</span><a href="#">RSS</a><span class="zy-footer-dot">·</span><a href="#">Atom</a></span></div></div></footer></section><section class="pv-panel" data-panel="Archive"><div class="pv-label">Archive</div><header class="zy-header"><div class="zy-navbar"><nav class="zy-menu" aria-label="Main Navigation"><a href="#" class="zy-logo" aria-label="叽叽歪歪"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8.5"></path><path d="M2 12l10-9 10 9"></path><path d="M12 15v6"></path></svg></a><div class="zy-trigger"><ul class="zy-trigger-container"><li><a href="#" aria-current="page">首页</a></li><li><a href="#">动态</a></li><li><a href="#">归档</a></li><li><a href="#">标签</a></li><li><a href="#">友圈</a></li><li><button type="button" class="zy-search-trigger"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><span class="zy-search-trigger-label">搜索</span></button></li><li class="zy-menu-separator" aria-hidden="true"><span>|</span></li></ul><div class="zy-header-actions"><button type="button" class="zy-icon-btn zy-mode-btn" aria-label="深色模式"><svg class="zy-icon-sunny" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="zy-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button></div></div></nav></div></header><main class="zy-main zy-main--feed"><div class="zy-wrapper"><header class="zy-page-heading"><h1 class="zy-page-title">归档</h1><p class="zy-page-subtitle">岁序成卷，逐篇可寻。</p></header><div class="zy-archive"><section class="zy-archive-year"><h2 class="zy-archive-year-title">2026年<span class="zy-archive-year-count">5 篇</span></h2><div class="zy-post-list"><article class="zy-post-item"><div class="zy-post-item-main"><h3 class="zy-post-item-title"><a href="#">七年之后，告别 Chevereto</a></h3></div><time class="zy-post-item-meta">2026-12-16</time></article><article class="zy-post-item"><div class="zy-post-item-main"><h3 class="zy-post-item-title"><a href="#">肉肉（又名：沐沐）出生记</a></h3></div><time class="zy-post-item-meta">2026-11-14</time></article></div></section><section class="zy-archive-year"><h2 class="zy-archive-year-title">2025年<span class="zy-archive-year-count">2 篇</span></h2><div class="zy-post-list"><article class="zy-post-item"><div class="zy-post-item-main"><h3 class="zy-post-item-title"><a href="#">去年的一些记录</a></h3></div><time class="zy-post-item-meta">2025-08-02</time></article></div></section></div></div></main><footer class="zy-footer"><div class="zy-footer-inner"><div class="zy-footer-socials"><a class="zy-footer-social-link" href="#" aria-label="Mastodon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.58 13.913c-.29 1.469-2.592 3.121-5.238 3.396-1.379.184-2.737.368-4.185.276-2.368-.092-4.237-.551-4.237-.551 0 .184.014.459.043.643.308 2.294 2.317 2.478 4.22 2.57 1.922 0 3.633-.46 3.633-.46l.079 1.653s-1.344.734-3.738.918c-1.32.091-2.96-.092-4.869-.551-4.14-1.102-4.853-5.507-4.961-10.005-.034-1.285-.013-2.57-.013-3.58 0-4.589 3-5.966 3-5.966 1.513-.734 4.11-1.01 6.808-1.01h.067c2.699 0 5.296.276 6.81 1.01 0 0 3 1.377 3 5.967 0 0 .037 3.304-.419 5.69"></path></svg></a><a class="zy-footer-social-link" href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77 5.44 5.44 0 0 0 3.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a></div><div class="zy-footer-copyright"><div class="zy-footer-signature"><svg height="22" viewBox="0 0 180 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M4 19c18-11 34-15 44-8 8 6-6 14-14 9-9-6 4-17 20-14 14 3 20 15 34 14 12-1 20-13 36-12 14 1 26 8 48 3"></path></svg></div><span class="zy-footer-runtime">本站已安静运行 10 天</span><ul class="zy-footer-collections"><li class="zy-footer-collections-title">感谢收录：</li><li><a class="zy-content-link" href="#">十年之约</a></li><li><a class="zy-content-link" href="#">开往</a></li></ul><span class="zy-footer-built">© 2026 叽叽歪歪<span class="zy-footer-dot">·</span>由 Rin 构建 v1.0.0<span class="zy-footer-dot">·</span><a href="#">RSS</a><span class="zy-footer-dot">·</span><a href="#">Atom</a></span></div></div></footer></section><section class="pv-panel" data-panel="Tags"><div class="pv-label">Tags</div><header class="zy-header"><div class="zy-navbar"><nav class="zy-menu" aria-label="Main Navigation"><a href="#" class="zy-logo" aria-label="叽叽歪歪"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8.5"></path><path d="M2 12l10-9 10 9"></path><path d="M12 15v6"></path></svg></a><div class="zy-trigger"><ul class="zy-trigger-container"><li><a href="#" aria-current="page">首页</a></li><li><a href="#">动态</a></li><li><a href="#">归档</a></li><li><a href="#">标签</a></li><li><a href="#">友圈</a></li><li><button type="button" class="zy-search-trigger"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><span class="zy-search-trigger-label">搜索</span></button></li><li class="zy-menu-separator" aria-hidden="true"><span>|</span></li></ul><div class="zy-header-actions"><button type="button" class="zy-icon-btn zy-mode-btn" aria-label="深色模式"><svg class="zy-icon-sunny" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="zy-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button></div></div></nav></div></header><main class="zy-main zy-main--feed"><div class="zy-wrapper"><header class="zy-page-heading"><h1 class="zy-page-title">标签</h1><p class="zy-page-subtitle">以词为纬，串起碎片。</p><div class="zy-page-meta"><span class="zy-page-heading-action"><a class="zy-content-link" href="#">浏览归档 →</a></span></div></header><div class="zy-post-list"><article class="zy-post-item"><div class="zy-post-item-main"><h3 class="zy-post-item-title"><a href="#">生活</a></h3></div><span class="zy-post-item-meta">12 篇</span></article><article class="zy-post-item"><div class="zy-post-item-main"><h3 class="zy-post-item-title"><a href="#">网站</a></h3></div><span class="zy-post-item-meta">8 篇</span></article><article class="zy-post-item"><div class="zy-post-item-main"><h3 class="zy-post-item-title"><a href="#">宝宝</a></h3></div><span class="zy-post-item-meta">5 篇</span></article><article class="zy-post-item"><div class="zy-post-item-main"><h3 class="zy-post-item-title"><a href="#">服务器</a></h3></div><span class="zy-post-item-meta">3 篇</span></article></div></div></main><footer class="zy-footer"><div class="zy-footer-inner"><div class="zy-footer-socials"><a class="zy-footer-social-link" href="#" aria-label="Mastodon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.58 13.913c-.29 1.469-2.592 3.121-5.238 3.396-1.379.184-2.737.368-4.185.276-2.368-.092-4.237-.551-4.237-.551 0 .184.014.459.043.643.308 2.294 2.317 2.478 4.22 2.57 1.922 0 3.633-.46 3.633-.46l.079 1.653s-1.344.734-3.738.918c-1.32.091-2.96-.092-4.869-.551-4.14-1.102-4.853-5.507-4.961-10.005-.034-1.285-.013-2.57-.013-3.58 0-4.589 3-5.966 3-5.966 1.513-.734 4.11-1.01 6.808-1.01h.067c2.699 0 5.296.276 6.81 1.01 0 0 3 1.377 3 5.967 0 0 .037 3.304-.419 5.69"></path></svg></a><a class="zy-footer-social-link" href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77 5.44 5.44 0 0 0 3.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a></div><div class="zy-footer-copyright"><div class="zy-footer-signature"><svg height="22" viewBox="0 0 180 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M4 19c18-11 34-15 44-8 8 6-6 14-14 9-9-6 4-17 20-14 14 3 20 15 34 14 12-1 20-13 36-12 14 1 26 8 48 3"></path></svg></div><span class="zy-footer-runtime">本站已安静运行 10 天</span><ul class="zy-footer-collections"><li class="zy-footer-collections-title">感谢收录：</li><li><a class="zy-content-link" href="#">十年之约</a></li><li><a class="zy-content-link" href="#">开往</a></li></ul><span class="zy-footer-built">© 2026 叽叽歪歪<span class="zy-footer-dot">·</span>由 Rin 构建 v1.0.0<span class="zy-footer-dot">·</span><a href="#">RSS</a><span class="zy-footer-dot">·</span><a href="#">Atom</a></span></div></div></footer></section><section class="pv-panel" data-panel="Categories"><div class="pv-label">Categories</div><header class="zy-header"><div class="zy-navbar"><nav class="zy-menu" aria-label="Main Navigation"><a href="#" class="zy-logo" aria-label="叽叽歪歪"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8.5"></path><path d="M2 12l10-9 10 9"></path><path d="M12 15v6"></path></svg></a><div class="zy-trigger"><ul class="zy-trigger-container"><li><a href="#" aria-current="page">首页</a></li><li><a href="#">动态</a></li><li><a href="#">归档</a></li><li><a href="#">标签</a></li><li><a href="#">友圈</a></li><li><button type="button" class="zy-search-trigger"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><span class="zy-search-trigger-label">搜索</span></button></li><li class="zy-menu-separator" aria-hidden="true"><span>|</span></li></ul><div class="zy-header-actions"><button type="button" class="zy-icon-btn zy-mode-btn" aria-label="深色模式"><svg class="zy-icon-sunny" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="zy-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button></div></div></nav></div></header><main class="zy-main zy-main--feed"><div class="zy-wrapper"><header class="zy-page-heading"><h1 class="zy-page-title">分类</h1><p class="zy-page-subtitle">分门别类，各归其位。</p></header><div class="zy-category-list"><section class="zy-category-card"><a class="zy-category-head" href="#"><span class="zy-category-name"><h2>生活随笔</h2></span><span class="zy-term-count">9 篇</span></a><p class="zy-category-desc">柴米油盐与日常琐事</p><div class="zy-category-children"><a class="zy-category-subrow" href="#"><span>宝宝</span><span class="zy-term-count">3 篇</span></a></div></section><section class="zy-category-card"><a class="zy-category-head" href="#"><span class="zy-category-name"><h2>技术折腾</h2></span><span class="zy-term-count">6 篇</span></a></section></div></div></main><footer class="zy-footer"><div class="zy-footer-inner"><div class="zy-footer-socials"><a class="zy-footer-social-link" href="#" aria-label="Mastodon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.58 13.913c-.29 1.469-2.592 3.121-5.238 3.396-1.379.184-2.737.368-4.185.276-2.368-.092-4.237-.551-4.237-.551 0 .184.014.459.043.643.308 2.294 2.317 2.478 4.22 2.57 1.922 0 3.633-.46 3.633-.46l.079 1.653s-1.344.734-3.738.918c-1.32.091-2.96-.092-4.869-.551-4.14-1.102-4.853-5.507-4.961-10.005-.034-1.285-.013-2.57-.013-3.58 0-4.589 3-5.966 3-5.966 1.513-.734 4.11-1.01 6.808-1.01h.067c2.699 0 5.296.276 6.81 1.01 0 0 3 1.377 3 5.967 0 0 .037 3.304-.419 5.69"></path></svg></a><a class="zy-footer-social-link" href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77 5.44 5.44 0 0 0 3.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a></div><div class="zy-footer-copyright"><div class="zy-footer-signature"><svg height="22" viewBox="0 0 180 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M4 19c18-11 34-15 44-8 8 6-6 14-14 9-9-6 4-17 20-14 14 3 20 15 34 14 12-1 20-13 36-12 14 1 26 8 48 3"></path></svg></div><span class="zy-footer-runtime">本站已安静运行 10 天</span><ul class="zy-footer-collections"><li class="zy-footer-collections-title">感谢收录：</li><li><a class="zy-content-link" href="#">十年之约</a></li><li><a class="zy-content-link" href="#">开往</a></li></ul><span class="zy-footer-built">© 2026 叽叽歪歪<span class="zy-footer-dot">·</span>由 Rin 构建 v1.0.0<span class="zy-footer-dot">·</span><a href="#">RSS</a><span class="zy-footer-dot">·</span><a href="#">Atom</a></span></div></div></footer></section>
 <script>
-document.querySelectorAll(".preview-bar button[data-p]").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll(".preview-bar button[data-p]").forEach(x=>x.classList.remove("active"));
-  b.classList.add("active");
-  document.querySelectorAll(".preview-panel").forEach(p=>p.hidden=true);
-  document.getElementById("panel-"+b.dataset.p).hidden=false;
-  window.scrollTo(0,0);
-}));
-document.getElementById("preview-dark").addEventListener("click",()=>{
-  const r=document.documentElement;
-  const dark=r.classList.toggle("dark");
-  r.dataset.colorMode=dark?"dark":"light";
-  r.classList.toggle("light",!dark);
-});
+(function(){
+  var root=document.documentElement;
+  var qs=new URLSearchParams(location.search);
+  if(qs.get('dark')==='1'){root.classList.remove('light');root.classList.add('dark');root.setAttribute('data-color-mode','dark');}
+  var initF=qs.get('filter');
+  if(initF){document.querySelectorAll('.pv-panel').forEach(function(p){p.classList.toggle('is-hidden', p.getAttribute('data-panel')!==initF);});}
+  document.querySelector('.pv-bar').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    if(b.id==='pv-dark'){
+      var dark=!root.classList.contains('dark');
+      root.classList.toggle('dark',dark); root.classList.toggle('light',!dark);
+      root.setAttribute('data-color-mode',dark?'dark':'light');
+      return;
+    }
+    if(b.id==='pv-accent'){
+      var on=root.getAttribute('data-accent-test')==='1';
+      root.setAttribute('data-accent-test',on?'0':'1');
+      var st=document.getElementById('pv-accent-style');
+      if(!st){st=document.createElement('style');st.id='pv-accent-style';document.head.appendChild(st);}
+      st.textContent=on?'':'html.theme-ziyou{--zy-accent:#000000;--zy-link:#000000;--zy-link-hover:#333333;--zy-accent-soft:#ececec;--zy-highlight:#9a9a9a;--zy-on-accent:#ffffff;--rin-accent:#000000;} html.theme-ziyou.dark,html.theme-ziyou[data-color-mode="dark"]{--zy-accent:#d0d0d0;--zy-link:#d0d0d0;--zy-link-hover:#f0f0f0;--zy-accent-soft:#3a3a3a;--zy-highlight:#e0e0e0;--zy-on-accent:#111111;}';
+      return;
+    }
+    var f=b.getAttribute('data-filter');
+    document.querySelectorAll('.pv-panel').forEach(function(p){p.classList.toggle('is-hidden', f!=='all' && p.getAttribute('data-panel')!==f);});
+  });
+})();
 </script>
-<script data-cfasync="false">(()=>{var r=document.documentElement;r.classList.add("theme-ziyou","ziyou-js");try{var s=localStorage.getItem("rin-theme-mode"),p=s==="light"||s==="dark"||s==="auto"?s:"auto",d=p==="dark"||(p==="auto"&&window.matchMedia("(prefers-color-scheme: dark)").matches);r.dataset.colorPreference=p;r.dataset.colorMode=d?"dark":"light";r.classList.toggle("dark",d);r.classList.toggle("light",!d)}catch{}})();</script>
 </body></html>

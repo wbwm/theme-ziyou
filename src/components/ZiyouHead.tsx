@@ -4,6 +4,7 @@ import {
   type ThemeRenderContext,
   type ThemeSiteViewModel,
 } from "@openrin/theme-sdk";
+import { accentStyleCss, buildAccentPalette } from "../lib/color.ts";
 import { readSettingBool, sanitizeAccentColor } from "../lib/settings.ts";
 import { HEAD_THEME_SCRIPT } from "./ThemeScripts.ts";
 
@@ -44,6 +45,7 @@ export function ZiyouHead({
   const pageTitle = title ? `${title} · ${site.siteName}` : site.siteName;
   const pageDesc = description || site.siteDescription;
   const accent = sanitizeAccentColor(site);
+  const accentCss = accentStyleCss(buildAccentPalette(accent));
   const loadWebFonts = readSettingBool(site, "loadWebFonts", true);
   const faviconHref = site.siteFavicon?.trim() || "";
   const canonicalUrl = `${render.origin}${canonicalPath ?? render.pathname}`;
@@ -98,7 +100,7 @@ export function ZiyouHead({
       ) : null}
       {render.headAssets}
       <InlineScript code={HEAD_THEME_SCRIPT} />
-      <InlineStyle css={`html.theme-ziyou { --zy-accent: ${accent}; }`} />
+      <InlineStyle css={accentCss} />
       {render.headExtra}
     </head>
   );

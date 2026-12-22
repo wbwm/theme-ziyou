@@ -1,16 +1,16 @@
+/* Author hero (xiaoten: .author / .author-avatar / .author-name / .author-bio) */
 .zy-author {
-  margin: 3rem 0 2.6rem;
+  margin: 3rem 0;
   text-align: center;
 }
 
 .zy-author-avatar {
   display: block;
-  width: 96px;
-  height: 96px;
-  margin: 0 auto 0.85rem;
+  width: 70px;
+  height: 70px;
+  margin: 0 auto;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid var(--zy-border);
   background: var(--zy-surface-muted);
 }
 
@@ -18,51 +18,60 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--zy-accent);
-  font-size: 36px;
-  font-weight: 600;
+  color: var(--zy-link);
+  font-size: 28px;
+  font-weight: 700;
 }
 
 .zy-author-name {
-  margin: 0 0 4px;
-  font-size: 1.55rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  margin: 10px 0 2px;
+  font-size: 1.3em;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--zy-heading);
 }
 
 .zy-author-bio {
-  margin: 0;
-  min-height: 1.8em;
-  color: var(--zy-text-soft);
-  font-size: 15px;
-  font-weight: 400;
+  margin: 10px auto 0;
+  max-width: 393px;
+  min-height: 1.688em;
+  color: var(--zy-text);
+  font-size: 0.95em;
+  font-weight: 500;
+  line-height: 1.688;
+  opacity: 0.9;
 }
 
+.zy-bio-text {
+  white-space: pre-wrap;
+}
+
+/* Blinking " / " cursor like xiaoten .author-bio.with-cursor */
 .zy-bio-cursor {
-  display: inline-block;
-  width: 2px;
-  height: 1.05em;
+  display: inline;
   margin-left: 2px;
-  vertical-align: -0.16em;
-  background: var(--zy-accent);
-  animation: zy-cursor-blink 0.9s steps(1) infinite;
+  color: var(--zy-link);
+  font-weight: 700;
+  animation: zy-cursor-blink 1s infinite;
 }
 
 @keyframes zy-cursor-blink {
-  0%, 50% {
+  0%,
+  100% {
     opacity: 1;
   }
-  51%, 100% {
+  50% {
     opacity: 0;
   }
 }
 
+/* Home feed */
 .zy-section-label {
-  margin: 0 0 0.6rem;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--zy-muted);
+  margin: 10px 0;
+  color: var(--zy-heading);
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 1.45;
 }
 
 .zy-post-list {
@@ -72,15 +81,14 @@
 
 .zy-post-item {
   display: flex;
-  align-items: baseline;
+  flex-direction: row;
+  align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  padding: 13px 0 14px;
-  border-top: 1px solid var(--zy-border);
+  padding: 5px 0 6px;
 }
 
-.zy-post-item:last-child {
-  border-bottom: 1px solid var(--zy-border);
+.zy-post-item:not(:first-child) {
+  border-top: 1px solid var(--zy-border);
 }
 
 .zy-post-item-main {
@@ -90,29 +98,34 @@
 
 .zy-post-item-title {
   margin: 0;
+  padding: 0 1rem 0 0;
+  border: 0;
+  color: var(--zy-heading);
   font-size: 18px;
   font-weight: 500;
-  line-height: 1.6;
+  line-height: 1.65;
+  letter-spacing: 0.1px;
 }
 
 .zy-post-item-title a {
-  color: var(--zy-text);
+  color: var(--zy-heading);
   text-decoration: none;
 }
 
-.zy-post-item-title a:hover {
+.zy-post-item-title a:hover,
+.zy-post-item-title a:focus-visible {
   color: var(--zy-link);
 }
 
 .zy-post-item-tags {
-  margin-top: 4px;
   display: flex;
   flex-wrap: wrap;
   gap: 0 10px;
+  margin-top: 2px;
 }
 
 .zy-post-item-summary {
-  margin: 6px 0 0;
+  margin: 4px 0 0;
   color: var(--zy-muted);
   font-size: 14px;
   font-weight: 400;
@@ -125,8 +138,8 @@
 
 .zy-post-item-cover {
   display: block;
-  margin-top: 10px;
-  border-radius: 8px;
+  margin-top: 8px;
+  border-radius: 6px;
   overflow: hidden;
   max-height: 220px;
 }
@@ -136,77 +149,79 @@
   object-fit: cover;
 }
 
+.zy-post-item-meta,
 .zy-post-item-date {
   flex-shrink: 0;
-  white-space: nowrap;
-  font-family: var(--zy-font-mono);
-  font-size: 13px;
-  font-weight: 400;
+  min-width: 5.6em;
   color: var(--zy-muted);
-  letter-spacing: 0.01em;
+  font-family: var(--zy-font-mono);
+  font-size: 0.9em;
+  font-weight: 400;
+  line-height: 1.65;
+  white-space: nowrap;
+  text-align: right;
 }
 
 .zy-view-all {
-  margin: 1.4rem 0 0;
-  font-size: 15px;
+  margin: 10px 0;
+  font-size: 1em;
 }
 
-/* Pagination */
+/* Pagination (xiaoten: ul.pagination) */
 .zy-pagination {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 2.4rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--zy-border);
-  font-family: var(--zy-font-mono);
-  font-size: 13px;
+  gap: 0.2em 0.8em;
+  margin: 1em 0;
+  font-size: 1em;
 }
 
 .zy-pagination-step,
 .zy-page-number {
-  color: var(--zy-text);
+  color: var(--zy-muted);
+  font-weight: 400;
 }
 
 .zy-pagination-step:hover,
-.zy-page-number:hover {
+.zy-page-number:hover,
+.zy-pagination-step:focus-visible,
+.zy-page-number:focus-visible {
   color: var(--zy-link);
 }
 
 .zy-pagination-step[aria-disabled="true"] {
   color: var(--zy-muted);
-  opacity: 0.55;
-  cursor: default;
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .zy-page-numbers {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 0;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+.zy-page-numbers > li {
+  display: inline-block;
+  padding: 0 0.4em;
+}
+
 .zy-page-number,
 .zy-page-ellipsis {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 30px;
-  height: 30px;
-  padding: 0 6px;
-  border-radius: 6px;
+  display: inline-block;
+  color: var(--zy-muted);
+}
+
+.zy-page-ellipsis {
+  cursor: default;
 }
 
 .zy-page-number[aria-current="page"] {
-  background: var(--zy-accent-soft);
   color: var(--zy-link);
-  font-weight: 600;
-}
-
-.zy-page-ellipsis {
-  color: var(--zy-muted);
+  font-weight: 700;
 }

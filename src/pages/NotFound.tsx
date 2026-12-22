@@ -18,7 +18,7 @@ export function NotFound({ model, slots, render }: ThemePageProps<NotFoundPageVi
         <p class="zy-error-code" aria-hidden="true">404</p>
         <h1>{labels.notFoundTitle}</h1>
         <div class="zy-not-found-actions">
-          <a class="zy-pill-button" href={buildLocalizedPath("/", site.locale, site.defaultLocale)}>
+          <a class="zy-content-link" href={buildLocalizedPath("/", site.locale, site.defaultLocale)}>
             {labels.backHome}
           </a>
           {site.modules.search ? (

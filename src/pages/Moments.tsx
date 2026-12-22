@@ -17,6 +17,26 @@ function authorInitial(name: string): string {
   return trimmed ? trimmed.charAt(0).toUpperCase() : "?";
 }
 
+const INLINE_MEDIA_RE = /<p>\s*((?:<img\b[^>]*>\s*)+)<\/p>/g;
+
+/** Split image-only paragraphs out of the memo HTML into the memo media grid. */
+function extractInlineImages(html: string): { content: string; images: string[] } {
+  const images: string[] = [];
+  const content = html.replace(INLINE_MEDIA_RE, (_match, tags: string) => {
+    const found = tags.match(/<img\b[^>]*>/g);
+    if (found) images.push(...found);
+    return "";
+  });
+  return { content: content.trim(), images };
+}
+
+function imageTagHref(tag: string): string {
+  const original = tag.match(/data-rin-original-src="([^"]+)"/i);
+  if (original) return original[1];
+  const src = tag.match(/\bsrc="([^"]+)"/i);
+  return src ? src[1] : "";
+}
+
 export function Moments({ model, slots, render }: ThemePageProps<MomentsPageViewModel>) {
   const { site, moments } = model;
   const labels = getZiyouLabels(site.locale);
@@ -49,11 +69,14 @@ export function Moments({ model, slots, render }: ThemePageProps<MomentsPageView
           <RinEmptyState title={site.t("moments.empty")} />
         ) : (
           <section class="zy-moments-feed memos-list" aria-label={labels.momentsTitle}>
-            {moments.map((moment) => (
+            {moments.map((moment) => {
+              const inline = extractInlineImages(moment.renderedHtml);
+              const mediaCount = moment.media.length + inline.images.length;
+              return (
               <article
                 class="memos-item"
                 data-rin-lightbox-group=""
-                data-has-media={moment.media.length > 0 ? "true" : undefined}
+                data-has-media={mediaCount > 0 ? "true" : undefined}
               >
                 <header class="memos-item-head">
                   <div class="memos-avatar">
@@ -76,13 +99,13 @@ export function Moments({ model, slots, render }: ThemePageProps<MomentsPageView
                 </header>
 
                 <div class="memos-body">
-                  {moment.renderedHtml.trim() ? (
+                  {inline.content ? (
                     <div class="rin-prose memos-content">
-                      <RawHtml html={moment.renderedHtml} />
+                      <RawHtml html={inline.content} />
                     </div>
                   ) : null}
-                  {moment.media.length > 0 ? (
-                    <div class={`memos-images memos-images--${mediaLayoutClass(moment.media.length)}`}>
+                  {mediaCount > 0 ? (
+                    <div class={`memos-images memos-images--${mediaLayoutClass(mediaCount)}`}>
                       {moment.media.map((url) => (
                         <a class="memos-image" href={url} target="_blank" rel="noopener noreferrer">
                           <img
@@ -94,11 +117,22 @@ export function Moments({ model, slots, render }: ThemePageProps<MomentsPageView
                           />
                         </a>
                       ))}
+                      {inline.images.map((tag) => (
+                        <a
+                          class="memos-image"
+                          href={imageTagHref(tag)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <RawHtml html={tag.replace(/^<img\b/i, '<img data-rin-lightbox-target=""')} />
+                        </a>
+                      ))}
                     </div>
                   ) : null}
                 </div>
               </article>
-            ))}
+              );
+            })}
           </section>
         )}
 

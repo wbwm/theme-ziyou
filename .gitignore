@@ -1,4 +1,5 @@
 node_modules/
-dist/
+dist/*
+!dist/ziyou.css
 *.log
 .DS_Store

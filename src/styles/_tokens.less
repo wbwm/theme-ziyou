@@ -1,0 +1,76 @@
+html.theme-ziyou {
+  color-scheme: light;
+  --zy-accent: #17685b;
+  --zy-accent-soft: #e8f3f0;
+  --zy-link: #17685b;
+  --zy-link-hover: #0f4f45;
+  --zy-highlight: #85cfb9;
+  --zy-canvas: #ffffff;
+  --zy-surface: #ffffff;
+  --zy-surface-muted: #f8f9fa;
+  --zy-text: #293241;
+  --zy-text-soft: #4b5563;
+  --zy-muted: #737780;
+  --zy-border: #e5e7eb;
+  --zy-border-hover: #c2c4ca;
+  --zy-control-border: #c2c4ca;
+  --zy-selection: #d9ece7;
+  --zy-content-max: 805px;
+  --zy-reading-max: 760px;
+  --zy-gutter: 30px;
+  --zy-radius: 12px;
+  --zy-radius-pill: 999px;
+  --zy-shadow: 0 6px 28px rgb(41 50 65 / 0.09);
+  --zy-font-body: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --zy-font-mono: "JetBrains Mono", "Maple Mono NF CN", ui-monospace, SFMono-Regular, Consolas, monospace;
+  --zy-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Bridge @openrin/ui & plugin island tokens */
+  --rin-bg: var(--zy-canvas);
+  --rin-surface: var(--zy-surface);
+  --rin-surface-muted: var(--zy-surface-muted);
+  --rin-border: var(--zy-border);
+  --rin-control-border: var(--zy-control-border);
+  --rin-text: var(--zy-text);
+  --rin-text-muted: var(--zy-muted);
+  --rin-accent: var(--zy-accent);
+  --rin-accent-foreground: #ffffff;
+  --rin-radius-sm: 8px;
+  --rin-radius-md: 12px;
+  --rin-radius-lg: 18px;
+  --rin-shadow-sm: 0 2px 10px rgb(41 50 65 / 0.05);
+  --rin-shadow-lg: var(--zy-shadow);
+  --rin-code-bg: #f6f8fa;
+  --rin-code-fg: #24292e;
+  --rin-comment-bg: var(--zy-surface);
+  --rin-comment-border: var(--zy-border);
+  --rin-comment-text: var(--zy-text);
+  --rin-comment-muted: var(--zy-muted);
+  --rin-comment-accent: var(--zy-accent);
+
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  scrollbar-gutter: stable;
+}
+
+html.theme-ziyou.dark,
+html.theme-ziyou[data-color-mode="dark"] {
+  color-scheme: dark;
+  --zy-link: #85cfb9;
+  --zy-link-hover: #a8e2d1;
+  --zy-accent-soft: #273b37;
+  --zy-canvas: #222327;
+  --zy-surface: #292a2f;
+  --zy-surface-muted: #2f3034;
+  --zy-text: #c2c4ca;
+  --zy-text-soft: #d2d4d9;
+  --zy-muted: #999ea2;
+  --zy-border: #2f3034;
+  --zy-border-hover: #54565c;
+  --zy-control-border: #54565c;
+  --zy-selection: #354b46;
+  --zy-shadow: 0 6px 28px rgb(0 0 0 / 0.28);
+  --rin-accent-foreground: #1b2422;
+  --rin-code-bg: #2b2d33;
+  --rin-code-fg: #e1e4e8;
+}

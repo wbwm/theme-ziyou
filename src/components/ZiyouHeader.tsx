@@ -127,6 +127,10 @@ export function ZiyouHeader({ site, labels, homeHref, headerActions }: Props) {
   const hasFoldedActive = foldedItems.some(isItemActive);
   const showSearch = readSettingBool(site, "showSearchOverlay", true) || Boolean(site.modules.search);
   const showAdminEntry = site.embeddedAdminEnabled && readSettingBool(site, "showAdminEntry", true);
+  const isSearchLeaf = (item: ZiyouNavItem) =>
+    !hasChildren(item) &&
+    (item.label.trim() === labels.searchSubmit || /(^|\/)search\/?$/i.test(item.href.split(/[?#]/)[0] ?? ""));
+  const desktopItems = showSearch ? pinnedItems.filter((item) => !isSearchLeaf(item)) : pinnedItems;
 
   return (
     <header class="zy-header">
@@ -155,7 +159,7 @@ export function ZiyouHeader({ site, labels, homeHref, headerActions }: Props) {
 
           <div class="zy-trigger">
             <ul class="zy-trigger-container">
-              {pinnedItems.map((item, index) => (
+              {desktopItems.map((item, index) => (
                 <li>
                   {hasChildren(item) ? renderGroupDropdown(item, index, "zy-desktop") : renderLeafLink(item, false)}
                 </li>
@@ -169,10 +173,6 @@ export function ZiyouHeader({ site, labels, homeHref, headerActions }: Props) {
                     aria-label={labels.searchPlaceholder}
                     title={labels.searchShortcut}
                   >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <circle cx="11" cy="11" r="7" />
-                      <path d="m16 16 4 4" />
-                    </svg>
                     <span class="zy-search-trigger-label">{labels.searchSubmit}</span>
                   </button>
                 </li>

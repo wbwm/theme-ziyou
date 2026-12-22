@@ -311,6 +311,12 @@ html.theme-ziyou[data-color-mode="dark"] .zy-content-link:focus-visible {
 .zy-logo svg {
   width: 24px;
   height: 24px;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+.zy-logo:hover svg,
+.zy-logo:focus-visible svg {
+  opacity: 1;
 }
 .zy-logo:hover {
   color: var(--zy-link);

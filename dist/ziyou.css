@@ -1715,6 +1715,12 @@ html.theme-ziyou[data-color-mode="dark"] .zy-entry-tags a {
   margin-right: 0.4rem;
   color: var(--zy-link);
 }
+.zy-prose .rin-empty-state h1::before,
+.zy-prose .rin-empty-state h2::before,
+.zy-prose .rin-empty-state h3::before,
+.zy-prose .rin-empty-state h4::before {
+  content: none;
+}
 .zy-prose a {
   color: inherit;
   text-decoration: underline;

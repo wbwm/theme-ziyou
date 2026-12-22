@@ -271,6 +271,14 @@ html.theme-ziyou[data-color-mode="dark"] .zy-entry-tags a {
   color: var(--zy-link);
 }
 
+// Plugin empty states rendered inside prose should not inherit the heading markers
+.zy-prose .rin-empty-state h1::before,
+.zy-prose .rin-empty-state h2::before,
+.zy-prose .rin-empty-state h3::before,
+.zy-prose .rin-empty-state h4::before {
+  content: none;
+}
+
 .zy-prose a {
   color: inherit;
   text-decoration: underline;

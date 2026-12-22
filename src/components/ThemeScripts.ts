@@ -80,10 +80,7 @@ export const BODY_ENHANCE_SCRIPT = compactInlineJs(`(() => {
         el.textContent = v === D ? "深色" : v === L ? "浅色" : "自动";
       });
       d.querySelectorAll("[data-ziyou-theme-toggle]").forEach((btn) => {
-        var cycleBtn = btn.getAttribute("data-ziyou-theme-toggle") === "cycle";
-        var label = cycleBtn
-          ? (v === D ? btn.dataset.labelDark || "深色模式" : v === L ? btn.dataset.labelLight || "浅色模式" : btn.dataset.labelAuto || "跟随系统")
-          : (dk ? btn.dataset.labelLight || "浅色模式" : btn.dataset.labelDark || "深色模式");
+        var label = dk ? btn.dataset.labelLight || "浅色模式" : btn.dataset.labelDark || "深色模式";
         btn.setAttribute("aria-label", label);
         btn.setAttribute("title", label);
       });
@@ -97,9 +94,7 @@ export const BODY_ENHANCE_SCRIPT = compactInlineJs(`(() => {
     var btn = e.target.closest("[data-ziyou-theme-toggle]");
     if (!btn) return;
     e.preventDefault();
-    var cycle = btn.getAttribute("data-ziyou-theme-toggle") === "cycle";
-    var cur = readPref();
-    var next = cycle ? (cur === L ? D : cur === D ? A : L) : (r.dataset.colorMode === D ? L : D);
+    var next = r.dataset.colorMode === D ? L : D;
     savePref(next);
     apply(next);
   });

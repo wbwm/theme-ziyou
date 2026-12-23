@@ -5,11 +5,7 @@ export interface ZiyouLabels {
   menuOpen: string;
   menuClose: string;
   navMore: string;
-  searchPlaceholder: string;
   searchSubmit: string;
-  searchHint: string;
-  searchClose: string;
-  searchShortcut: string;
   themeAuto: string;
   themeLight: string;
   themeDark: string;
@@ -88,11 +84,7 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     menuOpen: "打开导航菜单",
     menuClose: "关闭导航菜单",
     navMore: "更多",
-    searchPlaceholder: "搜索站内文章",
     searchSubmit: "搜索",
-    searchHint: "输入关键词，回车检索",
-    searchClose: "关闭搜索",
-    searchShortcut: "按 / 快速搜索",
     themeAuto: "跟随系统",
     themeLight: "浅色模式",
     themeDark: "深色模式",
@@ -169,11 +161,7 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     menuOpen: "開啟導航選單",
     menuClose: "關閉導航選單",
     navMore: "更多",
-    searchPlaceholder: "搜尋站內文章",
     searchSubmit: "搜尋",
-    searchHint: "輸入關鍵詞，回車檢索",
-    searchClose: "關閉搜尋",
-    searchShortcut: "按 / 快速搜尋",
     themeAuto: "跟隨系統",
     themeLight: "淺色模式",
     themeDark: "深色模式",
@@ -250,11 +238,7 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     menuOpen: "Open navigation menu",
     menuClose: "Close navigation menu",
     navMore: "More",
-    searchPlaceholder: "Search posts",
     searchSubmit: "Search",
-    searchHint: "Type a keyword and press Enter",
-    searchClose: "Close search",
-    searchShortcut: "Press / to search",
     themeAuto: "System theme",
     themeLight: "Light mode",
     themeDark: "Dark mode",
@@ -331,11 +315,7 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     menuOpen: "メニューを開く",
     menuClose: "メニューを閉じる",
     navMore: "その他",
-    searchPlaceholder: "記事を検索",
     searchSubmit: "検索",
-    searchHint: "キーワードを入力して Enter",
-    searchClose: "検索を閉じる",
-    searchShortcut: "/ キーで検索",
     themeAuto: "システム設定",
     themeLight: "ライトモード",
     themeDark: "ダークモード",

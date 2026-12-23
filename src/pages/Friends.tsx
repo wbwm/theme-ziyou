@@ -65,7 +65,15 @@ export function Friends({ model, slots, render }: ThemePageProps<FriendsPageView
         <ZiyouPageHeading title={labels.friendsTitle} subtitle={labels.friendsSubtitle} />
 
         <div class="rin-prose zy-prose zy-links-content">
-           <h2>{labels.siteInfo}</h2>
+          {hasNotice ? (
+            <section class="zy-friend-notice" id="zy-friend-notice">
+              <h2>{site.t("friends.applyTitle")}</h2>
+              <RawHtml html={noticeHtml} />
+            </section>
+          ) : null}
+          {hasNotice ? <br /> : null}
+
+          <h2>{labels.siteInfo}</h2>
           <p class="zy-links-site-info">
             {labels.siteNameLabel}：{site.siteName}
             <br />
@@ -83,9 +91,8 @@ export function Friends({ model, slots, render }: ThemePageProps<FriendsPageView
             <br />
             <b>{labels.exchangeLinks}</b>：{applyNode}
           </p>
+          <br />
 
-
-          
           {friends.length === 0 ? (
             <RinEmptyState title={site.t("friends.empty")} />
           ) : (
@@ -100,6 +107,7 @@ export function Friends({ model, slots, render }: ThemePageProps<FriendsPageView
               ) : null}
             </>
           )}
+          <br />
 
           <section
             class="zy-friends-feed"
@@ -142,13 +150,6 @@ export function Friends({ model, slots, render }: ThemePageProps<FriendsPageView
             </div>
             <div class="zy-friends-feed-updated" data-ziyou-friends-feed-updated="" />
           </section>
-
-                    {hasNotice ? (
-            <section class="zy-friend-notice" id="zy-friend-notice">
-              <h2>{site.t("friends.applyTitle")}</h2>
-              <RawHtml html={noticeHtml} />
-            </section>
-          ) : null}
         </div>
       </div>
     </BaseLayout>

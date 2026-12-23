@@ -13,8 +13,7 @@ export function Entry({ model, slots, render }: ThemePageProps<EntryPageViewMode
   const { site, entry } = model;
   const labels = getZiyouLabels(site.locale);
   const isProtected = Boolean(entry.isProtected);
-  const showToc = readSettingBool(site, "showToc", true);
-  const hasToc = showToc && !isProtected && entry.toc.length > 0;
+  const hasToc = !isProtected && entry.toc.length > 0;
   const showFloating = readSettingBool(site, "showFloatingButtons", true);
   const tz = resolveSiteTimeZone(site);
   const publishedDate = formatDateInTz(entry.publishedAt ?? entry.updatedAt, tz);

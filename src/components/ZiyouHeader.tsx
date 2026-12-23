@@ -129,12 +129,8 @@ export function ZiyouHeader({ site, labels, homeHref, headerActions }: Props) {
   const foldedItems = navItems.filter((item) => Boolean(item.folded));
   const hasFolded = foldedItems.length > 0;
   const hasFoldedActive = foldedItems.some(isItemActive);
-  const showSearch = readSettingBool(site, "showSearchOverlay", true) || Boolean(site.modules.search);
   const showAdminEntry = site.embeddedAdminEnabled && readSettingBool(site, "showAdminEntry", true);
-  const isSearchLeaf = (item: ZiyouNavItem) =>
-    !hasChildren(item) &&
-    (item.label.trim() === labels.searchSubmit || /(^|\/)search\/?$/i.test(item.href.split(/[?#]/)[0] ?? ""));
-  const desktopItems = showSearch ? pinnedItems.filter((item) => !isSearchLeaf(item)) : pinnedItems;
+  const desktopItems = pinnedItems;
 
   return (
     <header class="zy-header">
@@ -168,19 +164,6 @@ export function ZiyouHeader({ site, labels, homeHref, headerActions }: Props) {
                   {hasChildren(item) ? renderGroupDropdown(item, index, "zy-desktop") : renderLeafLink(item, false)}
                 </li>
               ))}
-              {showSearch ? (
-                <li class="zy-menu-search">
-                  <button
-                    type="button"
-                    class="zy-search-trigger"
-                    data-ziyou-search-open=""
-                    aria-label={labels.searchPlaceholder}
-                    title={labels.searchShortcut}
-                  >
-                    <span class="zy-search-trigger-label">{labels.searchSubmit}</span>
-                  </button>
-                </li>
-              ) : null}
               <li class="zy-menu-separator" aria-hidden="true">
                 <span>|</span>
               </li>

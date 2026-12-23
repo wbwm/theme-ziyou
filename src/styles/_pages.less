@@ -492,12 +492,13 @@ html.theme-ziyou[data-color-mode="dark"] .memos-content.rin-prose a {
    Friends / 友圈 (xiaoten: header + page-content.links-content)
    ============================================================ */
 .zy-links-content {
-  margin-top: 1rem;
+  margin-top: 0;
   text-align: left;
 }
 
-.zy-links-site-info {
-  margin: 10px 0;
+.zy-links-content .zy-links-site-info {
+  margin: 0;
+  padding: 6px 0;
   color: var(--zy-text);
   font-size: 1rem;
   line-height: 1.75;
@@ -516,7 +517,6 @@ html.theme-ziyou[data-color-mode="dark"] .memos-content.rin-prose a {
 
 .zy-links-section-list {
   margin-top: 15px;
-  margin-bottom: 15px;
 }
 
 .zy-links-item {
@@ -572,7 +572,7 @@ html.theme-ziyou[data-color-mode="dark"] .memos-content.rin-prose a {
 
 /* Friend feed below 友圈 (xiaoten: friends-feed + article cards) */
 .zy-friends-feed {
-  margin-top: 2.2rem;
+  margin-top: 1.5em;
 }
 
 .zy-friends-feed .is-hidden {
@@ -584,17 +584,12 @@ html.theme-ziyou[data-color-mode="dark"] .memos-content.rin-prose a {
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  margin: 1.2rem 0 0.65rem;
+  margin: 1.5em 0 0;
   color: var(--zy-heading);
-  font-size: 1.375rem;
+  font-size: 24.75px;
   font-weight: 700;
   letter-spacing: 0.03rem;
-  line-height: 1.4;
-}
-
-.zy-friends-feed-title::before {
-  content: none !important;
-  margin: 0 !important;
+  line-height: 1.45;
 }
 
 .zy-friends-feed-title svg {
@@ -786,26 +781,17 @@ html.theme-ziyou[data-color-mode="dark"] .zy-friend-article-watermark {
 }
 
 .zy-friend-notice {
-  margin-top: 2.2rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--zy-border);
-}
-
-.zy-friend-notice-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.zy-friend-notice-header h2 {
   margin: 0;
-  font-size: 1.3em;
 }
 
-.zy-friend-notice-body {
-  margin-top: 0.6rem;
+.zy-links-content .zy-friend-notice h2 {
+  margin-bottom: 0;
+}
+
+.zy-links-content .zy-friend-notice p {
+  margin: 0;
+  padding: 6px 0;
+  line-height: 1.8;
 }
 
 /* Search island container */
@@ -851,6 +837,37 @@ html.theme-ziyou[data-color-mode="dark"] .zy-friend-article-watermark {
   justify-content: center;
   gap: 1.4rem;
   margin-top: 1.5rem;
+}
+
+/* Guestbook (plugin island): keep the same content width as other pages + 2-column masonry */
+html.theme-ziyou .zy-main .rin-container:has(> [data-gb-root]) {
+  max-width: calc(var(--zy-content-max) + var(--zy-gutter) * 2);
+  padding: 0 var(--zy-gutter);
+  box-sizing: border-box;
+}
+
+html.theme-ziyou .zy-main [data-gb-root] {
+  width: 100%;
+  max-width: var(--zy-content-max);
+  margin: 0 auto;
+}
+
+html.theme-ziyou .zy-main .rin-gb-grid {
+  display: block;
+  column-count: 2;
+  column-gap: 1rem;
+}
+
+html.theme-ziyou .zy-main .rin-gb-card {
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  width: 100%;
+  margin: 0 0 1rem;
+}
+
+html.theme-ziyou .zy-main .rin-gb-pagination {
+  padding-top: 0.5rem;
 }
 
 /* Plugin pages & islands inside main */

@@ -148,19 +148,6 @@
   opacity: 0.7;
 }
 
-.zy-search-trigger {
-  gap: 6px !important;
-}
-
-.zy-search-trigger-label {
-  font-size: 18px;
-}
-
-.zy-search-trigger svg {
-  width: 18px;
-  height: 18px;
-}
-
 .zy-header-actions {
   display: flex;
   align-items: center;
@@ -415,98 +402,4 @@ html.theme-ziyou.dark .zy-icon-sunny {
   display: none;
 }
 
-/* Search overlay */
-.zy-search-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 12vh 20px 20px;
-  background: rgb(24 28 34 / 0.42);
-  backdrop-filter: blur(6px);
-}
 
-.zy-search-overlay[hidden] {
-  display: none;
-}
-
-.zy-search-panel {
-  width: min(620px, 100%);
-  padding: 18px 20px 12px;
-  background: var(--zy-surface);
-  border: 1px solid var(--zy-border);
-  border-radius: var(--zy-radius);
-  box-shadow: var(--zy-shadow);
-  animation: zy-search-in 200ms var(--zy-ease);
-}
-
-@keyframes zy-search-in {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.zy-search-form {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border-bottom: 1px solid var(--zy-border);
-  padding-bottom: 10px;
-}
-
-.zy-search-icon {
-  color: var(--zy-muted);
-  flex-shrink: 0;
-}
-
-.zy-search-form input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  background: transparent;
-  color: var(--zy-text);
-  font-family: var(--zy-font-body);
-  font-size: 18px;
-  outline: 0;
-}
-
-.zy-search-form input::placeholder {
-  color: var(--zy-muted);
-}
-
-.zy-search-submit {
-  padding: 5px 14px;
-  border: 0;
-  border-radius: var(--zy-radius);
-  background: var(--zy-accent);
-  color: var(--zy-on-accent);
-  font-size: 15px;
-}
-
-.zy-search-close {
-  width: 30px;
-  height: 30px;
-  border: 0;
-  background: transparent;
-  color: var(--zy-muted);
-  font-size: 24px;
-  line-height: 1;
-}
-
-.zy-search-close:hover {
-  color: var(--zy-text);
-}
-
-.zy-search-hint {
-  margin: 10px 0 0;
-  font-size: 13px;
-  color: var(--zy-muted);
-  font-family: var(--zy-font-mono);
-}

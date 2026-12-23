@@ -4,7 +4,6 @@ import { ZiyouFloating } from "../components/ZiyouFloating.tsx";
 import { ZiyouFooter } from "../components/ZiyouFooter.tsx";
 import { ZiyouHead } from "../components/ZiyouHead.tsx";
 import { ZiyouHeader } from "../components/ZiyouHeader.tsx";
-import { ZiyouSearchOverlay } from "../components/ZiyouSearchOverlay.tsx";
 import { BODY_ENHANCE_SCRIPT } from "../components/ThemeScripts.ts";
 import { getZiyouLabels } from "../labels.ts";
 import { readSettingBool } from "../lib/settings.ts";
@@ -39,8 +38,6 @@ export function BaseLayout({
   const labels = getZiyouLabels(site.locale);
   const homeHref = buildLocalizedPath("/", site.locale, site.defaultLocale);
   const rssHref = buildLocalizedPath("/rss.xml", site.locale, site.defaultLocale);
-  const searchHref = buildLocalizedPath("/search", site.locale, site.defaultLocale);
-  const showSearch = readSettingBool(site, "showSearchOverlay", true) || Boolean(site.modules.search);
   const showFloating = readSettingBool(site, "showFloatingButtons", true);
   const showProgress = readSettingBool(site, "showLoadingProgress", true);
   const hasSidebars = Boolean(render.pageSidebarLeft || render.pageSidebarRight);
@@ -82,7 +79,6 @@ export function BaseLayout({
         <div class="zy-edge-scrim zy-edge-scrim--bottom" aria-hidden="true" />
 
         <ZiyouHeader site={site} labels={labels} homeHref={homeHref} headerActions={headerActions} />
-        {showSearch ? <ZiyouSearchOverlay labels={labels} searchHref={searchHref} /> : null}
 
         {render.pageBanner ? <div class="rin-slot-banner zy-slot-banner">{render.pageBanner}</div> : null}
 

@@ -160,38 +160,6 @@ export const BODY_ENHANCE_SCRIPT = compactInlineJs(`(() => {
     on(mob, "change", () => { cl.remove(MA); setOpen(false); });
   }
 
-  // Search overlay
-  var sBtn = d.querySelector("[data-ziyou-search-open]"),
-    sBox = d.querySelector("[data-ziyou-search-box]"),
-    sInput = sBox && sBox.querySelector("input"),
-    sClose = sBox && sBox.querySelector("[data-ziyou-search-close]"),
-    openSearch = () => {
-      if (!sBox) return;
-      sBox.hidden = false;
-      sBox.classList.add("is-open");
-      if (sInput) sInput.focus();
-    },
-    closeSearch = () => {
-      if (!sBox) return;
-      sBox.classList.remove("is-open");
-      sBox.hidden = true;
-    };
-  if (sBtn) on(sBtn, "click", () => {
-    if (sBox && !sBox.hidden) closeSearch(); else openSearch();
-  });
-  if (sClose) on(sClose, "click", closeSearch);
-  if (sBox) on(sBox, "click", (e) => { if (e.target === sBox) closeSearch(); });
-  on(d, "keydown", (e) => {
-    if (!(e.target instanceof Element)) return;
-    var tag = e.target.tagName,
-      typing = tag === "INPUT" || tag === "TEXTAREA" || e.target.isContentEditable;
-    if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && sBox) {
-      e.preventDefault(); openSearch();
-    } else if (e.key === "Escape" && sBox && !sBox.hidden) {
-      closeSearch();
-    }
-  });
-
   // Loading progress bar
   var prog = d.getElementById("ziyou-loading-progress"),
     bar = d.getElementById("ziyou-loading-progress-bar");

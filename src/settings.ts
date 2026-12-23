@@ -125,23 +125,6 @@ export const themeZiyouSettingsSchema = [
     defaultValue: false,
   },
   {
-    key: "showToc",
-    label: "Show Table of Contents",
-    i18n: { "zh-CN": { label: "文章页显示目录" } },
-    type: "boolean",
-    defaultValue: true,
-  },
-  {
-    key: "showSearchOverlay",
-    label: "Show Search Overlay",
-    description: "Click the search icon in the header to open a compact search panel",
-    i18n: {
-      "zh-CN": { label: "启用站内搜索浮层", description: "点击导航栏搜索图标时展开快捷搜索面板" },
-    },
-    type: "boolean",
-    defaultValue: true,
-  },
-  {
     key: "showFloatingButtons",
     label: "Show Floating Buttons",
     description: "Show the floating theme switch and back-to-top buttons",

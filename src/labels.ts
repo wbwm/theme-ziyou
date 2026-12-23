@@ -35,13 +35,6 @@ export interface ZiyouLabels {
   guestbookSubtitle: string;
   searchTitle: string;
   searchSubtitle: string;
-  siteInfo: string;
-  exchangeLinks: string;
-  siteNameLabel: string;
-  siteDescLabel: string;
-  siteUrlLabel: string;
-  siteRssLabel: string;
-  avatarLabel: string;
   friendsCount: (count: number) => string;
   tagsCount: (count: number) => string;
   categoriesCount: (count: number) => string;
@@ -114,13 +107,6 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     guestbookSubtitle: "贤友既至，幸何如之。",
     searchTitle: "搜索",
     searchSubtitle: "寻一字一句，拾旧日片言。",
-    siteInfo: "本站信息",
-    exchangeLinks: "交换链接",
-    siteNameLabel: "名称",
-    siteDescLabel: "描述",
-    siteUrlLabel: "URL",
-    siteRssLabel: "RSS",
-    avatarLabel: "头像",
     friendsCount: (count) => `${count} 位朋友`,
     tagsCount: (count) => `共 ${count} 个标签`,
     categoriesCount: (count) => `共 ${count} 个分类`,
@@ -191,13 +177,6 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     guestbookSubtitle: "賢友既至，幸何如之。",
     searchTitle: "搜尋",
     searchSubtitle: "尋一字一句，拾舊日片言。",
-    siteInfo: "本站資訊",
-    exchangeLinks: "交換連結",
-    siteNameLabel: "名稱",
-    siteDescLabel: "描述",
-    siteUrlLabel: "URL",
-    siteRssLabel: "RSS",
-    avatarLabel: "頭像",
     friendsCount: (count) => `${count} 位朋友`,
     tagsCount: (count) => `共 ${count} 個標籤`,
     categoriesCount: (count) => `共 ${count} 個分類`,
@@ -268,13 +247,6 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     guestbookSubtitle: "Glad you stopped by. Leave a note.",
     searchTitle: "Search",
     searchSubtitle: "Find a word, recover a sentence.",
-    siteInfo: "Site Info",
-    exchangeLinks: "Exchange Links",
-    siteNameLabel: "Name",
-    siteDescLabel: "Description",
-    siteUrlLabel: "URL",
-    siteRssLabel: "RSS",
-    avatarLabel: "Avatar",
     friendsCount: (count) => `${count} friends`,
     tagsCount: (count) => `${count} tags`,
     categoriesCount: (count) => `${count} categories`,
@@ -345,13 +317,6 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     guestbookSubtitle: "立ち寄ってくださり、ありがとう。",
     searchTitle: "検索",
     searchSubtitle: "一言一句を探す。",
-    siteInfo: "サイト情報",
-    exchangeLinks: "リンク交換",
-    siteNameLabel: "名前",
-    siteDescLabel: "説明",
-    siteUrlLabel: "URL",
-    siteRssLabel: "RSS",
-    avatarLabel: "アバター",
     friendsCount: (count) => `${count} 人の友達`,
     tagsCount: (count) => `${count} 個のタグ`,
     categoriesCount: (count) => `${count} 個のカテゴリー`,

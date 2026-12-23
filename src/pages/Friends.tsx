@@ -12,16 +12,7 @@ export function Friends({ model, slots, render }: ThemePageProps<FriendsPageView
   const hasNotice = noticeHtml.length > 0;
   const available = friends.filter((f) => f.healthStatus !== "unreachable");
   const away = friends.filter((f) => f.healthStatus === "unreachable");
-  const rssHref = buildLocalizedPath("/rss.xml", site.locale, site.defaultLocale);
-  const homeHref = buildLocalizedPath("/", site.locale, site.defaultLocale);
   const guestbookHref = buildLocalizedPath("/guestbook", site.locale, site.defaultLocale);
-  const siteUrl = `${render.origin}${homeHref}`;
-  const rssUrl = `${render.origin}${rssHref}`;
-  const avatarUrl = site.siteAvatar?.trim()
-    ? site.siteAvatar.startsWith("http")
-      ? site.siteAvatar
-      : `${render.origin}${site.siteAvatar.startsWith("/") ? "" : "/"}${site.siteAvatar}`
-    : "";
   const applyNode = slots.friendApply ? (
     slots.friendApply
   ) : (
@@ -65,32 +56,17 @@ export function Friends({ model, slots, render }: ThemePageProps<FriendsPageView
         <ZiyouPageHeading title={labels.friendsTitle} subtitle={labels.friendsSubtitle} />
 
         <div class="rin-prose zy-prose zy-links-content">
-          {hasNotice ? (
-            <section class="zy-friend-notice" id="zy-friend-notice">
+          <section class="zy-friend-notice" id="zy-friend-notice">
+            <div class="zy-friend-notice-head">
               <h2>{site.t("friends.applyTitle")}</h2>
-              <RawHtml html={noticeHtml} />
-            </section>
-          ) : null}
-          {hasNotice ? <br /> : null}
-
-          <h2>{labels.siteInfo}</h2>
-          <p class="zy-links-site-info">
-            {labels.siteNameLabel}：{site.siteName}
-            <br />
-            {labels.siteDescLabel}：{site.siteDescription}
-            <br />
-            {labels.siteUrlLabel}：<a class="zy-content-link" href={siteUrl}>{siteUrl}</a>
-            {avatarUrl ? (
-              <>
-                <br />
-                {labels.avatarLabel}：<a class="zy-content-link" href={avatarUrl}>{avatarUrl}</a>
-              </>
+              <div class="zy-friend-notice-action">{applyNode}</div>
+            </div>
+            {hasNotice ? (
+              <div class="zy-friend-notice-content">
+                <RawHtml html={noticeHtml} />
+              </div>
             ) : null}
-            <br />
-            {labels.siteRssLabel}：<a class="zy-content-link" href={rssHref}>{rssUrl}</a>
-            <br />
-            <b>{labels.exchangeLinks}</b>：{applyNode}
-          </p>
+          </section>
           <br />
 
           {friends.length === 0 ? (

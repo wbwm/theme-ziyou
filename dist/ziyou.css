@@ -1252,17 +1252,6 @@ html.theme-ziyou[data-color-mode="dark"] .memos-content.rin-prose a {
   margin-top: 0;
   text-align: left;
 }
-.zy-links-content .zy-links-site-info {
-  margin: 0;
-  padding: 6px 0;
-  color: var(--zy-text);
-  font-size: 1rem;
-  line-height: 1.75;
-  text-align: left;
-}
-.zy-links-site-info b {
-  font-weight: 700;
-}
 .zy-friends-container {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
@@ -1500,10 +1489,27 @@ html.theme-ziyou[data-color-mode="dark"] .zy-friend-article-watermark {
 .zy-friend-notice {
   margin: 0;
 }
-.zy-links-content .zy-friend-notice h2 {
-  margin-bottom: 0;
+.zy-links-content .zy-friend-notice-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
-.zy-links-content .zy-friend-notice p {
+.zy-links-content .zy-friend-notice-head h2 {
+  margin: 0;
+  flex: 1 1 auto;
+}
+.zy-links-content .zy-friend-notice-action {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+.zy-links-content .zy-friend-notice-action button {
+  cursor: pointer;
+}
+.zy-links-content .zy-friend-notice-content p {
   margin: 0;
   padding: 6px 0;
   line-height: 1.8;

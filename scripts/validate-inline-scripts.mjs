@@ -59,7 +59,7 @@ function grab(name) {
   return compactInlineJs(src.slice(start, j));
 }
 
-for (const name of ["HEAD_THEME_SCRIPT", "BODY_ENHANCE_SCRIPT"]) {
+for (const name of ["HEAD_THEME_SCRIPT", "BODY_ENHANCE_SCRIPT", "BODY_MOMENT_COMMENTS_SCRIPT"]) {
   const code = grab(name);
   try {
     new Function(code);

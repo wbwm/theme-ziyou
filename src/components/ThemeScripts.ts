@@ -417,3 +417,150 @@ export const BODY_ENHANCE_SCRIPT = compactInlineJs(`(() => {
     });
   }
 })();`);
+
+export const BODY_MOMENT_COMMENTS_SCRIPT = compactInlineJs(`(() => {
+  var d = document;
+  var sections = Array.prototype.slice.call(d.querySelectorAll("[data-zy-moment-comments]"));
+  if (!sections.length) return;
+  var GUEST_KEY = "zy-mc-guest";
+  var readGuest = () => { try { return JSON.parse(localStorage.getItem(GUEST_KEY) || "{}") || {}; } catch { return {}; } };
+  var saveGuest = (v) => { try { localStorage.setItem(GUEST_KEY, JSON.stringify(v)); } catch {} };
+  var safeUrl = (u) => {
+    var t = String(u || "").trim();
+    if (!/^https?:/i.test(t)) return "";
+    try { var parsed = new URL(t); return parsed.protocol === "http:" || parsed.protocol === "https:" ? parsed.href : ""; }
+    catch { return ""; }
+  };
+  var formatTime = (iso) => {
+    try { var dt = new Date(iso); return Number.isNaN(dt.getTime()) ? String(iso || "") : dt.toLocaleString(); }
+    catch { return String(iso || ""); }
+  };
+  var makeItem = (c) => {
+    var li = d.createElement("li");
+    li.className = "zy-mc-item";
+    var av = d.createElement("span");
+    av.className = "zy-mc-avatar";
+    av.setAttribute("aria-hidden", "true");
+    av.textContent = (c.authorName || "?").charAt(0).toUpperCase();
+    var body = d.createElement("div");
+    body.className = "zy-mc-body";
+    var head = d.createElement("div");
+    head.className = "zy-mc-head";
+    var name = d.createElement("span");
+    name.className = "zy-mc-author";
+    var site = safeUrl(c.authorWebsite);
+    if (site) {
+      var a = d.createElement("a");
+      a.href = site; a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.textContent = c.authorName || "Guest";
+      name.appendChild(a);
+    } else {
+      name.textContent = c.authorName || "Guest";
+    }
+    var time = d.createElement("time");
+    time.className = "zy-mc-time";
+    time.dateTime = c.createdAt || "";
+    time.textContent = formatTime(c.createdAt);
+    head.appendChild(name);
+    head.appendChild(time);
+    var text = d.createElement("p");
+    text.className = "zy-mc-text";
+    text.textContent = c.content || "";
+    body.appendChild(head);
+    body.appendChild(text);
+    li.appendChild(av);
+    li.appendChild(body);
+    return li;
+  };
+  var renderList = (sec, items) => {
+    var list = sec.querySelector("[data-zy-mc-list]");
+    var count = sec.querySelector("[data-zy-mc-count]");
+    var label = sec.getAttribute("data-label-comments") || "Comments";
+    if (!list) return;
+    list.textContent = "";
+    count.textContent = items.length > 0 ? String(items.length) + " " + label : label;
+    if (!items.length) {
+      var empty = d.createElement("li");
+      empty.className = "zy-mc-empty";
+      empty.textContent = sec.getAttribute("data-label-empty") || "";
+      list.appendChild(empty);
+      return;
+    }
+    items.forEach((c) => list.appendChild(makeItem(c)));
+  };
+  var guest = readGuest();
+  sections.forEach((sec) => {
+    var btn = sec.querySelector("[data-zy-mc-toggle]");
+    var panel = sec.querySelector("[data-zy-mc-panel]");
+    var form = sec.querySelector("[data-zy-mc-form]");
+    if (btn && panel) btn.addEventListener("click", () => {
+      var open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(open));
+      panel.hidden = !open;
+    });
+    if (!form) return;
+    var nameEl = form.querySelector("[name=guestName]");
+    var emailEl = form.querySelector("[name=guestEmail]");
+    var webEl = form.querySelector("[name=guestWebsite]");
+    if (nameEl) nameEl.value = guest.guestName || "";
+    if (emailEl) emailEl.value = guest.guestEmail || "";
+    if (webEl) webEl.value = guest.guestWebsite || "";
+    form.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      var ta = form.querySelector("textarea[name=content]");
+      var status = sec.querySelector("[data-zy-mc-status]");
+      var submitBtn = sec.querySelector("[data-zy-mc-submit]");
+      var content = ta ? ta.value.trim() : "";
+      var guestName = nameEl ? nameEl.value.trim() : "";
+      if (!content) { ta && ta.focus(); return; }
+      if (!guestName) { nameEl && nameEl.focus(); return; }
+      if (status) status.textContent = "";
+      if (submitBtn) submitBtn.disabled = true;
+      var payload = {
+        momentId: Number(sec.getAttribute("data-moment-id")),
+        content: content,
+        guestName: guestName,
+        guestEmail: emailEl ? emailEl.value.trim() : "",
+        guestWebsite: webEl ? webEl.value.trim() : ""
+      };
+      saveGuest({ guestName: guestName, guestEmail: payload.guestEmail, guestWebsite: payload.guestWebsite });
+      fetch("/api/v1/moment-comments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload)
+      }).then((res) => res.json().then((j) => ({ ok: res.ok, data: j })))
+        .then((out) => {
+          if (!out.ok) throw new Error((out.data && out.data.error && out.data.error.message) || "error");
+          if (out.data.pending) {
+            if (status) status.textContent = sec.getAttribute("data-label-pending") || "";
+            return;
+          }
+          var c = out.data.comment;
+          if (c) {
+            var items = sec._mcItems || [];
+            items.push(c);
+            sec._mcItems = items;
+            renderList(sec, items);
+          }
+          if (ta) ta.value = "";
+          if (status) status.textContent = sec.getAttribute("data-label-sent") || "";
+        })
+        .catch((err) => {
+          if (status) status.textContent = (sec.getAttribute("data-label-failed") || "Error") + " (" + (err && err.message ? err.message : "error") + ")";
+        })
+        .then(() => { if (submitBtn) submitBtn.disabled = false; });
+    });
+  });
+  var ids = sections.map((s) => s.getAttribute("data-moment-id")).filter(Boolean);
+  fetch("/api/v1/moment-comments?momentIds=" + encodeURIComponent(ids.join(",")), {
+    headers: { Accept: "application/json" }
+  }).then((res) => { if (!res.ok) throw new Error("http " + res.status); return res.json(); })
+    .then((data) => {
+      var map = (data && data.byMoment) || {};
+      sections.forEach((sec) => {
+        var items = Array.isArray(map[sec.getAttribute("data-moment-id")]) ? map[sec.getAttribute("data-moment-id")] : [];
+        sec._mcItems = items;
+        renderList(sec, items);
+      });
+    }).catch(() => {});
+})();`);

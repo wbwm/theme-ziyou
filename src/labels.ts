@@ -16,6 +16,16 @@ export interface ZiyouLabels {
   emptyPosts: string;
   momentsTitle: string;
   momentsSubtitle: string;
+  mcComments: string;
+  mcName: string;
+  mcEmail: string;
+  mcWebsite: string;
+  mcPlaceholder: string;
+  mcSubmit: string;
+  mcEmpty: string;
+  mcPending: string;
+  mcSent: string;
+  mcFailed: string;
   archiveTitle: string;
   archiveSubtitle: string;
   tagsTitle: string;
@@ -88,6 +98,16 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     emptyPosts: "这里还没有文章，先坐一坐吧。",
     momentsTitle: "说说",
     momentsSubtitle: "片刻之念，依时而列。",
+    mcComments: "评论",
+    mcName: "昵称",
+    mcEmail: "邮箱（选填）",
+    mcWebsite: "网站（选填）",
+    mcPlaceholder: "写点什么…",
+    mcSubmit: "发表",
+    mcEmpty: "还没有评论，来说第一句吧。",
+    mcPending: "评论已提交，等待审核。",
+    mcSent: "评论已发表。",
+    mcFailed: "评论提交失败，请稍后重试。",
     archiveTitle: "归档",
     archiveSubtitle: "岁序成卷，逐篇可寻。",
     tagsTitle: "标签",
@@ -158,6 +178,16 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     emptyPosts: "這裡還沒有文章，先坐一坐吧。",
     momentsTitle: "說說",
     momentsSubtitle: "片刻之念，依時而列。",
+    mcComments: "評論",
+    mcName: "暱稱",
+    mcEmail: "信箱（選填）",
+    mcWebsite: "網站（選填）",
+    mcPlaceholder: "寫點什麼…",
+    mcSubmit: "發表",
+    mcEmpty: "還沒有評論，來說第一句吧。",
+    mcPending: "評論已提交，等待審核。",
+    mcSent: "評論已發表。",
+    mcFailed: "評論提交失敗，請稍後重試。",
     archiveTitle: "歸檔",
     archiveSubtitle: "歲序成卷，逐篇可尋。",
     tagsTitle: "標籤",
@@ -228,6 +258,16 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     emptyPosts: "No posts here yet. Pull up a chair.",
     momentsTitle: "Notes",
     momentsSubtitle: "Small thoughts, set in time.",
+    mcComments: "Comments",
+    mcName: "Name",
+    mcEmail: "Email (optional)",
+    mcWebsite: "Website (optional)",
+    mcPlaceholder: "Say something…",
+    mcSubmit: "Post",
+    mcEmpty: "No comments yet. Start the conversation.",
+    mcPending: "Comment submitted, awaiting moderation.",
+    mcSent: "Comment posted.",
+    mcFailed: "Failed to post comment. Please try again.",
     archiveTitle: "Archive",
     archiveSubtitle: "Years bound into volumes, every page findable.",
     tagsTitle: "Tags",
@@ -298,6 +338,16 @@ const LABELS: Record<SupportedLocale, ZiyouLabels> = {
     emptyPosts: "まだ記事がありません。",
     momentsTitle: "つぶやき",
     momentsSubtitle: "その時の気持ちを、時順に。",
+    mcComments: "コメント",
+    mcName: "名前",
+    mcEmail: "メール（任意）",
+    mcWebsite: "サイト（任意）",
+    mcPlaceholder: "ひとことどうぞ…",
+    mcSubmit: "送信",
+    mcEmpty: "まだコメントはありません。",
+    mcPending: "コメントを送信しました。承認待ちです。",
+    mcSent: "コメントを投稿しました。",
+    mcFailed: "コメントの送信に失敗しました。",
     archiveTitle: "アーカイブ",
     archiveSubtitle: "年月ごとに、記事をたどる。",
     tagsTitle: "タグ",

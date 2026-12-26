@@ -1,4 +1,5 @@
 import { RawHtml, RinEmptyState, type ThemePageProps } from "@openrin/theme-sdk";
+import { ZiyouMomentComments } from "../components/ZiyouMomentComments.tsx";
 import { ZiyouPageHeading } from "../components/ZiyouPageHeading.tsx";
 import { ZiyouPagination } from "../components/ZiyouPagination.tsx";
 import { getZiyouLabels } from "../labels.ts";
@@ -75,6 +76,7 @@ export function Moments({ model, slots, render }: ThemePageProps<MomentsPageView
               return (
               <article
                 class="memos-item"
+                data-moment-id={String(moment.id)}
                 data-rin-lightbox-group=""
                 data-has-media={mediaCount > 0 ? "true" : undefined}
               >
@@ -130,6 +132,8 @@ export function Moments({ model, slots, render }: ThemePageProps<MomentsPageView
                     </div>
                   ) : null}
                 </div>
+
+                <ZiyouMomentComments momentId={moment.id} labels={labels} />
               </article>
               );
             })}

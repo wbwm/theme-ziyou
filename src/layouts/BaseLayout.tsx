@@ -4,7 +4,7 @@ import { ZiyouFloating } from "../components/ZiyouFloating.tsx";
 import { ZiyouFooter } from "../components/ZiyouFooter.tsx";
 import { ZiyouHead } from "../components/ZiyouHead.tsx";
 import { ZiyouHeader } from "../components/ZiyouHeader.tsx";
-import { BODY_ENHANCE_SCRIPT } from "../components/ThemeScripts.ts";
+import { BODY_ENHANCE_SCRIPT, BODY_MOMENT_COMMENTS_SCRIPT } from "../components/ThemeScripts.ts";
 import { getZiyouLabels } from "../labels.ts";
 import { readSettingBool } from "../lib/settings.ts";
 
@@ -105,6 +105,7 @@ export function BaseLayout({
         <ZiyouFooter site={site} labels={labels} rssHref={rssHref} footerExtra={render.footerExtra} />
 
         <InlineScript code={BODY_ENHANCE_SCRIPT} />
+        <InlineScript code={BODY_MOMENT_COMMENTS_SCRIPT} />
         {render.bodyEndAssets}
         {render.bodyEndExtra}
       </body>
